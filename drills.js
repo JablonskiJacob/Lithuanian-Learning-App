@@ -218,7 +218,8 @@ function assessment(i) {
 let run
 function drill(mode, level, pattern = -1, time = -1) {
   let items
-  if (mode === 'cases') items = fillCases()
+  if (mode === 'quick') items = quickFive()
+  else if (mode === 'cases') items = fillCases()
   else if (mode === 'test') items = assessment(level)
   else if (mode === 'sounds') items = soundTest()
   else if (mode === 'build') {
@@ -243,6 +244,12 @@ function drillStep() {
     t = r.items[r.pos]
   if (!t) {
     const score = Math.round((r.score / r.items.length) * 100)
+    if (r.mode === 'quick') {
+      try {
+        localStorage.removeItem(key + '-round')
+      } catch {}
+      state.activity.quick = today()
+    }
     if (r.mode === 'listen' || r.mode === 'hear') state.activity.listen = today()
     if (r.mode === 'build') state.activity.build = today()
     if (r.mode === 'test') state.tests[r.level] = Math.max(score, state.tests[r.level] || 0)
@@ -254,7 +261,8 @@ function drillStep() {
     return
   }
   r.lock = false
-  activity(`<div class="work"><div class="row between"><div class="label">${r.mode === 'test' ? steps[r.level][1] : { cases: 'Case endings', build: 'Sentence workshop', hear: 'Listening', listen: 'Dictation', sounds: 'Sounds' }[r.mode]}</div><b>${r.pos + 1} / ${r.items.length}</b></div>${meter(r.pos, r.items.length)}
+  if (r.mode === 'quick') saveRun()
+  activity(`<div class="work"><div class="row between"><div class="label">${r.mode === 'test' ? steps[r.level][1] : { quick: 'Quick Five', cases: 'Case endings', build: 'Sentence workshop', hear: 'Listening', listen: 'Dictation', sounds: 'Sounds' }[r.mode]}</div><b>${r.pos + 1} / ${r.items.length}</b></div>${meter(r.pos, r.items.length)}
  <section class="card"><h2>${esc(t.prompt)}</h2>${t.instruction ? '<p>' + esc(t.instruction) + '</p>' : ''}
  ${t.audio ? '<div class="chips"><button onclick="speak(run.items[run.pos].audio)">▶ Play again</button><button onclick="speak(run.items[run.pos].audio,.75)">0.75× Slow</button></div>' : ''}
  <div id="inputArea">${
@@ -295,6 +303,7 @@ function grade(value) {
     logMiss(t.kind, t.prompt, value || 'Answer revealed', t.answer, why, t.lesson)
     save()
   }
+  if (r.mode === 'quick') saveRun()
   document.getElementById('inputArea').hidden = true
   document.getElementById('result').innerHTML =
     `<div class="${ok ? 'result' : 'retry'}"><b>${ok ? 'Teisingai! +2 XP' : 'Review this one'}</b><p>${value ? 'You wrote ' + esc(value) : 'Answer revealed'}</p><h2>${esc(t.answer)}</h2>${t.pieces ? t.pieces.map((x, j) => `<div class="entry"><b>${x}</b> · ${t.why[j]}</div>`).join('') : esc(why)}${t.audio ? sound(t.audio) : ''}</div><button class="primary" onclick="run.pos++;drillStep()">Continue →</button>`

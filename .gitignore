@@ -7,3 +7,4 @@ node_modules/
 .env*
 *.json
 !.audio-tools/check.cjs
+!.audio-tools/pair-test.cjs

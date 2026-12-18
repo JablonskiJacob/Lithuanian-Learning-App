@@ -416,3 +416,202 @@ button.term:hover {
 .grammar .hero > svg {
   max-width: none;
 }
+.pairGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+  margin: 14px 0;
+}
+.pairGrid > .card {
+  margin: 0 0 8px;
+  padding: 18px 22px;
+}
+.pairGrid summary {
+  color: #10654f;
+  font-size: 17px;
+}
+.pairGrid input {
+  margin: 15px 0;
+}
+.pairGrid code {
+  display: block;
+  max-width: 290px;
+  margin: auto;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.65;
+  word-spacing: 5px;
+  user-select: all;
+}
+.pairGrid button {
+  min-height: 42px;
+}
+.linkStatus {
+  margin: 16px 0 10px;
+  background: #e8f7ed;
+  padding: 12px;
+  border-radius: 12px;
+  color: #075d45;
+  font-weight: 650;
+}
+.qr {
+  margin: 10px auto;
+  max-width: 238px;
+  background: white;
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pairActions,
+.phoneTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.phoneTools {
+  margin-top: 8px;
+  gap: 6px;
+}
+.phoneTools button {
+  font-size: 13px;
+  padding: 10px;
+}
+.quickRound {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: #173f39;
+  color: white;
+  border-radius: 19px;
+  padding: 16px 19px;
+  width: 100%;
+  margin: 0 0 19px;
+  font-size: 18px;
+}
+.quickRound:hover {
+  background: #0c5e48;
+}
+.quickRound small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: #d4efe3;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+.roundMark {
+  color: #173f39;
+  background: #ffdc76;
+  display: grid;
+  place-items: center;
+  min-width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-weight: 900;
+  font-size: 24px;
+  transform: rotate(-9deg);
+}
+nav svg {
+  display: none;
+}
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+header {
+  padding-top: env(safe-area-inset-top);
+}
+@media (max-width: 780px) {
+  html {
+    scroll-padding-bottom: 110px;
+    -webkit-text-size-adjust: 100%;
+  }
+  .pairGrid {
+    display: block;
+  }
+  .pairGrid > .card {
+    padding: 16px;
+    margin-bottom: 15px;
+  }
+  .pairGrid summary {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    background: white;
+    border-top: 1px solid #d5e3d9;
+    padding: 6px max(5px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom))
+      max(5px, env(safe-area-inset-left));
+    z-index: 20;
+    box-shadow: 0 -2px 20px #11352b08;
+  }
+  header nav button {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(10px, 2.9vw, 13px);
+    min-height: 51px;
+    padding: 6px 1px;
+    border-radius: 13px;
+  }
+  nav svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  #note {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    z-index: 22;
+  }
+  .grammar .chips button,
+  .grammar .back,
+  .slow,
+  .sound {
+    min-height: 40px;
+  }
+  .grammar .chips.letters {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .grammar .chips.letters button {
+    padding: 6px 0;
+  }
+  .grammar .caseRow {
+    min-height: 44px;
+  }
+  .quickRound {
+    margin-top: 16px;
+  }
+  .grammar .work .entry h2 {
+    font-size: 20px;
+  }
+}

@@ -84,7 +84,10 @@ function header() {
     n = 0
   while (state.days[date(i++)]) n++
   document.querySelector('nav').innerHTML = ['Learn', 'Practice', 'Words', 'Grammar', 'Notebook']
-    .map((s, i) => `<button class="${page === i ? 'active' : ''}" onclick="show(${i})">${s}</button>`)
+    .map(
+      (s, i) =>
+        `<button class="${page === i ? 'active' : ''}" aria-current="${page === i ? 'page' : 'false'}" onclick="show(${i})">${menuIcon(i)}${s}</button>`,
+    )
     .join('')
   document.querySelector('.stats').innerHTML =
     `<span title="Day streak">🔥 ${n}</span><span>⚡ ${Object.values(state.days).reduce((a, b) => a + b, 0)} XP</span>`

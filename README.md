@@ -20,7 +20,7 @@ A Lithuanian study app made with ChatGPT. Open **index.html** directly in a mode
 
 ## Progress and privacy
 
-Progress, errors, drafts, personal phrases and scheduling stay in browser storage under labas-v1. There is no account or cross-device sync. Personal phrases can use a browser-provided voice, which may use an online speech service. Built-in recordings work offline.
+By default, progress, errors, drafts, personal phrases and scheduling stay in browser storage under labas-v1. There is no account. Device-to-device sync is optional. Personal phrases can use a browser-provided voice, which may use an online speech service. Built-in recordings work offline.
 
 The first save each day retains a snapshot of the previous saved state. Local file storage depends on browser, profile and path. Export a JSON backup **before** changing browsers, moving the file, clearing storage or switching to a hosted copy. Import it from Notebook on the destination. Import replaces your current progress after confirmation and retains an undo copy. Never commit a learner export.
 
@@ -37,3 +37,32 @@ node .audio-tools/check.cjs
 ```
 
 Edit shell.html, the JavaScript modules and CSS, then rebuild index.html. The build uses the initial recording bank in .audio-tools/original.html, the numbered grammar MP3s paired with scenes.js and the additional recording map in audio.txt. The test uses a simulated DOM and synthetic learner data. It checks scheduling, exercises, data validation, clip coverage and MP3 frames. It does not judge pronunciation or visual layout.
+## Phone installation and sync
+
+Use [the web edition](https://jablonskijacob.github.io/Lithuanian-Learning-App/) once Pages is enabled. Under repository Settings → Pages, select **Deploy from a branch**, then **main** and **/ (root)**. Keep HTTPS enabled.
+
+On iOS, open in Safari and use Share → Add to Home Screen. On Android, use Install app or Add to Home screen in Chrome. Open the installed app online once before going offline. The install panel in Notebook shows when the offline copy is ready. Updates appear after a refresh. Offline mode requires browser cache storage and may be lost if the device clears it.
+
+1. If switching from a downloaded copy, export from Notebook on that copy. Import the file in the web edition on your computer before pairing. You can instead pair directly from the updated downloaded copy to the web app.
+2. In the computer app, choose **Pair devices → Create pairing code**. Use only one tab on each device.
+3. On the phone, open **Pair devices → Enter a code instead** and enter the private code. If using the regular phone browser, scanning the computer QR with the phone camera opens the link directly. Confirm **Link this device**. Install first if you plan to use the home-screen app, since it may have separate storage.
+4. Leave both apps open online until they report a successful exchange. Each browser keeps its own copy and reconnects when both are open together. The apps can study offline and merge later. A pair supports one computer and one phone. There is no always-on cloud sync.
+5. Keep the code private. Do not post screenshots of the pairing QR. Unlink and generate a new code if it is exposed. Unlinking forgets the connection on this device only. Restore from the pre-sync copy in Notebook if necessary. Restoring any backup disconnects that browser. Re-pair with a fresh code.
+
+Paired browsers use PeerJS Cloud for signaling and WebRTC with STUN and, where needed, TURN for transport. Connection providers can see network metadata. Progress is encrypted with Web Crypto AES-GCM before transfer. The shared secret goes in a URL fragment on QR links and is stored separately in each browser, outside normal progress exports. Only pair with a trusted device. No live progress or pairing keys are written to this repository. A restrictive network can block WebRTC. Use manual backups in that case.
+
+The merge combines completed items and best scores. XP earned after this update uses separate per-device counters. Older XP is treated as shared history, taking the higher total for each day. Edits such as a changed goal or a removed custom phrase use timestamps, so enable automatic date and time. Active question screens, the Quick Five resume point and backup snapshots stay local.
+
+## Mobile build and checks
+
+The build generates index.html and sw.js together. Commit both, the manifest and the icons. The service worker caches only the app and its installation assets in this project path. The test suite includes a two-instance pairing test using synthetic data and a loopback signaling server.
+
+```sh
+npm install --prefix .audio-tools --no-save --ignore-scripts jsdom@29.1.1 peer@1.0.2 @roamhq/wrtc@0.10.0
+node build.cjs
+node .audio-tools/check.cjs
+node .audio-tools/pair-test.cjs
+```
+
+Bundled browser libraries are PeerJS 1.5.5 (MIT, see vendor/peerjs-LICENSE.txt) and QR Code Generator 2.0.4 by Kazuhiko Arase (MIT, see vendor/qrcode.js). QR codes are generated locally.
+
