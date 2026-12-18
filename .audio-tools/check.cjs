@@ -145,5 +145,15 @@ assert.equal(localStorage.getItem(key+'-snapshot'),previous)
 state.custom.push(['<img src=x onerror=alert(1)>','Text'])
 show(2);assert.equal(main.querySelectorAll('img').length,0)
 `)
+w.eval(`
+state.activity={}
+show(0)
+assert.match(main.textContent,/First greetings|Being polite/)
+start(1)
+while(q){answer(q.options.indexOf(q.answer));main.querySelector('footer .primary').click()}
+show(0)
+assert.match(main.querySelector('.grid section').querySelector('.lesson').textContent,/Being polite|Review/)
+assert.equal(state.activity.vocabLesson,1)
+`)
 assert.equal(errors.length, 0)
 w.close()

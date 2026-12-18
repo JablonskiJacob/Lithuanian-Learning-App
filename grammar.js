@@ -232,11 +232,15 @@ function checkWork(raw, button) {
   }
   const eligible = !g.solved[t.id] || due('g:' + t.id)
   if (!s.help) revisit('g:' + t.id, true)
-  state.activity.grammar = today()
+
   if (eligible) {
     g.solved[t.id] = true
     state.days[date()] = (state.days[date()] || 0) + 2
     s.xp += 2
+  }
+  if (count(t.i) === 5) {
+    state.activity.grammar = today()
+    state.activity.grammarLesson = t.i
   }
   closeQuestion(true)
 }

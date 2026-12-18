@@ -162,7 +162,10 @@ function ask() {
   let { i, pos, total, words, score } = q
   if (pos === words.length) {
     q = null
-    state.activity.vocab = today()
+    if (i >= 0) {
+      state.activity.vocab = today()
+      state.activity.vocabLesson = i
+    } else if (state.done.length === lessons.length) state.activity.vocab = today()
     if (i >= 0 && !state.done.includes(i)) state.done.push(i)
     save()
     header()

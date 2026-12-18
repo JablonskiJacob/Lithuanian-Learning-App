@@ -23,8 +23,20 @@ function card(icon, title, desc, action, color = '#e3f4eb', end = '›') {
 const packs = ['First steps', 'Music & sport', 'Around town', 'Daily life']
 const packOf = (i) => (i < 8 ? 0 : i < 11 ? 1 : i < 15 ? 2 : 3)
 function dashboard() {
-  const next = lessons.findIndex((_, i) => !state.done.includes(i)),
-    lesson = count(g.last) < 5 ? g.last : chapters.findIndex((_, i) => count(i) < 5)
+  const completedVocab =
+    state.activity.vocab === today() && state.done.includes(state.activity.vocabLesson)
+  const completedGrammar =
+    state.activity.grammar === today() &&
+    chapters[state.activity.grammarLesson] &&
+    count(state.activity.grammarLesson) === 5
+  const next = completedVocab
+      ? state.activity.vocabLesson
+      : lessons.findIndex((_, i) => !state.done.includes(i)),
+    lesson = completedGrammar
+      ? state.activity.grammarLesson
+      : count(g.last) < 5
+        ? g.last
+        : chapters.findIndex((_, i) => count(i) < 5)
   const words = dueWords().length,
     rules = dueRules().length,
     xp = state.days[date()] || 0

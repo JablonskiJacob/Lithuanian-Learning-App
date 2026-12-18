@@ -1066,7 +1066,10 @@ function ask() {
   let { i, pos, total, words, score } = q
   if (pos === words.length) {
     q = null
-    state.activity.vocab = today()
+    if (i >= 0) {
+      state.activity.vocab = today()
+      state.activity.vocabLesson = i
+    } else if (state.done.length === lessons.length) state.activity.vocab = today()
     if (i >= 0 && !state.done.includes(i)) state.done.push(i)
     save()
     header()
@@ -1563,11 +1566,15 @@ function checkWork(raw, button) {
   }
   const eligible = !g.solved[t.id] || due('g:' + t.id)
   if (!s.help) revisit('g:' + t.id, true)
-  state.activity.grammar = today()
+
   if (eligible) {
     g.solved[t.id] = true
     state.days[date()] = (state.days[date()] || 0) + 2
     s.xp += 2
+  }
+  if (count(t.i) === 5) {
+    state.activity.grammar = today()
+    state.activity.grammarLesson = t.i
   }
   closeQuestion(true)
 }
@@ -1844,8 +1851,20 @@ function card(icon, title, desc, action, color = '#e3f4eb', end = '›') {
 const packs = ['First steps', 'Music & sport', 'Around town', 'Daily life']
 const packOf = (i) => (i < 8 ? 0 : i < 11 ? 1 : i < 15 ? 2 : 3)
 function dashboard() {
-  const next = lessons.findIndex((_, i) => !state.done.includes(i)),
-    lesson = count(g.last) < 5 ? g.last : chapters.findIndex((_, i) => count(i) < 5)
+  const completedVocab =
+    state.activity.vocab === today() && state.done.includes(state.activity.vocabLesson)
+  const completedGrammar =
+    state.activity.grammar === today() &&
+    chapters[state.activity.grammarLesson] &&
+    count(state.activity.grammarLesson) === 5
+  const next = completedVocab
+      ? state.activity.vocabLesson
+      : lessons.findIndex((_, i) => !state.done.includes(i)),
+    lesson = completedGrammar
+      ? state.activity.grammarLesson
+      : count(g.last) < 5
+        ? g.last
+        : chapters.findIndex((_, i) => count(i) < 5)
   const words = dueWords().length,
     rules = dueRules().length,
     xp = state.days[date()] || 0
@@ -2559,6 +2578,8 @@ function drillStep() {
     t = r.items[r.pos]
   if (!t) {
     const score = Math.round((r.score / r.items.length) * 100)
+    if (r.mode === 'listen' || r.mode === 'hear') state.activity.listen = today()
+    if (r.mode === 'build') state.activity.build = today()
     if (r.mode === 'test') state.tests[r.level] = Math.max(score, state.tests[r.level] || 0)
     if ((r.mode === 'sounds' || r.level === 0) && score >= 80) state.wins.sounds = true
     save()
@@ -2604,7 +2625,7 @@ function grade(value) {
   if (t.id) revisit('g:' + t.id, ok)
   if (ok) {
     r.score++
-    earn(t.kind === 'hear' ? 'listen' : t.kind)
+    earn('practice')
   } else {
     logMiss(t.kind, t.prompt, value || 'Answer revealed', t.answer, why, t.lesson)
     save()

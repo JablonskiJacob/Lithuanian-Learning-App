@@ -243,6 +243,8 @@ function drillStep() {
     t = r.items[r.pos]
   if (!t) {
     const score = Math.round((r.score / r.items.length) * 100)
+    if (r.mode === 'listen' || r.mode === 'hear') state.activity.listen = today()
+    if (r.mode === 'build') state.activity.build = today()
     if (r.mode === 'test') state.tests[r.level] = Math.max(score, state.tests[r.level] || 0)
     if ((r.mode === 'sounds' || r.level === 0) && score >= 80) state.wins.sounds = true
     save()
@@ -288,7 +290,7 @@ function grade(value) {
   if (t.id) revisit('g:' + t.id, ok)
   if (ok) {
     r.score++
-    earn(t.kind === 'hear' ? 'listen' : t.kind)
+    earn('practice')
   } else {
     logMiss(t.kind, t.prompt, value || 'Answer revealed', t.answer, why, t.lesson)
     save()
