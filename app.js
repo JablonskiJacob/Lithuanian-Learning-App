@@ -111,6 +111,8 @@ function stopAudio() {
   window.speechSynthesis?.cancel()
 }
 function speak(w, speed = 1) {
+  if(take?.rec?.state==='recording')take.rec.stop()
+  document.querySelector('#myVoice audio')?.pause()
   stopAudio()
   const clip = recordings.get(w.trim().toLowerCase())
   if (clip) {

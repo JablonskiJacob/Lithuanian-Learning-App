@@ -66,3 +66,11 @@ node .audio-tools/pair-test.cjs
 
 Bundled browser libraries are PeerJS 1.5.5 (MIT, see vendor/peerjs-LICENSE.txt) and QR Code Generator 2.0.4 by Kazuhiko Arase (MIT, see vendor/qrcode.js). QR codes are generated locally.
 
+
+## Listening room
+
+Open Learn → Learn with music or use the [music shortcut](https://jablonskijacob.github.io/Lithuanian-Learning-App/#music). Choose a recording, listen for the target form, tap words in Decode and try both story endings. The external YouTube player is loaded on request and needs a network connection. A direct link is provided for devices that cannot play the embed. The stories, worksheets and spoken examples are available offline after caching. Story scenes are fictional. The app does not bundle music recordings.
+
+Optional microphone practice records up to 12 seconds in memory for self-comparison. It has no automatic pronunciation score. Recordings are never included in backups or paired device sync. Leaving the screen discards the take.
+
+Edit tracks.js, music.js and music.css and rebuild with node build.cjs. music-audio.txt contains the additional Lithuanian speech bank. Run node .audio-tools/music-test.cjs to exercise the full lesson flow and a simulated microphone.

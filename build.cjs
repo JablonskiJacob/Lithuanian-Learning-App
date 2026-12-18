@@ -11,7 +11,7 @@ const words = Function(read('scenes.js') + ';return scenes')()
   .flat()
   .map((s) => s.split('|')[0].replaceAll('*', ''))
 words.forEach((w, i) => (audio[w] = fs.readFileSync('.audio-tools/g' + i + '.mp3').toString('base64')))
-Object.assign(audio, JSON.parse(read('audio.txt')))
+Object.assign(audio, JSON.parse(read('audio.txt')), JSON.parse(read('music-audio.txt')))
 const js = [
   'content',
   'app',
@@ -26,11 +26,16 @@ const js = [
   'merge',
   'sync',
   'mobile',
+  'tracks',
+  'music',
 ]
   .map((f) => read(f + '.js'))
   .join('\n;\n')
 new Function(js)
-const html = read('shell.html').replace('/* STYLES */', () => read('grammar.css') + read('study.css'))
+const html = read('shell.html').replace(
+  '/* STYLES */',
+  () => read('grammar.css') + read('study.css') + read('music.css'),
+)
 const libs =
   read('vendor/qrcode.js') +
   '\n;if(window.RTCPeerConnection){\n' +

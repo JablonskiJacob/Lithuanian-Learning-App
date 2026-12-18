@@ -1,0 +1,235 @@
+.musicLink,
+.loadSong {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  width: 100%;
+  text-align: left;
+  background: #ede5fb;
+  color: #422e66;
+  border-radius: 19px;
+  margin: 0 0 20px;
+  font-size: 18px;
+}
+.musicLink:hover,
+.loadSong:hover {
+  background: #e1d5f9;
+}
+.musicLink small {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #634f81;
+  margin-top: 4px;
+}
+.disc {
+  display: grid;
+  place-items: center;
+  background: repeating-radial-gradient(
+    circle at 50%,
+    #ffcd77 0 10px,
+    #302840 11px 12px,
+    #4a3d5d 12px 13px
+  );
+  border-radius: 50%;
+  color: #302840;
+  min-width: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+.albums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+}
+.albums .card {
+  padding: 16px;
+}
+.coverBtn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: 12px;
+  text-align: left;
+}
+.coverBtn:hover {
+  background: none;
+}
+.coverBtn small {
+  display: block;
+  margin-top: 14px;
+}
+.coverBtn h2 {
+  margin: 5px 0;
+}
+.coverBtn span {
+  font-size: 15px;
+  color: #11745a;
+}
+.sleeve {
+  width: 100%;
+  display: block;
+  border-radius: 13px;
+}
+.musicPage {
+  max-width: 750px;
+  margin: auto;
+}
+.trackHead {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.trackHead .sleeve {
+  width: 125px;
+  flex-shrink: 0;
+}
+.trackHead h1 {
+  margin: 4px 0;
+}
+.trackHead .label {
+  letter-spacing: 1px;
+}
+.trackNav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 22px 0 16px;
+}
+.chips.trackNav button {
+  padding: 11px 2px;
+}
+#lessonBody {
+  padding: clamp(16px, 4vw, 34px);
+}
+#lessonBody h2 {
+  margin: 8px 0 12px;
+}
+#lessonBody iframe {
+  display: block;
+  border: 0;
+  aspect-ratio: 16/9;
+  width: 100%;
+  min-height: 205px;
+  border-radius: 14px;
+  background: #161121;
+}
+#lessonBody details {
+  margin: 10px 0;
+}
+#lessonBody #reply .result {
+  margin-bottom: 18px;
+}
+#lessonBody .entry {
+  flex-wrap: wrap;
+}
+.lyric {
+  margin: 12px 0;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.lyric button {
+  background: #f4f2ea;
+  border-radius: 9px;
+  padding: 6px 10px;
+  font: 600 clamp(20px, 3vw, 29px) Georgia;
+}
+.lyric button[aria-pressed='true'] {
+  background: #ffdf86;
+}
+.echo {
+  padding: 20px;
+  background: #f2edfd;
+  border-radius: 18px;
+  margin: 24px 0;
+}
+.echo .badge {
+  background: #573d80;
+  color: white;
+  padding: 12px 16px;
+}
+#myVoice audio {
+  width: 100%;
+  margin-top: 12px;
+}
+#micStatus {
+  font-size: 14px;
+  margin-top: 10px;
+}
+.storyLine {
+  padding: 18px;
+  background: #f5f6ed;
+  border-radius: 16px;
+  margin: 18px 0;
+}
+.storyLine h3 {
+  font: 500 23px/1.5 Georgia;
+  margin-bottom: 10px;
+}
+.storyLine details {
+  flex: 1;
+}
+.pathChoice {
+  background: #e3f6ed;
+  margin-top: 12px;
+}
+@media (max-width: 780px) {
+  .albums {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .coverBtn .sleeve {
+    width: 84px;
+    float: left;
+    margin-right: 14px;
+  }
+  .coverBtn {
+    display: flow-root;
+  }
+  .coverBtn small {
+    margin-top: 0;
+    font-size: 12px;
+  }
+  .coverBtn h2 {
+    font-size: 20px;
+  }
+  .coverBtn span {
+    font-size: 13px;
+  }
+  .trackHead .sleeve {
+    width: 78px;
+  }
+  .trackHead {
+    gap: 12px;
+  }
+  .trackHead h1 {
+    font-size: 28px;
+    letter-spacing: -1px;
+  }
+  .trackHead .label {
+    font-size: 10px;
+  }
+  .trackNav {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .storyLine .row {
+    flex-wrap: wrap;
+  }
+  .storyLine details {
+    min-width: 120px;
+  }
+}
+.optionSound {
+  gap: 7px;
+  margin: 12px 0;
+}
+.optionSound .pathChoice {
+  margin: 0;
+  flex: 1;
+}
+.optionSound .sound,
+.optionSound .slow {
+  background: #f3f6f0;
+}

@@ -356,6 +356,7 @@ function startMobile() {
       syncStatus('Review the details, then choose Link this device.')
     }
   } else if (route === '#grammar') show(3)
+  else if (route === '#music') musicRoom()
   else if (route === '#quick') startQuick()
   else if (route === '#listen') drill('listen')
   else if (route === '#sync') showSync()

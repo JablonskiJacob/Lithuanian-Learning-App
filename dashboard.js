@@ -1,4 +1,5 @@
 function show(i = page) {
+  releaseVoice()
   stopAudio()
   q = null
   page = i
@@ -72,7 +73,7 @@ function dashboard() {
   const ready = plan.find((x) => !x[4] || state.activity[x[4]] !== today())
   const featured = today() % 6
   main.innerHTML = `<section class="hero">${document.getElementById('art').innerHTML}<div class="label">Lithuanian · Daily study</div><h1>Labas!</h1><p>${ready ? esc(ready[1]) : 'Daily plan complete. Puiku!'}</p><button class="primary" onclick="${ready?.[3] || 'culture()'}">${ready ? 'Continue learning' : 'Explore Lithuania'} &nbsp; →</button></section>
- <div class="grid"><section>${quickLink()}<div class="row between"><h2>Today’s plan</h2><small>${words + rules} due</small></div>
+ <div class="grid"><section>${musicLink()}${quickLink()}<div class="row between"><h2>Today’s plan</h2><small>${words + rules} due</small></div>
  ${plan.map(([icon, title, desc, action, group], i) => card(icon, title, desc, action, ['#fff1ca', '#dff3ee', '#eae4ff', '#e3f0fe'][i % 4], state.activity[group] === today() ? '✓' : '›')).join('')}
  <div class="row between section"><h2>Vocabulary</h2><small>${state.done.length} / ${lessons.length}</small></div>
  ${packs.map((p, k) => `<details class="pack" ${k === packOf(next) ? 'open' : ''}><summary>${p} · ${lessons.filter((l, j) => packOf(j) === k && state.done.includes(j)).length}/${lessons.filter((l, j) => packOf(j) === k).length}</summary>${lessons.map((l, j) => (packOf(j) === k ? card(l.icon, l.title, 'Lesson ' + (j + 1) + ' · ' + l.words.length + ' phrases', 'preview(' + j + ')', l.color, state.done.includes(j) ? '✓' : '›') : '')).join('')}</details>`).join('')}
@@ -95,7 +96,7 @@ function meter(n, d) {
   return '<div class="bar"><div style="width:' + Math.min(100, (n * 100) / d) + '%"></div></div>'
 }
 function practice() {
-  wrap(`<div class="label">Study studio</div><h1>Practice</h1><div class="study"><section>
+  wrap(`<div class="label">Study studio</div><h1>Practice</h1>${musicLink()}<div class="study"><section>
  ${card('♫', 'Listen and write', 'Hear the word, then type it.', "drill('listen')", '#fff1ca')}
  ${card('🎧', 'Audio comprehension', 'Choose the English meaning.', "drill('hear')")}
  ${card('🧩', 'Sentence workshop', 'Change tense, person and object.', 'workshop()', '#eee7ff')}

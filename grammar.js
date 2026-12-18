@@ -11,6 +11,7 @@ const sheet = (i) => tasks.filter((t) => t.i === i)
 const count = (i) => sheet(i).filter((t) => g.solved[t.id]).length
 const progress = () => tasks.filter((t) => g.solved[t.id]).length
 const wrap = (html) => {
+  releaseVoice()
   stopAudio()
   main.innerHTML = '<div class="grammar">' + html + '</div>'
   linkTerms()
