@@ -1,0 +1,8 @@
+.audio-tools/*
+!.audio-tools/original.html
+!.audio-tools/g*.mp3
+!.audio-tools/test.cjs
+node_modules/
+*.log
+.env*
+*.json
