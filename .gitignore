@@ -9,3 +9,10 @@ node_modules/
 !.audio-tools/check.cjs
 !.audio-tools/pair-test.cjs
 !.audio-tools/music-test.cjs
+!/package.json
+!/package-lock.json
+dist/
+.wrangler/
+.dev.vars*
+/wrangler.json
+*.sqlite*

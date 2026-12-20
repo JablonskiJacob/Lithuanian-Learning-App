@@ -2,6 +2,10 @@
 
 A Lithuanian study app made with ChatGPT. Open **index.html** directly in a modern browser. No sign-in, build or server is needed for the packaged course. The repository contains the source and a ready-to-open build.
 
+## Optional Cloudflare saves
+
+See [Cloud setup](CLOUD-SETUP.md) for the staged deployment on learn.sensed.fyi. Browser-only mode remains public, and the cloud profile is independent. The direct pairing instructions below apply to browser mode.
+
 ## A first session
 
 1. Start with **Learn → Get to know the sounds**. Tap letters to hear example words.
@@ -12,7 +16,7 @@ A Lithuanian study app made with ChatGPT. Open **index.html** directly in a mode
 ## What is included
 
 - 20 vocabulary lessons with 124 words and phrases, 12 grammar lessons and 60 worksheet prompts.
-- 225 embedded Lithuanian speech clips, normal and slower playback, listening checks, dictation and comprehension.
+- 257 embedded Lithuanian speech clips, normal and slower playback, listening checks, dictation and comprehension.
 - A 32-letter alphabet guide, a case explorer, 28 noun tables, three verb tables and a searchable dictionary.
 - Six dialogue scenes and six music and sports profiles. Examples are original practice sentences. Voices are synthetic and do not represent the public figures. Optional external profile, music and phonetics links require internet access.
 - 216 combinations in the sentence workshop, generated case exercises, a sound check and three beginner checkpoints. The level names are study guides. The app does not certify proficiency. A2 through B2 are future plans.

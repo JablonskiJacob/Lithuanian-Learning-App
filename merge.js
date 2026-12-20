@@ -6,23 +6,6 @@ const identical = (x, y) => JSON.stringify(x) === JSON.stringify(y)
 const copy = (x) => JSON.parse(JSON.stringify(x))
 const union = (a, b) => [...new Set([...a, ...b])]
 const keys = (a, b) => union(Object.keys(a), Object.keys(b))
-function validHistory(m) {
-  const dict = (x) => x && typeof x === 'object' && !Array.isArray(x)
-  const timestamp = (v) => typeof v === 'string' && /^\d{13}:[a-f0-9]{16}$/.test(v)
-  return (
-    dict(m) &&
-    dict(m.xp) &&
-    dict(m.edits) &&
-    Object.values(m.edits).every(timestamp) &&
-    Object.values(m.xp).every(
-      (day) =>
-        dict(day) &&
-        Object.entries(day).every(
-          ([k, v]) => /^(shared|[a-f0-9]{16})$/.test(k) && Number.isSafeInteger(v) && v >= 0 && v < 1e8,
-        ),
-    )
-  )
-}
 function randomId(n = 8) {
   return Array.from(crypto.getRandomValues(new Uint8Array(n)), (b) =>
     b.toString(16).padStart(2, '0'),

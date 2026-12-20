@@ -57,10 +57,10 @@ for (const [icon, title, data] of extra)
   })
 const main = document.querySelector('main'),
   all = lessons.flatMap((l) => l.words),
-  key = 'labas-v1',
+  key = cloudMode ? cloudProfileKey : browserProfileKey,
   state = { done: [], custom: [], miss: [], days: {} }
 try {
-  Object.assign(state, JSON.parse(localStorage.getItem(key)))
+  Object.assign(state, cloudMode ? cloudCache.profile : JSON.parse(localStorage.getItem(key)))
 } catch {}
 let page = 0,
   q,
@@ -89,6 +89,18 @@ function header() {
         `<button class="${page === i ? 'active' : ''}" aria-current="${page === i ? 'page' : 'false'}" onclick="show(${i})">${menuIcon(i)}${s}</button>`,
     )
     .join('')
+  if (cloudAvailable) {
+    let btn = document.getElementById('saveBadge')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.id = 'saveBadge'
+      btn.className = 'badge'
+      btn.dataset.cloudStatus = ''
+      btn.onclick = storageOptions
+      document.querySelector('header').after(btn)
+    }
+    btn.textContent = cloudNotice
+  }
   document.querySelector('.stats').innerHTML =
     `<span title="Day streak">🔥 ${n}</span><span>⚡ ${Object.values(state.days).reduce((a, b) => a + b, 0)} XP</span>`
 }
@@ -111,7 +123,7 @@ function stopAudio() {
   window.speechSynthesis?.cancel()
 }
 function speak(w, speed = 1) {
-  if(take?.rec?.state==='recording')take.rec.stop()
+  if (take?.rec?.state === 'recording') take.rec.stop()
   document.querySelector('#myVoice audio')?.pause()
   stopAudio()
   const clip = recordings.get(w.trim().toLowerCase())

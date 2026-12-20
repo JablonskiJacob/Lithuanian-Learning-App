@@ -1,4 +1,7 @@
-const siteURL = 'https://jablonskijacob.github.io/Lithuanian-Learning-App/'
+const siteURL =
+  location.origin === 'https://learn.sensed.fyi'
+    ? location.origin + '/'
+    : 'https://jablonskijacob.github.io/Lithuanian-Learning-App/'
 let syncSession = {},
   pairing = null,
   syncMessage = '',
@@ -20,6 +23,8 @@ function qrCode(value) {
   return qr.createSvgTag({ cellSize: 5, margin: 20, scalable: true })
 }
 function syncPanel() {
+  if (cloudMode)
+    return '<section class="card"><h3>Private cloud progress</h3><p>Browser pairing stays separate. Check the save status before changing devices.</p><button class="badge" onclick="storageOptions()">Cloud options</button></section>'
   let previous = false
   try {
     previous = !!localStorage.getItem(key + '-before-sync')
@@ -70,6 +75,7 @@ async function copyCode() {
   }
 }
 function showSync() {
+  if (cloudMode) return storageOptions()
   show(4)
   const panel = document.getElementById('pairing')
   panel.open = true
@@ -313,7 +319,7 @@ function startMobile() {
     })
   }
   try {
-    const p = JSON.parse(localStorage.getItem(syncSlot))
+    const p = !cloudMode && JSON.parse(localStorage.getItem(syncSlot))
     if (p && /^[a-f0-9]{32}$/.test(p.secret) && ['guest', 'host'].includes(p.role)) {
       pairing = p
       connectPair()
@@ -338,7 +344,7 @@ function startMobile() {
       pairing = null
       syncStatus('Unlinked')
     }
-    if (e.key === key && e.newValue && !identical(JSON.parse(e.newValue), state)) {
+    if (!cloudMode && e.key === key && e.newValue && !identical(JSON.parse(e.newValue), state)) {
       if (
         !q &&
         !main.querySelector('#exercise, #inputArea, input:focus') &&
@@ -348,7 +354,7 @@ function startMobile() {
       else toast('Progress changed in another tab. Refresh to use that copy.')
     }
   })
-  if (route.startsWith('#pair=')) {
+  if (!cloudMode && route.startsWith('#pair=')) {
     showSync()
     if (!pairing) {
       document.getElementById('enterCode').open = true

@@ -615,3 +615,30 @@ header {
     font-size: 20px;
   }
 }
+#saveBadge {
+  margin: 12px auto 0;
+  max-width: 94%;
+  font-size: 14px;
+  white-space: normal;
+  text-align: center;
+}
+#cloudPanel {
+  max-height: 85dvh;
+  padding: 26px;
+  line-height: 1.5;
+}
+#cloudPanel h2 {
+  margin-top: 10px;
+}
+#cloudPanel button {
+  margin: 10px 0;
+  display: block;
+  text-align: left;
+}
+#cloudPanel small {
+  display: block;
+  margin-top: 10px;
+}
+#cloudPanel .back {
+  padding: 6px 0;
+}
