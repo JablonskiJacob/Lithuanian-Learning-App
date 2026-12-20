@@ -20,6 +20,7 @@ const js =
   [
     'content',
     'app',
+    'appearance',
     'scenes',
     'chapters',
     'grammar',
@@ -39,7 +40,7 @@ const js =
 new Function(js)
 const html = read('shell.html').replace(
   '/* STYLES */',
-  () => read('grammar.css') + read('study.css') + read('music.css'),
+  () => read('grammar.css') + read('study.css') + read('music.css') + read('appearance.css'),
 )
 const libs =
   read('vendor/qrcode.js') +

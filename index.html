@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08795b"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Labas!"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><title>Labas! · Learn Lithuanian</title>
+<!doctype html><html lang="en" class="night"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08795b"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Labas!"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="icon" href="./icon-192.png"><title>Labas! · Learn Lithuanian</title>
+<script>try{if(JSON.parse(localStorage.getItem('labas-appearance-v1'))?.dark===false)document.documentElement.classList.remove('night')}catch{}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fafaf5;color:#193c36;font:16px 'Segoe UI',sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;font-weight:700}button:hover{filter:brightness(.95);background-color:#edf4ee}header{background:white;border-bottom:1px solid #e3e7dd}header>div,main{max-width:1120px;margin:auto;padding:0 28px}header>div,nav,.row,.stats,.badge{display:flex;align-items:center;gap:16px}header>div{height:80px;justify-content:space-between}.logo{font-size:31px;letter-spacing:-1.6px;font-weight:900;color:#09765b;display:flex;align-items:center;gap:9px}.flag{display:inline-block;width:33px;height:24px;border-radius:6px;background:linear-gradient(#ffbe29 33%,#047b56 33% 67%,#df4941 67%)}nav button{padding:12px 18px;border-radius:14px;color:#647771}nav .active,.badge{background:#e2f5e9;color:#087654}.stats{font-weight:800;gap:20px}.stats span{display:flex;align-items:center;gap:6px}main{padding-top:32px;padding-bottom:60px}.hero{position:relative;overflow:hidden;background:#d7f2e6;border-radius:28px;padding:38px 42px;isolation:isolate}.hero>svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}.label{font-size:13px;letter-spacing:1.7px;text-transform:uppercase;color:#177459;font-weight:800}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,48px);letter-spacing:-2px;margin:8px 0}p,small{color:#61766e;line-height:1.55}p{margin:6px 0 21px}.primary{background:#08795b;color:white;border-radius:14px;padding:15px 24px;box-shadow:0 4px #075640}.primary:hover{background:#098864}.primary:active{transform:translateY(3px);box-shadow:none}.grid{display:grid;grid-template-columns:1fr 320px;gap:32px;margin-top:32px}h2{letter-spacing:-.9px;font-size:26px}.between{justify-content:space-between}.card,input,.lesson{background:white;border:1px solid #dfe5db;border-radius:20px;padding:22px;box-shadow:0 3px #e8ebe2}.lesson{display:flex;align-items:center;gap:18px;text-align:left;width:100%;margin-top:16px;padding:17px 21px}.current{border:2px solid #19a57a;box-shadow:0 3px #bde4cd}.tile{display:grid;place-items:center;border-radius:17px;width:60px;height:60px;flex:none;font-size:29px}.expand{flex:1}.lesson b{font-size:19px}.lesson small{display:block;margin-top:5px;font-weight:500}.arrow{font-size:26px;color:#759188}.badge{padding:8px 13px;border-radius:10px;font-size:14px}.card{margin-bottom:20px}.bar{background:#edf0e9;border-radius:10px;overflow:hidden;height:12px;margin:17px 0 10px}.bar div{height:100%;background:#16ad78;border-radius:10px}.word{background:#fff2cf;border-color:#f2e3b8}.word h2{margin:16px 0 2px}.sound{background:#ffffffbf;border-radius:50%;padding:10px;display:inline-flex;color:#08795b}.quiz{max-width:650px;margin:20px auto;text-align:center}.quiz h1{margin:35px 0}.choice{display:block;width:100%;margin:13px 0;padding:18px;text-align:left;border-radius:15px}.correct{background:#d9f6e1;border-color:green}.wrong{background:#ffe1d9;border-color:coral}input{width:100%;min-width:0;padding:14px;border-radius:12px}.entry{border-bottom:1px solid #e9ede7;padding:12px 0}.entry b{display:block}.quiz footer{padding:20px}button:disabled{cursor:default;filter:none}#note{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#193c36;color:white;border-radius:14px;padding:14px;width:max-content;max-width:90%} 
 @media(max-width:960px){.hero>svg{right:-120px}.grid{grid-template-columns:1fr 265px;gap:18px}}
@@ -1155,8 +1156,429 @@ header {
 .optionSound .slow {
   background: #f3f6f0;
 }
+.personal,
+.gear {
+  display: flex;
+  align-items: center;
+}
+.personal {
+  gap: 9px;
+  min-width: 0;
+  font-weight: 700;
+}
+#greeting {
+  max-width: 165px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gear {
+  justify-content: center;
+  flex: none;
+  width: 41px;
+  height: 41px;
+  background: #eef4ee;
+  border-radius: 14px;
+  color: #176b56;
+}
+header > div {
+  gap: 12px;
+}
+header nav button {
+  padding-inline: 11px;
+}
+#preferences {
+  max-width: 420px;
+  padding: 25px;
+}
+#preferences label {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  margin: 20px 0 10px;
+  cursor: pointer;
+}
+#sampleName {
+  font-weight: 750;
+  color: #09765b;
+  font-size: 20px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+#preferences label[for='nightChoice'] {
+  border-top: 1px solid #859d903f;
+  padding-top: 20px;
+}
+#nightChoice {
+  appearance: none;
+  position: relative;
+  margin: 0;
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  border-radius: 30px;
+  border: 0;
+  box-shadow: none;
+  background: #748782;
+  cursor: pointer;
+}
+#nightChoice:checked {
+  background: #10885e;
+}
+#nightChoice:before {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  left: 3px;
+  top: 3px;
+}
+#nightChoice:checked:before {
+  transform: translateX(20px);
+}
+#preferences p {
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+@media (max-width: 1050px) {
+  header > div {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 12px 20px;
+  }
+  header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .stats {
+    margin-left: auto;
+    gap: 10px;
+  }
+}
+@media (max-width: 780px) {
+  header > div {
+    gap: 7px;
+    padding: 9px 13px;
+  }
+  header nav button {
+    padding-inline: 0;
+  }
+  .personal {
+    gap: 6px;
+  }
+  #greeting {
+    max-width: 33vw;
+    font-size: 14px;
+  }
+  .logo {
+    font-size: 22px;
+    gap: 6px;
+  }
+  .flag {
+    width: 25px;
+    height: 18px;
+  }
+  .stats {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .stats span {
+    gap: 2px;
+  }
+}
+@media (max-width: 530px) {
+  header > div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 8px;
+  }
+  header nav {
+    width: 100%;
+  }
+  .stats {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .personal {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  #greeting {
+    max-width: 42vw;
+  }
+}
+.night {
+  color-scheme: dark;
+  --page: #0b1717;
+  --surface: #142624;
+  --raised: #1e3532;
+  --line: #314946;
+  --text: #ebf7f1;
+  --soft: #b0c9c0;
+  --mint: #7ce5bd;
+  --green: #19493c;
+  --gold: #ffda8d;
+  background: var(--page);
+  color: var(--text);
+}
+.night body {
+  background: var(--page);
+  color: var(--text);
+}
+.night header,
+.night nav,
+.night dialog,
+.night .card,
+.night .lesson,
+.night input,
+.night select {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+.night .card,
+.night input,
+.night .lesson,
+.night .chips button {
+  box-shadow: 0 3px #07100f;
+}
+.night :is(p, small, nav button, .arrow) {
+  color: var(--soft);
+}
+.night
+  :is(
+    .label,
+    .logo,
+    a,
+    .back,
+    summary,
+    td + td,
+    .mini,
+    .coverBtn span,
+    #sampleName,
+    .reading article button,
+    .pairGrid summary
+  ) {
+  color: var(--mint);
+}
+.night
+  :is(
+    .gear,
+    .sound,
+    .slow,
+    .alphabet button,
+    .optionSound .sound,
+    .optionSound .slow,
+    .lyric button,
+    .bubble,
+    .storyLine,
+    .bar,
+    .chips button
+  ) {
+  background: var(--raised);
+  color: var(--text);
+  border-color: var(--line);
+}
+.night
+  :is(
+    .badge,
+    nav .active,
+    .alphabet button[aria-pressed='true'],
+    .linkStatus,
+    .pathChoice,
+    .caseRow[aria-pressed='true'],
+    .chips button[aria-pressed='true'],
+    .correct,
+    .result,
+    #insight,
+    .bubble.me
+  ) {
+  background: var(--green);
+  color: #a3f6d2;
+  border-color: #3b9579;
+}
+.night .primary {
+  background: #5ed8aa;
+  color: #09281d;
+  box-shadow: 0 4px #258764;
+}
+.night .primary:hover {
+  background: #7beabe;
+}
+.night .current {
+  border-color: #53cd9f;
+}
+.night :is(.entry, td, .pack) {
+  border-color: var(--line);
+}
+.night button:hover:not(:disabled) {
+  filter: brightness(1.16);
+}
+.night
+  button:hover:where(
+    .back,
+    .wordlink,
+    .caseRow,
+    nav button,
+    .coverBtn,
+    .term,
+    .reading article button,
+    #preferences button[type='button']
+  ) {
+  background-color: #315048;
+}
+.night button.term {
+  color: inherit;
+}
+.night .tile {
+  color: #153e36;
+  filter: brightness(0.84);
+}
+.night :is(.word, .retry, .f1) {
+  background: #392f20;
+  color: #ffe6b8;
+  border-color: #685537;
+}
+.night :is(.musicLink, .loadSong, .echo, .f0) {
+  background: #332947;
+  color: #eedfff;
+  border-color: #57466f;
+}
+.night .musicLink small {
+  color: #d0c3e3;
+}
+.night .f2 {
+  background: #1a3344;
+  color: #d3edff;
+  border-color: #38576a;
+}
+.night .feature .badge {
+  background: #ffffff17;
+  color: inherit;
+}
+.night .feature p,
+.night .feature .label {
+  color: inherit;
+}
+.night :is(.wrong, .chips button.wrong) {
+  background: #502927;
+  color: #ffc9c4;
+  border-color: #c9756e;
+}
+.night .correction del {
+  color: #ffada2;
+}
+.night :is(.reading article button.picked, .lyric button[aria-pressed='true'], .grammar mark) {
+  background: #674f23;
+  color: #fff2bf;
+}
+.night .hero {
+  background: #153537;
+}
+.night .grammar .hero {
+  background: linear-gradient(120deg, #173837, #1f4b45);
+}
+.night .grammar .paperart {
+  color: #173837;
+  box-shadow: 8px 9px #0f2926;
+}
+.night .hero stop {
+  stop-color: #153537;
+}
+.night .hero circle[fill='#ffdc78'] {
+  fill: #fae5b1;
+}
+.night .hero path[fill='#fff'][opacity] {
+  opacity: 0.18;
+}
+.night .hero path[fill='#9cd5b8'] {
+  fill: #315955;
+}
+.night .hero path[fill='#65b396'] {
+  fill: #24645b;
+}
+.night .hero path[fill='#388f72'] {
+  fill: #245449;
+}
+.night .hero path[fill='#fff3cd'] {
+  fill: #9f896a;
+}
+.night .hero path[fill='#98cf80'] {
+  fill: #477853;
+}
+.night .hero path[stroke='#a26144'] {
+  stroke: #ffdc88;
+}
+.night .hero path[stroke='#398670'] {
+  stroke: #8ec6af;
+}
+.night .hero > svg {
+  filter: none;
+}
+.night #note {
+  background: #def5e8;
+  color: #133528;
+}
+.night :focus-visible {
+  outline-color: #ffd87d;
+}
+.night button:where(:hover):not([class]) {
+  background-color: #315048;
+}
+.night :is(.reading article button, button.term):hover {
+  background: #315048;
+  color: white;
+}
+.night .qr {
+  color-scheme: light;
+  background: white;
+}
+.night .chips button.wrong,
+.night .choice.wrong {
+  background: #502927;
+  color: #ffc9c4;
+  border-color: #c9756e;
+}
+.night .gear:hover {
+  background: #285047;
+}
+.night .coverBtn:hover {
+  background: transparent;
+}
+.night .lyric button[aria-pressed='true'] {
+  background: #674f23;
+  color: #fff2bf;
+}
+.night .echo .badge {
+  background: #694b99;
+  color: white;
+}
+@media (min-width: 781px) and (max-width: 920px) {
+  .hero:not(.grammar .hero) {
+    padding-left: 26px;
+  }
+  .hero > svg {
+    max-width: 62%;
+    right: -36px;
+  }
+}
 </style>
-<header><div><div class="logo"><i class="flag"></i>Labas!</div><nav></nav><div class="stats"></div></div></header><main></main><div id="note" hidden role="status"></div>
+<header><div><div class="logo"><i class="flag"></i>Labas!</div><nav></nav><div class="stats"></div>
+<div class="personal"><span id="greeting" lang="lt">Labas!</span><button class="gear" aria-label="Settings" title="Settings" aria-haspopup="dialog" onclick="openPreferences()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 2.6 2.1 1.2 2.6-.7 2 3.5-1.9 1.9v3l1.9 1.9-2 3.5-2.6-.7-2.1 1.2L14 22h-4l-.7-2.6-2.1-1.2-2.6.7-2-3.5 1.9-1.9v-3L2.6 8.6l2-3.5 2.6.7 2.1-1.2Z"/><circle cx="12" cy="12" r="3.4"/></svg></button></div></div></header>
+<dialog id="preferences" aria-labelledby="prefTitle"><form>
+<div class="row between"><h2 id="prefTitle">Settings</h2><button type="button" class="gear" aria-label="Close settings" autofocus onclick="preferences.close()">✕</button></div>
+<label for="nickname">Display name</label><input id="nickname" placeholder="Your first name" maxlength="32" autocomplete="given-name">
+<div id="sampleName" lang="lt"></div>
+<label class="row between" for="nightChoice">Dark mode<input id="nightChoice" type="checkbox" role="switch"></label>
+<p>These settings stay on this device.</p>
+<div class="row between"><button type="button" onclick="preferences.close()">Cancel</button><button type="submit" class="primary">Save settings</button></div>
+</form></dialog><main></main><div id="note" hidden role="status"></div>
 <template id="art">
 <svg viewBox="0 0 580 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs><linearGradient id="fade"><stop stop-color="#d7f2e6"/><stop offset="1" stop-color="#d7f2e6" stop-opacity="0"/></linearGradient><g id="tree"><path fill="#388d73" d="M0 0q-34 0 0-70Q34 0 0 0"/><path stroke="#256854" stroke-width="4" d="M0-38V12"/></g></defs>
@@ -4331,6 +4753,46 @@ document.addEventListener('keydown', (e) => {
     document.querySelector('footer .primary')?.click()
   }
 })
+
+;
+const preferencesKey = 'labas-appearance-v1'
+let displayName = ''
+const preferences = document.getElementById('preferences')
+const nickname = document.getElementById('nickname')
+const nightChoice = document.getElementById('nightChoice')
+let useDark = document.documentElement.classList.contains('night')
+try {
+  const saved = JSON.parse(localStorage.getItem(preferencesKey))
+  if (typeof saved?.name === 'string') displayName = saved.name.slice(0, 32)
+} catch {}
+function renderAppearance(dark, name) {
+  document.documentElement.classList.toggle('night', dark)
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#102220' : '#08795b'
+  const label = name ? 'Labas, ' + name + '!' : 'Labas!'
+  document.getElementById('greeting').textContent = label
+  document.getElementById('greeting').title = label
+  document.getElementById('sampleName').textContent = label
+}
+function openPreferences() {
+  nickname.value = displayName
+  nightChoice.checked = useDark
+  preferences.showModal()
+}
+preferences.querySelector('form').oninput = () =>
+  renderAppearance(nightChoice.checked, nickname.value.trim())
+preferences.onclose = () => renderAppearance(useDark, displayName)
+preferences.querySelector('form').onsubmit = (e) => {
+  e.preventDefault()
+  displayName = nickname.value.trim()
+  useDark = nightChoice.checked
+  try {
+    localStorage.setItem(preferencesKey, JSON.stringify({ name: displayName, dark: useDark }))
+  } catch {
+    toast('Settings apply until you close this page. Browser storage is unavailable.')
+  }
+  preferences.close()
+}
+renderAppearance(useDark, displayName)
 
 ;
 const scenes = [

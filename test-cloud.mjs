@@ -232,3 +232,55 @@ test('cloud cache is isolated, browser preference and access do not leak to othe
   assert.deepEqual(c.browser(), fixture())
   assert.equal((await (await api(req('save'), d)).json()).rev, 1)
 })
+test('settings preview cancels mid-quiz and persists separately from personal progress', async (t) => {
+  const d = await db()
+  const c = await client(t, d, { mode: 'browser' })
+  const w = c.w
+  const doc = w.document
+  const open = () => doc.querySelector('header .gear').click()
+  const dialog = doc.querySelector('#preferences')
+  const field = doc.querySelector('#nickname')
+  const toggle = doc.querySelector('#nightChoice')
+  const label = () => doc.querySelector('#greeting').textContent
+  const theme = () => doc.documentElement.classList.contains('night')
+  dialog.close = function () {
+    this.open = false
+    this.dispatchEvent(new w.Event('close'))
+  }
+  w.start(1)
+  const quiz = w.eval('q')
+  const original = JSON.stringify(c.browser())
+  assert.equal(theme(), true)
+  open()
+  assert.equal(dialog.open, true)
+  field.value = '  Rūta  '
+  toggle.click()
+  assert.equal(theme(), false)
+  assert.equal(label(), 'Labas, Rūta!')
+  dialog.querySelector('button[type=button]').click()
+  assert.equal(label(), 'Labas!')
+  assert.equal(theme(), true)
+  assert.equal(w.eval('q'), quiz)
+  open()
+  field.value = '<b>Test</b>'
+  toggle.click()
+  dialog.querySelector('form').requestSubmit()
+  assert.equal(label(), 'Labas, <b>Test</b>!')
+  assert.equal(doc.querySelector('#greeting b'), null)
+  assert.equal(theme(), false)
+  assert.equal(JSON.stringify(c.browser()), original)
+  assert.equal(c.read(), null)
+  const saved = w.localStorage.getItem('labas-appearance-v1')
+  assert.equal(JSON.parse(saved).dark, false)
+  const other = new JSDOM(html, {
+    url: origin,
+    runScripts: 'dangerously',
+    beforeParse(x) {
+      x.scrollTo = () => {}
+      x.localStorage.setItem('labas-appearance-v1', saved)
+    },
+  })
+  t.after(() => other.window.close())
+  assert.equal(other.window.document.querySelector('#greeting').textContent, label())
+  assert.equal(other.window.document.documentElement.classList.contains('night'), false)
+})
