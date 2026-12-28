@@ -188,10 +188,10 @@ function storageOptions() {
   if (!cloudMode) {
     cloudDialog(`<h2>Where do you want to save?</h2>
  <p>Your current browser progress stays on this device. You choose whether to copy it later.</p>
- <button class="primary" onclick="location.assign('/cloud/login')">Sign in with Cloudflare</button>
- <p>Private phone and computer sync for the owner. Only use on a trusted device. A local copy stays available offline.</p>
- <button class="badge" onclick="chooseBrowser()">Use browser only</button>
- <p>Study without signing in. Change this anytime using the save status.</p>`)
+ <button class="primary" onclick="chooseBrowser()">Start learning</button>
+ <p>Study without signing in. Change this anytime using the save status.</p>
+ <button class="badge" onclick="location.assign('/cloud/login')">Owner sign-in</button>
+ <p>Private phone and computer sync for the owner. Only use on a trusted device. A local copy stays available offline.</p>`)
     return
   }
   const conflict = cloudIncoming

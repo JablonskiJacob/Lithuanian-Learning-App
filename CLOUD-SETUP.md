@@ -38,13 +38,13 @@ These are runtime secrets. They do not belong in the build environment. The Work
 
 1. Under **sensed-learn → Settings → Build → Build variables and secrets**, add **LEARN_D1_DATABASE_ID** for production only, using the new labas-progress UUID. Keep the value private. Leave preview builds unconfigured.
 2. Rebuild the latest main commit. Look for **Private sync build for learn.sensed.fyi** and **LEARN_DB (labas-progress)**. The generated config provides the binding. The schema initializes on the first authenticated request.
-3. Open the site online. A previously installed app may need a refresh after the update message. A new visitor should see a storage choice. Test **Use browser only** in a private window. Nothing outside /cloud/* should require Access.
+3. Open the site online. A previously installed app may need a refresh after the update message. A new visitor should see a storage choice. Test **Start learning** in a private window. Nothing outside /cloud/* should require Access.
 4. Visit /cloud/login in a fresh browser to test the PIN flow. After authentication the Worker redirects to the public app. On a trusted device, the app remembers cloud mode and stores a separate offline profile. No private HTTP response is stored in the PWA cache.
 
 ## 5. Migrate and test
 
 1. On the device with the best existing save, open [Labas](https://learn.sensed.fyi/). If moving from another origin, first use browser-only mode to import its exported JSON under Notebook. Export anything already on that browser before importing. Browser imports replace the browser copy and keep one local undo version.
-2. Select the save indicator → **Sign in with Cloudflare**. Complete the email PIN. If the cloud is empty, select **Copy browser progress to cloud** once. The original stays separate. If you already have a cloud profile, compare counts and export before choosing **Merge browser progress**.
+2. Select the save indicator → **Owner sign-in**. Complete the email PIN. If the cloud is empty, select **Copy browser progress to cloud** once. The original stays separate. If you already have a cloud profile, compare counts and export before choosing **Merge browser progress**.
 3. Wait for **Cloud · Synced**. On the phone use the same website or installed app and sign in. Let it download the profile. Do not import or copy the same backup again.
 4. Earn XP on one device. Wait for sync, open the other and verify the XP, then test the reverse direction. Check the status after returning from offline study. A manual **Sync now** can reload the page, so finish the current exercise first.
 5. In **Cloud version history**, verify previous versions appear. Restoring creates a new revision. The most recent 12 revisions are retained, including the current one. This is rolling recovery, not a long-term archive. Continue exporting JSON periodically.

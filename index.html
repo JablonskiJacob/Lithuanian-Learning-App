@@ -4191,10 +4191,10 @@ function storageOptions() {
   if (!cloudMode) {
     cloudDialog(`<h2>Where do you want to save?</h2>
  <p>Your current browser progress stays on this device. You choose whether to copy it later.</p>
- <button class="primary" onclick="location.assign('/cloud/login')">Sign in with Cloudflare</button>
- <p>Private phone and computer sync for the owner. Only use on a trusted device. A local copy stays available offline.</p>
- <button class="badge" onclick="chooseBrowser()">Use browser only</button>
- <p>Study without signing in. Change this anytime using the save status.</p>`)
+ <button class="primary" onclick="chooseBrowser()">Start learning</button>
+ <p>Study without signing in. Change this anytime using the save status.</p>
+ <button class="badge" onclick="location.assign('/cloud/login')">Owner sign-in</button>
+ <p>Private phone and computer sync for the owner. Only use on a trusted device. A local copy stays available offline.</p>`)
     return
   }
   const conflict = cloudIncoming
@@ -4398,7 +4398,7 @@ const people = [
   [
     'Jessica Shy',
     'Man patinka daina „Rudenį rūkai“.',
-    'I like the song “Rūkas.”',
+    'I like the song “Rudenį rūkai” (Fogs in Autumn).',
     'What form follows patinka here?',
     'daina',
     'dainą',
@@ -4916,10 +4916,10 @@ const chapters = [
     'Whose book? How much coffee?',
     'Recognize three reasons to use the genitive.',
     'In mamos knyga (Mom’s book), mama changes to mamos because she owns the book. The genitive answers kieno? (whose?). The owner normally comes before the thing owned.',
-    'The same endings do other jobs. Use the genitive for an unspecified amount after noriu (I want), as in noriu kavos. When you negate turiu (I have), its direct object switches from accusative to genitive. Compare turiu knygą with neturiu knygos.',
+    'The same endings do other jobs. Noriu (I want) takes the genitive for whatever you want, whether that is some coffee (noriu kavos) or one book (noriu knygos). When you negate turiu (I have), its direct object switches from accusative to genitive. Compare turiu knygą with neturiu knygos.',
     'friend · -as → -o|draugas → draugo;coffee · -a → -os|kava → kavos;cat · -ė → -ės|katė → katės;tea · -a → -os|arbata → arbatos',
     'In mamos knyga, what does mamos tell you?|Who owns it/Who reads it/Where it is|The genitive before knyga identifies its owner.',
-    'Noriu ___. · I want some tea. Change arbata.|arbatos|Use the genitive for an unspecified amount of tea.',
+    'Noriu ___. · I want some tea. Change arbata.|arbatos|Noriu takes the genitive, so arbata becomes arbatos.',
     '___ namas · a friend’s house. Change draugas.|draugo|The masculine owner takes -o here.',
     'Negate Turiu katę (I have a cat). Write both words.|Neturiu katės|Add ne- to the verb and switch katę to the genitive katės.',
     'Order coffee using two words, ending in prašau (please). Start with a form of kava.|Kavos prašau|Kavos, prašau is a short request for some coffee. The amount is left open.',
@@ -5972,6 +5972,11 @@ const alternativeAnswers = {
   '9-4': ['Vakar aš skaičiau knygą'],
   '10-4': ['Rytoj aš gyvensiu čia'],
 }
+// Every order of the same words. Lithuanian word order is flexible, and the endings are what is tested.
+const orders = (list) =>
+  list.length < 2
+    ? [list]
+    : list.flatMap((x, i) => orders([...list.slice(0, i), ...list.slice(i + 1)]).map((o) => [x, ...o]))
 const chooseOne = (arr) => arr[Math.floor(Math.random() * arr.length)]
 const speakers = ['Aš', 'Tu', 'Ji', 'Mes', 'Jūs', 'Jie']
 const timesLT = ['Šiandien', 'Vakar', 'Rytoj']
@@ -6043,23 +6048,11 @@ function construct(
       conjugations[v][0] + ' → ' + ['present', 'past', 'future'][t],
       base + ' → ' + (v === 1 ? 'accusative object' : 'locative place'),
     ],
+    // The verb already names I, you and we, so the pronoun is optional there.
     variants: [
-      [0, 2, 3, 1],
-      [1, 0, 2, 3],
-      [1, 2, 3, 0],
-      [0, 1, 3, 2],
-      [0, 3, 2, 1],
-      [0, 2, 1, 3],
-      [1, 0, 3, 2],
-      [1, 3, 0, 2],
-      ...([0, 1, 3, 4].includes(p)
-        ? [
-            [1, 2, 3],
-            [2, 3, 1],
-            [1, 3, 2],
-          ]
-        : []),
-    ].map((order) => order.map((i) => pieces[i]).join(' ')),
+      ...orders(pieces),
+      ...([0, 1, 3, 4].includes(p) ? orders(pieces.slice(1)) : []),
+    ].map((words) => words.join(' ')),
   }
 }
 function poolWords() {
@@ -6253,10 +6246,22 @@ function drillStep() {
 }
 function grade(value) {
   if (run.lock) return
-  run.lock = true
   const r = run,
     t = r.items[r.pos],
-    ok = [t.answer, ...(t.variants || [])].some((x) => normalize(x) === normalize(value))
+    ok = [t.answer, ...(t.variants || [])].some((x) => normalize(x) === normalize(value)),
+    almost = !ok && t.kind === 'listen' && latin(value) === latin(t.answer)
+  // Dictation gives one free retry when only the marks are wrong. Checkpoints keep a single attempt.
+  if (almost && r.mode !== 'test' && !t.hinted) {
+    t.hinted = true
+    if (r.mode === 'quick') saveRun()
+    document.getElementById('result').innerHTML =
+      '<div class="retry"><b>Almost! Check the marks.</b><br>Your letters are right. Listen again for ą, č, ę, ė, į, š, ų, ū and ž.</div>'
+    document.getElementById('response').focus()
+    // Keep the hint above the phone menu.
+    document.getElementById('result').scrollIntoView({ block: 'center' })
+    return
+  }
+  run.lock = true
   const why = t.pieces ? t.pieces.map((w, j) => w + ' · ' + t.why[j]).join(' / ') : t.why
   if (t.kind === 'listen' || t.kind === 'hear') revisit(uid(t.audio), ok)
   if (t.id) revisit('g:' + t.id, ok)
@@ -6270,7 +6275,7 @@ function grade(value) {
   if (r.mode === 'quick') saveRun()
   document.getElementById('inputArea').hidden = true
   document.getElementById('result').innerHTML =
-    `<div class="${ok ? 'result' : 'retry'}"><b>${ok ? 'Teisingai! +2 XP' : 'Review this one'}</b><p>${value ? 'You wrote ' + esc(value) : 'Answer revealed'}</p><h2>${esc(t.answer)}</h2>${t.pieces ? t.pieces.map((x, j) => `<div class="entry"><b>${x}</b> · ${t.why[j]}</div>`).join('') : esc(why)}${t.audio ? sound(t.audio) : ''}</div><button class="primary" onclick="run.pos++;drillStep()">Continue →</button>`
+    `<div class="${ok ? 'result' : 'retry'}"><b>${ok ? 'Teisingai! +2 XP' : almost ? 'Almost! Check the marks.' : 'Review this one'}</b><p>${value ? 'You wrote ' + esc(value) : 'Answer revealed'}</p><h2>${esc(t.answer)}</h2>${t.pieces ? t.pieces.map((x, j) => `<div class="entry"><b>${x}</b> · ${t.why[j]}</div>`).join('') : esc(why)}${t.audio ? sound(t.audio) : ''}</div><button class="primary" onclick="run.pos++;drillStep()">Continue →</button>`
   main.querySelector('#result .primary').focus()
 }
 function fillCases() {

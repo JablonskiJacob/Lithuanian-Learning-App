@@ -20,7 +20,7 @@ See [Cloud setup](CLOUD-SETUP.md) for the staged deployment on learn.sensed.fyi.
 - A 32-letter alphabet guide, a case explorer, 28 noun tables, three verb tables and a searchable dictionary.
 - Six dialogue scenes and six music and sports profiles. Examples are original practice sentences. Voices are synthetic and do not represent the public figures. Optional external profile, music and phonetics links require internet access.
 - 216 combinations in the sentence workshop, generated case exercises, a sound check and three beginner checkpoints. The level names are study guides. The app does not certify proficiency. A2 through B2 are future plans.
-- Written tasks recognize specific answers and selected word-order variants. Other grammatically valid answers can be marked wrong.
+- The sentence workshop accepts any order of the right words. Other written tasks recognize specific answers and selected variants, so some grammatically valid answers can be marked wrong. Dictation allows one retry when only the Lithuanian marks are wrong.
 
 ## Progress and privacy
 

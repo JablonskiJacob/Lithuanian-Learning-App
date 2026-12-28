@@ -8,6 +8,11 @@ const alternativeAnswers = {
   '9-4': ['Vakar aš skaičiau knygą'],
   '10-4': ['Rytoj aš gyvensiu čia'],
 }
+// Every order of the same words. Lithuanian word order is flexible, and the endings are what is tested.
+const orders = (list) =>
+  list.length < 2
+    ? [list]
+    : list.flatMap((x, i) => orders([...list.slice(0, i), ...list.slice(i + 1)]).map((o) => [x, ...o]))
 const chooseOne = (arr) => arr[Math.floor(Math.random() * arr.length)]
 const speakers = ['Aš', 'Tu', 'Ji', 'Mes', 'Jūs', 'Jie']
 const timesLT = ['Šiandien', 'Vakar', 'Rytoj']
@@ -79,23 +84,11 @@ function construct(
       conjugations[v][0] + ' → ' + ['present', 'past', 'future'][t],
       base + ' → ' + (v === 1 ? 'accusative object' : 'locative place'),
     ],
+    // The verb already names I, you and we, so the pronoun is optional there.
     variants: [
-      [0, 2, 3, 1],
-      [1, 0, 2, 3],
-      [1, 2, 3, 0],
-      [0, 1, 3, 2],
-      [0, 3, 2, 1],
-      [0, 2, 1, 3],
-      [1, 0, 3, 2],
-      [1, 3, 0, 2],
-      ...([0, 1, 3, 4].includes(p)
-        ? [
-            [1, 2, 3],
-            [2, 3, 1],
-            [1, 3, 2],
-          ]
-        : []),
-    ].map((order) => order.map((i) => pieces[i]).join(' ')),
+      ...orders(pieces),
+      ...([0, 1, 3, 4].includes(p) ? orders(pieces.slice(1)) : []),
+    ].map((words) => words.join(' ')),
   }
 }
 function poolWords() {
@@ -289,10 +282,22 @@ function drillStep() {
 }
 function grade(value) {
   if (run.lock) return
-  run.lock = true
   const r = run,
     t = r.items[r.pos],
-    ok = [t.answer, ...(t.variants || [])].some((x) => normalize(x) === normalize(value))
+    ok = [t.answer, ...(t.variants || [])].some((x) => normalize(x) === normalize(value)),
+    almost = !ok && t.kind === 'listen' && latin(value) === latin(t.answer)
+  // Dictation gives one free retry when only the marks are wrong. Checkpoints keep a single attempt.
+  if (almost && r.mode !== 'test' && !t.hinted) {
+    t.hinted = true
+    if (r.mode === 'quick') saveRun()
+    document.getElementById('result').innerHTML =
+      '<div class="retry"><b>Almost! Check the marks.</b><br>Your letters are right. Listen again for ą, č, ę, ė, į, š, ų, ū and ž.</div>'
+    document.getElementById('response').focus()
+    // Keep the hint above the phone menu.
+    document.getElementById('result').scrollIntoView({ block: 'center' })
+    return
+  }
+  run.lock = true
   const why = t.pieces ? t.pieces.map((w, j) => w + ' · ' + t.why[j]).join(' / ') : t.why
   if (t.kind === 'listen' || t.kind === 'hear') revisit(uid(t.audio), ok)
   if (t.id) revisit('g:' + t.id, ok)
@@ -306,7 +311,7 @@ function grade(value) {
   if (r.mode === 'quick') saveRun()
   document.getElementById('inputArea').hidden = true
   document.getElementById('result').innerHTML =
-    `<div class="${ok ? 'result' : 'retry'}"><b>${ok ? 'Teisingai! +2 XP' : 'Review this one'}</b><p>${value ? 'You wrote ' + esc(value) : 'Answer revealed'}</p><h2>${esc(t.answer)}</h2>${t.pieces ? t.pieces.map((x, j) => `<div class="entry"><b>${x}</b> · ${t.why[j]}</div>`).join('') : esc(why)}${t.audio ? sound(t.audio) : ''}</div><button class="primary" onclick="run.pos++;drillStep()">Continue →</button>`
+    `<div class="${ok ? 'result' : 'retry'}"><b>${ok ? 'Teisingai! +2 XP' : almost ? 'Almost! Check the marks.' : 'Review this one'}</b><p>${value ? 'You wrote ' + esc(value) : 'Answer revealed'}</p><h2>${esc(t.answer)}</h2>${t.pieces ? t.pieces.map((x, j) => `<div class="entry"><b>${x}</b> · ${t.why[j]}</div>`).join('') : esc(why)}${t.audio ? sound(t.audio) : ''}</div><button class="primary" onclick="run.pos++;drillStep()">Continue →</button>`
   main.querySelector('#result .primary').focus()
 }
 function fillCases() {

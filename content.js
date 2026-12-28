@@ -60,7 +60,7 @@ const people = [
   [
     'Jessica Shy',
     'Man patinka daina „Rudenį rūkai“.',
-    'I like the song “Rūkas.”',
+    'I like the song “Rudenį rūkai” (Fogs in Autumn).',
     'What form follows patinka here?',
     'daina',
     'dainą',
