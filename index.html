@@ -3965,7 +3965,7 @@ function validateProfile(data) {
           'history',
         ].includes(k),
     ) ||
-    !list(data.done, (i) => ints(i, 20)) ||
+    !list(data.done, (i) => ints(i, 21)) ||
     !list(data.custom, (p) => p?.length === 2 && list(p, text)) ||
     !list(data.miss, text) ||
     !map(data.days, (n) => ints(n, 1e8)) ||
@@ -4393,6 +4393,11 @@ function startCloud() {
     'In the kitchen',
     'Kava|Coffee;Arbata|Tea;Vanduo|Water;Sriuba|Soup;Pusryčiai|Breakfast;Vakarienė|Dinner',
   ],
+  [
+    '🧱',
+    'Useful sentences',
+    'Noriu kavos.|I want some coffee;Neturiu knygos.|I don’t have a book;Dirbu namie.|I work at home;Mes dirbame kartu.|We work together;Grįžtu iš miesto.|I’m coming back from town;Rašau pieštuku.|I write with a pencil;Duodu mamai knygą.|I give Mom a book',
+  ],
 ]
 const people = [
   [
@@ -4569,6 +4574,9 @@ for (const [icon, title, data] of extra)
     color: ['#ffeed4', '#dcf3ed', '#f3e8ff'][lessons.length % 3],
     words: data.split(';').map((s) => s.split('|')),
   })
+// A lesson's index is its saved id, so never move or remove one. This list alone sets the study order.
+const lessonOrder = [0, 1, 16, 14, 15, 2, 3, 6, 19, 20, 12, 13, 4, 5, 18, 7, 17, 8, 9, 10, 11]
+const place = (i) => lessonOrder.indexOf(i)
 const main = document.querySelector('main'),
   all = lessons.flatMap((l) => l.words),
   key = cloudMode ? cloudProfileKey : browserProfileKey,
@@ -4703,9 +4711,14 @@ function ask() {
     main.innerHTML = `<section class="quiz card"><h1>Puiku! 🎉</h1><h2>${i >= 0 ? 'Lesson' : 'Practice'} complete</h2><p>${score} of ${total} correct on the first try · +${score * 2} XP</p><button class="primary" onclick="show()">Continue →</button></section>`
     return
   }
+  // Words answered right on three separate days switch from choosing to typing.
   let pair = words[pos],
-    d = pos % 2
+    typed = state.cards[uid(pair[0])]?.level >= 2,
+    d = typed ? 1 : pos % 2
   q.pair = pair
+  q.d = d
+  q.typed = typed
+  q.hinted = false
   q.answer = pair[1 - d]
   q.lock = false
   q.options = mix([
@@ -4714,21 +4727,59 @@ function ask() {
       .filter((x) => x !== q.answer)
       .slice(0, 3),
   ])
-  main.innerHTML = `<section class="quiz"><div class="row"><button aria-label="Exit lesson" onclick="show()">✕</button><div class="bar expand"><div style="width:${(100 * pos) / words.length}%"></div></div>${pos + 1}/${words.length}</div><p>${pos >= total ? 'Try again · ' : ''}Choose the ${d ? 'Lithuanian' : 'English'} translation</p><h1 style="overflow-wrap:anywhere">${esc(pair[d])} ${d ? '' : sound(pair[0])}</h1>${q.options.map((x, k) => `<button class="card choice" style="overflow-wrap:anywhere" onclick="answer(${k})">${k + 1} &nbsp; ${esc(x)}</button>`).join('')}<footer aria-live="polite"></footer></section>`
+  main.innerHTML = `<section class="quiz"><div class="row"><button aria-label="Exit lesson" onclick="show()">✕</button><div class="bar expand"><div style="width:${(100 * pos) / words.length}%"></div></div>${pos + 1}/${words.length}</div><p>${pos >= total ? 'Try again · ' : ''}${typed ? 'You know this one. Type it in Lithuanian' : 'Choose the ' + (d ? 'Lithuanian' : 'English') + ' translation'}</p><h1 style="overflow-wrap:anywhere">${esc(pair[d])} ${d ? '' : sound(pair[0])}</h1>${typed ? typingForm() : q.options.map((x, k) => `<button class="card choice" style="overflow-wrap:anywhere" onclick="answer(${k})">${k + 1} &nbsp; ${esc(x)}</button>`).join('')}<footer aria-live="polite"></footer></section>`
+  if (typed) {
+    const field = document.getElementById('response')
+    document.getElementById('typing').onsubmit = (e) => {
+      e.preventDefault()
+      if (field.value.trim()) answerTyped(field.value)
+    }
+    field.focus({ preventScroll: true })
+  }
+}
+function typingForm() {
+  return `<form id="typing"><input id="response" lang="lt" aria-label="Lithuanian answer" placeholder="Write in Lithuanian" maxlength="160" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="chips letters">${Array.from(
+    'ąčęėįšųūž',
+  )
+    .map(
+      (c) =>
+        `<button type="button" onmousedown="event.preventDefault()" onclick="addLetter('${c}')">${c}</button>`,
+    )
+    .join('')}</div><button class="primary">Check answer</button><button type="button" class="back" onclick="answerTyped('')">Show answer</button></form>`
+}
+function answerTyped(value) {
+  if (!q?.typed || q.lock) return
+  // Another word with the same English meaning is also right.
+  const right = deck()
+    .filter(([, en]) => en === q.pair[1])
+    .map(([lt]) => lt)
+  const ok = right.some((x) => normalize(x) === normalize(value))
+  if (!ok && !q.hinted && right.some((x) => latin(x) === latin(value))) {
+    q.hinted = true
+    document.querySelector('footer').innerHTML =
+      '<div class="retry"><b>Almost! Check the marks.</b><br>Your letters are right. Look for ą, č, ę, ė, į, š, ų, ū or ž.</div>'
+    document.getElementById('response').focus()
+    document.querySelector('footer').scrollIntoView({ block: 'center' })
+    return
+  }
+  document.getElementById('typing').hidden = true
+  settle(ok, value || 'Answer revealed')
 }
 function answer(k) {
-  if (!q || k >= q.options.length || q.lock) return
-  q.lock = true
-  let ok = q.options[k] === q.answer,
-    w = q.pair[0]
+  if (!q || q.typed || k >= q.options.length || q.lock) return
   document.querySelectorAll('.choice').forEach((b, i) => {
     b.disabled = true
     if (q.options[i] === q.answer) b.classList.add('correct')
     else if (i === k) b.classList.add('wrong')
   })
+  settle(q.options[k] === q.answer, q.options[k])
+}
+function settle(ok, guess) {
+  q.lock = true
+  const w = q.pair[0]
   if (q.pos < q.total) {
     revisit(uid(w), ok)
-    if (!ok) logMiss('Vocabulary', q.pair[q.pos % 2], q.options[k], q.answer, q.pair.join(' — '))
+    if (!ok) logMiss('Vocabulary', q.pair[q.d], guess, q.answer, q.pair.join(' — '))
   }
   if (ok && q.pos < q.total && state.cards[uid(w)]?.level >= 0)
     state.miss = state.miss.filter((x) => x !== w)
@@ -4742,12 +4793,12 @@ function answer(k) {
   save()
   header()
   document.querySelector('footer').innerHTML =
-    `<b>${ok ? 'Teisingai! Correct!' : 'We’ll try this one again.'}</b> ${sound(w)}<p style="overflow-wrap:anywhere">${q.pair.map(esc).join(' — ')}</p><button class="primary" onclick="q.pos++;ask();window.scrollTo(0,0)">Continue →</button>`
+    `<b>${ok ? 'Teisingai! Correct!' : 'We’ll try this one again.'}</b> ${sound(w)}${q.typed && !ok ? '<p style="overflow-wrap:anywhere">You wrote: ' + esc(guess) + '</p>' : ''}<p style="overflow-wrap:anywhere">${q.pair.map(esc).join(' — ')}</p><button class="primary" onclick="q.pos++;ask();window.scrollTo(0,0)">Continue →</button>`
   document.querySelector('footer button.primary').scrollIntoView({ block: 'nearest' })
 }
 document.addEventListener('keydown', (e) => {
   if (!q || e.repeat || document.querySelector('dialog[open]')) return
-  if (!q.lock && /^[1-4]$/.test(e.key)) answer(+e.key - 1)
+  if (!q.lock && !q.typed && /^[1-4]$/.test(e.key)) answer(+e.key - 1)
   else if (q.lock && e.key === 'Enter') {
     e.preventDefault()
     document.querySelector('footer .primary')?.click()
@@ -5106,6 +5157,7 @@ function readLesson(i) {
   wrap(
     back +
       `<div class="label">Lesson ${num(i)} · ${units[Math.floor(i / 4)]}</div><h1>${title}</h1><p>${desc}</p>
+ ${wordsMissing(i).length ? `<div class="card"><b>New words ahead</b><p>This lesson uses words from the vocabulary below. Learn them first, or carry on and use the translations.</p>${wordsMissing(i).map((j) => `<button class="badge" onclick="preview(${j})">${lessons[j].icon} ${lessons[j].title} →</button>`).join(' ')}</div>` : ''}
  <div class="study"><section class="card"><h2>Notice the pattern</h2><small>Tap a dotted word to open its dictionary entry.</small><p>${intro}</p>
  ${scenes[i]
    .map((line) => {
@@ -5477,8 +5529,11 @@ function activity(html) {
 function card(icon, title, desc, action, color = '#e3f4eb', end = '›') {
   return `<button class="lesson" onclick="${action}"><span class="tile" style="background:${color}">${icon}</span><span class="expand"><b>${title}</b><small>${desc}</small></span><span class="arrow">${end}</span></button>`
 }
-const packs = ['First steps', 'Music & sport', 'Around town', 'Daily life']
-const packOf = (i) => (i < 8 ? 0 : i < 11 ? 1 : i < 15 ? 2 : 3)
+const packs = ['First steps', 'Everyday life', 'Out and about', 'Music, sport & market']
+const packOf = (i) => (place(i) < 6 ? 0 : place(i) < 12 ? 1 : place(i) < 17 ? 2 : 3)
+// Vocabulary lessons that teach the words each grammar lesson uses.
+const wordsFor = [[], [16], [14, 15], [16], [14, 15], [6, 19, 20], [12], [6, 15], [15, 6], [13, 16], [13, 16], [3, 19]]
+const wordsMissing = (i) => (count(i) ? [] : wordsFor[i].filter((j) => !state.done.includes(j)))
 function dashboard() {
   const completedVocab =
     state.activity.vocab === today() && state.done.includes(state.activity.vocabLesson)
@@ -5488,7 +5543,7 @@ function dashboard() {
     count(state.activity.grammarLesson) === 5
   const next = completedVocab
       ? state.activity.vocabLesson
-      : lessons.findIndex((_, i) => !state.done.includes(i)),
+      : (lessonOrder.find((i) => !state.done.includes(i)) ?? -1),
     lesson = completedGrammar
       ? state.activity.grammarLesson
       : count(g.last) < 5
@@ -5497,7 +5552,8 @@ function dashboard() {
   const words = dueWords().length,
     rules = dueRules().length,
     xp = state.days[date()] || 0
-  const plan = []
+  const plan = [],
+    first = lesson < 0 ? undefined : wordsMissing(lesson)[0]
   if (words) plan.push(['↻', 'Review ' + words + ' due phrases', 'Up to 10 at a time', 'start(-4)'])
   if (rules)
     plan.push([
@@ -5516,13 +5572,21 @@ function dashboard() {
       next < 0 ? 'start(-2)' : 'preview(' + next + ')',
       'vocab',
     ],
-    [
-      '✎',
-      lesson < 0 ? 'Mixed grammar' : chapters[lesson][0],
-      'Grammar worksheet · 6 min',
-      lesson < 0 ? 'show(3);review(true)' : 'openGrammar(' + lesson + ')',
-      'grammar',
-    ],
+    first === undefined
+      ? [
+          '✎',
+          lesson < 0 ? 'Mixed grammar' : chapters[lesson][0],
+          'Grammar worksheet · 6 min',
+          lesson < 0 ? 'show(3);review(true)' : 'openGrammar(' + lesson + ')',
+          'grammar',
+        ]
+      : [
+          '✎',
+          'Get ready for “' + chapters[lesson][0] + '”',
+          'Learn its words first · ' + lessons[first].title,
+          'preview(' + first + ')',
+          'grammar',
+        ],
     ['♫', 'Listen and write', 'Dictation · 3 min', "drill('listen')", 'listen'],
     ['🧩', 'Make your own sentence', 'Writing · 4 min', 'workshop()', 'build'],
   )
@@ -5532,11 +5596,11 @@ function dashboard() {
  <div class="grid"><section>${musicLink()}${quickLink()}<div class="row between"><h2>Today’s plan</h2><small>${words + rules} due</small></div>
  ${plan.map(([icon, title, desc, action, group], i) => card(icon, title, desc, action, ['#fff1ca', '#dff3ee', '#eae4ff', '#e3f0fe'][i % 4], state.activity[group] === today() ? '✓' : '›')).join('')}
  <div class="row between section"><h2>Vocabulary</h2><small>${state.done.length} / ${lessons.length}</small></div>
- ${packs.map((p, k) => `<details class="pack" ${k === packOf(next) ? 'open' : ''}><summary>${p} · ${lessons.filter((l, j) => packOf(j) === k && state.done.includes(j)).length}/${lessons.filter((l, j) => packOf(j) === k).length}</summary>${lessons.map((l, j) => (packOf(j) === k ? card(l.icon, l.title, 'Lesson ' + (j + 1) + ' · ' + l.words.length + ' phrases', 'preview(' + j + ')', l.color, state.done.includes(j) ? '✓' : '›') : '')).join('')}</details>`).join('')}
+ ${packs.map((p, k) => `<details class="pack" ${k === packOf(next) ? 'open' : ''}><summary>${p} · ${lessons.filter((l, j) => packOf(j) === k && state.done.includes(j)).length}/${lessons.filter((l, j) => packOf(j) === k).length}</summary>${lessonOrder.map((j) => [lessons[j], j]).map(([l, j]) => (packOf(j) === k ? card(l.icon, l.title, 'Lesson ' + (place(j) + 1) + ' · ' + l.words.length + ' phrases', 'preview(' + j + ')', l.color, state.done.includes(j) ? '✓' : '›') : '')).join('')}</details>`).join('')}
  </section><aside><div class="card"><div class="row between"><h3>Daily goal</h3><b>⚡ ${xp} / ${state.goal} XP</b></div>${meter(xp, state.goal)}<small>${xp >= state.goal ? 'Goal reached!' : 'Earn XP through study and review.'}</small><button class="back" onclick="show(4)">Progress & backups →</button><div class="phoneTools"><button class="badge" id="quickSync" onclick="showSync()">${cloudMode ? 'Cloud options' : pairing ? (syncSession.ready ? '● Linked' : '○ Waiting') : 'Pair devices'}</button><button class="badge" onclick="openPhoneGuide()">Install app</button></div></div>
  <div class="card feature f${Math.floor(featured / 2)}"><div class="label">Lithuania · Spotlight</div><div class="poster">${['♫', '♫', '🏀', '🏀', '⚽', '⚽'][featured]}</div><h2>${people[featured][0]}</h2><p>${people[featured][1]}</p><button class="badge" onclick="culture(${featured})">Explore all six →</button></div>
  <section class="card"><h3>Your course</h3>${[
-   ['Vocabulary', state.done.length, 20],
+   ['Vocabulary', state.done.length, lessons.length],
    ['Grammar', progress(), 60],
    ['Dialogues', chats.filter((_, i) => state.wins['chat' + i]).length, 6],
  ]
@@ -5614,11 +5678,12 @@ const bridges = [
   [3, 'Lithuanian can say Lyja without a word for it. Add ar to ask whether it’s raining.'],
   [3, 'Try separating ne- from nesuprantu. It turns suprantu (I understand) into its opposite.'],
   [11, 'Change arbata into a request. Norėčiau arbatos means I would like some tea.'],
+  [5, 'Neturiu means I don’t have. Take away ne- and you get turiu, I have.'],
 ]
 function preview(i) {
   const l = lessons[i],
     [rule, tip] = bridges[i]
-  wrap(`<button class="back" onclick="show(0)">← Today’s plan</button><div class="label">Vocabulary · Lesson ${num(i)}</div><h1>${l.title}</h1><p>Listen once, then say each phrase aloud. Tap a word to look it up.</p><div class="study"><section class="card">
+  wrap(`<button class="back" onclick="show(0)">← Today’s plan</button><div class="label">Vocabulary · Lesson ${num(place(i))}</div><h1>${l.title}</h1><p>Listen once, then say each phrase aloud. Tap a word to look it up.</p><div class="study"><section class="card">
  ${l.words.map((pair) => `<div class="entry row"><button class="wordlink expand" onclick="wordInfo(${all.indexOf(pair)})">${esc(pair[0])}<small>${esc(pair[1])}</small></button>${sound(pair[0])}</div>`).join('')}
  <button class="primary section" onclick="start(${i})">Start quiz →</button></section>
  <aside class="card word"><div class="label">Notice the pattern</div><p>${tip}</p><button class="back" onclick="openGrammar(${rule})">${chapters[rule][0]} →</button>${i >= 8 && i <= 10 ? `<button class="back" onclick="culture(${(i - 8) * 2})">See it in Lithuania →</button>` : ''}</aside></div>`)
@@ -5740,8 +5805,8 @@ function filterBook(term) {
   const query = latin(term),
     root = lookup(term)?.word
   document.getElementById('list').innerHTML =
-    [{ title: 'My phrases', words: state.custom }, ...lessons]
-      .map(({ title, words }, j) => {
+    [{ title: 'My phrases', words: state.custom, id: -1 }, ...lessonOrder.map((id) => ({ ...lessons[id], id }))]
+      .map(({ title, words, id }, j) => {
         const matches = words.filter(
           ([a, b]) =>
             [a, b].some((x) => latin(x).includes(query)) ||
@@ -5752,7 +5817,7 @@ function filterBook(term) {
             ),
         )
         return matches.length
-          ? `<section class="card"><div class="row between"><h3>${title}</h3><button class="badge" onclick="start(${j - 1})">Practice lesson →</button></div>${matches
+          ? `<section class="card"><div class="row between"><h3>${title}</h3><button class="badge" onclick="start(${id})">Practice lesson →</button></div>${matches
               .map((pair) => {
                 const [a, b] = pair
                 return `<div class="entry row"><button class="expand wordlink" onclick="wordInfo(${deck().indexOf(pair)})">${esc(a)} ${wordForms(a) ? '▤' : '›'}<small>${esc(b)}</small></button>${sound(a)}${j ? '' : `<button aria-label="Remove phrase" onclick="removeWord(${words.indexOf(pair)})">×</button>`}</div>`
@@ -6101,9 +6166,9 @@ const steps = [
   [
     'A1 · 1',
     'First exchanges',
-    'Greetings, questions and agreement. Lessons 1–4 in vocabulary and grammar.',
+    'Greetings, questions and agreement. Vocabulary lessons 1–6 and grammar lessons 1–4.',
   ],
-  ['A1 · 2', 'People and places', 'Cases, family, directions and reading. Lessons 5–8 in both courses.'],
+  ['A1 · 2', 'People and places', 'Cases, family, directions and reading. Vocabulary lessons 7–12 and grammar lessons 5–8.'],
   [
     'A1 · 3',
     'Time and conversation',
@@ -6118,7 +6183,9 @@ function pathway() {
 function assessment(i) {
   if (!i) return soundTest()
   const start = (i - 1) * 4,
-    words = mix(lessons.slice(start, i === 3 ? 20 : start + 4).flatMap((l) => l.words))
+    words = mix(
+      lessonOrder.slice((i - 1) * 6, i === 3 ? undefined : i * 6).flatMap((j) => lessons[j].words),
+    )
   const rules = mix(tasks.slice(start * 5, start * 5 + 20))
     .slice(0, 4)
     .map((t) => ({

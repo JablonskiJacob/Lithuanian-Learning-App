@@ -15,7 +15,7 @@ See [Cloud setup](CLOUD-SETUP.md) for the staged deployment on learn.sensed.fyi.
 
 ## What is included
 
-- 20 vocabulary lessons with 124 words and phrases, 12 grammar lessons and 60 worksheet prompts.
+- 21 vocabulary lessons with 131 words and phrases, 12 grammar lessons and 60 worksheet prompts.
 - 257 embedded Lithuanian speech clips, normal and slower playback, listening checks, dictation and comprehension.
 - A 32-letter alphabet guide, a case explorer, 28 noun tables, three verb tables and a searchable dictionary.
 - Six dialogue scenes and six music and sports profiles. Examples are original practice sentences. Voices are synthetic and do not represent the public figures. Optional external profile, music and phonetics links require internet access.
@@ -27,6 +27,10 @@ See [Cloud setup](CLOUD-SETUP.md) for the staged deployment on learn.sensed.fyi.
 By default, progress, errors, drafts, personal phrases and scheduling stay in browser storage under labas-v1. There is no account. Device-to-device sync is optional. Personal phrases can use a browser-provided voice, which may use an online speech service. Built-in recordings work offline.
 
 The first save each day retains a snapshot of the previous saved state. Local file storage depends on browser, profile and path. Export a JSON backup **before** changing browsers, moving the file, clearing storage or switching to a hosted copy. Import it from Notebook on the destination. Import replaces your current progress after confirmation and retains an undo copy. Never commit a learner export.
+
+Vocabulary quizzes start as multiple choice. Once a word has been right on three separate days, the quiz asks you to type it. A miss brings back multiple choice.
+
+Lesson numbers follow lessonOrder in app.js. Saved progress uses each lesson’s index in the lessons array, so add new lessons at the end and never move or remove one.
 
 Review intervals are 1, 3, 7, 14, 30 and 60 days. A miss resets the interval to tomorrow. Repeating a prompt correctly on the same day cannot advance it again. The notebook holds the 200 most recent corrections.
 

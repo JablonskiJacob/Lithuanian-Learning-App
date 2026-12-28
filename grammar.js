@@ -105,6 +105,7 @@ function readLesson(i) {
   wrap(
     back +
       `<div class="label">Lesson ${num(i)} · ${units[Math.floor(i / 4)]}</div><h1>${title}</h1><p>${desc}</p>
+ ${wordsMissing(i).length ? `<div class="card"><b>New words ahead</b><p>This lesson uses words from the vocabulary below. Learn them first, or carry on and use the translations.</p>${wordsMissing(i).map((j) => `<button class="badge" onclick="preview(${j})">${lessons[j].icon} ${lessons[j].title} →</button>`).join(' ')}</div>` : ''}
  <div class="study"><section class="card"><h2>Notice the pattern</h2><small>Tap a dotted word to open its dictionary entry.</small><p>${intro}</p>
  ${scenes[i]
    .map((line) => {

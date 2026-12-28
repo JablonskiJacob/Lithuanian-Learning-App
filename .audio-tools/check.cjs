@@ -40,8 +40,13 @@ const dom = new JSDOM(fs.readFileSync('index.html', 'utf8'), {
 const w = dom.window
 w.assert = assert
 w.eval(`
-assert.equal(lessons.length,20)
-assert.equal(all.length,124)
+assert.equal(lessons.length,21)
+assert.equal(all.length,131)
+assert.deepEqual([...lessonOrder].sort((a,b)=>a-b),lessons.map((_,i)=>i))
+assert.deepEqual(['First greetings','At the café','Counting to ten','Things around you','In the kitchen','Useful sentences'].map(t=>lessons.findIndex(l=>l.title===t)),[0,3,4,14,19,20])
+assert.equal(wordsFor.length,chapters.length)
+wordsFor.forEach((ids,i)=>ids.forEach(j=>assert.ok(place(j)<(i<4?6:12),'words before grammar '+i)))
+assert.equal(new Set(all.map(x=>x[0])).size,all.length)
 assert.equal(state.custom[0][0],'Pasimatysime')
 assert.equal(dueWords().length,6)
 assert.equal(document.querySelectorAll('nav button').length,5)
@@ -54,7 +59,7 @@ for(let j=0;j<5;j++){show(j);for(let el of main.querySelectorAll('[onclick]'))as
 show(2);filterBook('knygą');assert.match(main.textContent,/Knyga/)
 for(let x of paradigms)assert.ok(all.find(p=>p[0]===x.word),x.word)
 wordInfo(0);document.getElementById('dictionary').open=false
-for(let i=0;i<20;i++){preview(i);assert.ok(main.querySelector('button.primary'))}
+for(let i=0;i<lessons.length;i++){preview(i);assert.ok(main.querySelector('button.primary'))}
 show(0);start(-4)
 let w0=q.pair[0]
 answer(q.options.findIndex(x=>x!==q.answer))
@@ -154,6 +159,27 @@ while(q){answer(q.options.indexOf(q.answer));main.querySelector('footer .primary
 show(0)
 assert.match(main.querySelector('.grid section').querySelector('.lesson').textContent,/Being polite|Review/)
 assert.equal(state.activity.vocabLesson,1)
+`)
+w.eval(`
+// Known words are typed. Missing marks give one hint, and a real miss returns to multiple choice.
+const typeIt=(word)=>{document.getElementById('response').value=word;document.getElementById('typing').requestSubmit()}
+const kept=copy(state),pairA=all.find(x=>x[0]==='Ačiū')
+const askOne=(level)=>{state.cards[uid('Ačiū')]={level,last:today()-9,due:today()};q={i:-4,words:[pairA],total:1,score:0,pos:0};ask()}
+askOne(1);assert.ok(!q.typed&&main.querySelector('.choice'))
+askOne(2);assert.ok(q.typed&&!main.querySelector('.choice'))
+document.dispatchEvent(new window.KeyboardEvent('keydown',{key:'1',bubbles:true}));assert.ok(!q.lock)
+typeIt('aciu');assert.ok(!q.lock);assert.match(main.textContent,/Almost! Check the marks/)
+typeIt('ačiū');assert.ok(q.lock);assert.equal(q.score,1);assert.equal(state.cards[uid('Ačiū')].level,3)
+askOne(2);const notesBefore=state.notes.length;typeIt('labas');assert.ok(q.lock);assert.equal(state.notes.length,notesBefore+1)
+assert.equal(state.notes[0].guess,'labas');assert.equal(state.notes[0].question,'Thank you')
+assert.equal(q.words.length,2);q.pos++;ask();assert.ok(!q.typed&&main.querySelector('.choice'))
+askOne(2);answerTyped('');assert.equal(state.notes[0].guess,'Answer revealed')
+// Grammar waits for its words, unless the learner has already started it.
+state.done=[0];g.solved={'0-0':true,'0-1':true,'0-2':true,'0-3':true,'0-4':true};g.last=0;state.activity={};show(0)
+assert.match(main.textContent,/Get ready for “Verbs without pronouns”/);readLesson(1);assert.match(main.textContent,/New words ahead/)
+state.done=[0,16];show(0);assert.doesNotMatch(main.textContent,/Get ready for/)
+state.done=[0];g.solved['1-0']=true;show(0);assert.doesNotMatch(main.textContent,/Get ready for/)
+Object.assign(state,kept);Object.assign(g,kept.grammar);state.grammar=g;save()
 `)
 w.eval(`
 show(0)

@@ -21,8 +21,11 @@ function activity(html) {
 function card(icon, title, desc, action, color = '#e3f4eb', end = '›') {
   return `<button class="lesson" onclick="${action}"><span class="tile" style="background:${color}">${icon}</span><span class="expand"><b>${title}</b><small>${desc}</small></span><span class="arrow">${end}</span></button>`
 }
-const packs = ['First steps', 'Music & sport', 'Around town', 'Daily life']
-const packOf = (i) => (i < 8 ? 0 : i < 11 ? 1 : i < 15 ? 2 : 3)
+const packs = ['First steps', 'Everyday life', 'Out and about', 'Music, sport & market']
+const packOf = (i) => (place(i) < 6 ? 0 : place(i) < 12 ? 1 : place(i) < 17 ? 2 : 3)
+// Vocabulary lessons that teach the words each grammar lesson uses.
+const wordsFor = [[], [16], [14, 15], [16], [14, 15], [6, 19, 20], [12], [6, 15], [15, 6], [13, 16], [13, 16], [3, 19]]
+const wordsMissing = (i) => (count(i) ? [] : wordsFor[i].filter((j) => !state.done.includes(j)))
 function dashboard() {
   const completedVocab =
     state.activity.vocab === today() && state.done.includes(state.activity.vocabLesson)
@@ -32,7 +35,7 @@ function dashboard() {
     count(state.activity.grammarLesson) === 5
   const next = completedVocab
       ? state.activity.vocabLesson
-      : lessons.findIndex((_, i) => !state.done.includes(i)),
+      : (lessonOrder.find((i) => !state.done.includes(i)) ?? -1),
     lesson = completedGrammar
       ? state.activity.grammarLesson
       : count(g.last) < 5
@@ -41,7 +44,8 @@ function dashboard() {
   const words = dueWords().length,
     rules = dueRules().length,
     xp = state.days[date()] || 0
-  const plan = []
+  const plan = [],
+    first = lesson < 0 ? undefined : wordsMissing(lesson)[0]
   if (words) plan.push(['↻', 'Review ' + words + ' due phrases', 'Up to 10 at a time', 'start(-4)'])
   if (rules)
     plan.push([
@@ -60,13 +64,21 @@ function dashboard() {
       next < 0 ? 'start(-2)' : 'preview(' + next + ')',
       'vocab',
     ],
-    [
-      '✎',
-      lesson < 0 ? 'Mixed grammar' : chapters[lesson][0],
-      'Grammar worksheet · 6 min',
-      lesson < 0 ? 'show(3);review(true)' : 'openGrammar(' + lesson + ')',
-      'grammar',
-    ],
+    first === undefined
+      ? [
+          '✎',
+          lesson < 0 ? 'Mixed grammar' : chapters[lesson][0],
+          'Grammar worksheet · 6 min',
+          lesson < 0 ? 'show(3);review(true)' : 'openGrammar(' + lesson + ')',
+          'grammar',
+        ]
+      : [
+          '✎',
+          'Get ready for “' + chapters[lesson][0] + '”',
+          'Learn its words first · ' + lessons[first].title,
+          'preview(' + first + ')',
+          'grammar',
+        ],
     ['♫', 'Listen and write', 'Dictation · 3 min', "drill('listen')", 'listen'],
     ['🧩', 'Make your own sentence', 'Writing · 4 min', 'workshop()', 'build'],
   )
@@ -76,11 +88,11 @@ function dashboard() {
  <div class="grid"><section>${musicLink()}${quickLink()}<div class="row between"><h2>Today’s plan</h2><small>${words + rules} due</small></div>
  ${plan.map(([icon, title, desc, action, group], i) => card(icon, title, desc, action, ['#fff1ca', '#dff3ee', '#eae4ff', '#e3f0fe'][i % 4], state.activity[group] === today() ? '✓' : '›')).join('')}
  <div class="row between section"><h2>Vocabulary</h2><small>${state.done.length} / ${lessons.length}</small></div>
- ${packs.map((p, k) => `<details class="pack" ${k === packOf(next) ? 'open' : ''}><summary>${p} · ${lessons.filter((l, j) => packOf(j) === k && state.done.includes(j)).length}/${lessons.filter((l, j) => packOf(j) === k).length}</summary>${lessons.map((l, j) => (packOf(j) === k ? card(l.icon, l.title, 'Lesson ' + (j + 1) + ' · ' + l.words.length + ' phrases', 'preview(' + j + ')', l.color, state.done.includes(j) ? '✓' : '›') : '')).join('')}</details>`).join('')}
+ ${packs.map((p, k) => `<details class="pack" ${k === packOf(next) ? 'open' : ''}><summary>${p} · ${lessons.filter((l, j) => packOf(j) === k && state.done.includes(j)).length}/${lessons.filter((l, j) => packOf(j) === k).length}</summary>${lessonOrder.map((j) => [lessons[j], j]).map(([l, j]) => (packOf(j) === k ? card(l.icon, l.title, 'Lesson ' + (place(j) + 1) + ' · ' + l.words.length + ' phrases', 'preview(' + j + ')', l.color, state.done.includes(j) ? '✓' : '›') : '')).join('')}</details>`).join('')}
  </section><aside><div class="card"><div class="row between"><h3>Daily goal</h3><b>⚡ ${xp} / ${state.goal} XP</b></div>${meter(xp, state.goal)}<small>${xp >= state.goal ? 'Goal reached!' : 'Earn XP through study and review.'}</small><button class="back" onclick="show(4)">Progress & backups →</button><div class="phoneTools"><button class="badge" id="quickSync" onclick="showSync()">${cloudMode ? 'Cloud options' : pairing ? (syncSession.ready ? '● Linked' : '○ Waiting') : 'Pair devices'}</button><button class="badge" onclick="openPhoneGuide()">Install app</button></div></div>
  <div class="card feature f${Math.floor(featured / 2)}"><div class="label">Lithuania · Spotlight</div><div class="poster">${['♫', '♫', '🏀', '🏀', '⚽', '⚽'][featured]}</div><h2>${people[featured][0]}</h2><p>${people[featured][1]}</p><button class="badge" onclick="culture(${featured})">Explore all six →</button></div>
  <section class="card"><h3>Your course</h3>${[
-   ['Vocabulary', state.done.length, 20],
+   ['Vocabulary', state.done.length, lessons.length],
    ['Grammar', progress(), 60],
    ['Dialogues', chats.filter((_, i) => state.wins['chat' + i]).length, 6],
  ]
@@ -158,11 +170,12 @@ const bridges = [
   [3, 'Lithuanian can say Lyja without a word for it. Add ar to ask whether it’s raining.'],
   [3, 'Try separating ne- from nesuprantu. It turns suprantu (I understand) into its opposite.'],
   [11, 'Change arbata into a request. Norėčiau arbatos means I would like some tea.'],
+  [5, 'Neturiu means I don’t have. Take away ne- and you get turiu, I have.'],
 ]
 function preview(i) {
   const l = lessons[i],
     [rule, tip] = bridges[i]
-  wrap(`<button class="back" onclick="show(0)">← Today’s plan</button><div class="label">Vocabulary · Lesson ${num(i)}</div><h1>${l.title}</h1><p>Listen once, then say each phrase aloud. Tap a word to look it up.</p><div class="study"><section class="card">
+  wrap(`<button class="back" onclick="show(0)">← Today’s plan</button><div class="label">Vocabulary · Lesson ${num(place(i))}</div><h1>${l.title}</h1><p>Listen once, then say each phrase aloud. Tap a word to look it up.</p><div class="study"><section class="card">
  ${l.words.map((pair) => `<div class="entry row"><button class="wordlink expand" onclick="wordInfo(${all.indexOf(pair)})">${esc(pair[0])}<small>${esc(pair[1])}</small></button>${sound(pair[0])}</div>`).join('')}
  <button class="primary section" onclick="start(${i})">Start quiz →</button></section>
  <aside class="card word"><div class="label">Notice the pattern</div><p>${tip}</p><button class="back" onclick="openGrammar(${rule})">${chapters[rule][0]} →</button>${i >= 8 && i <= 10 ? `<button class="back" onclick="culture(${(i - 8) * 2})">See it in Lithuania →</button>` : ''}</aside></div>`)

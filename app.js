@@ -55,6 +55,9 @@ for (const [icon, title, data] of extra)
     color: ['#ffeed4', '#dcf3ed', '#f3e8ff'][lessons.length % 3],
     words: data.split(';').map((s) => s.split('|')),
   })
+// A lesson's index is its saved id, so never move or remove one. This list alone sets the study order.
+const lessonOrder = [0, 1, 16, 14, 15, 2, 3, 6, 19, 20, 12, 13, 4, 5, 18, 7, 17, 8, 9, 10, 11]
+const place = (i) => lessonOrder.indexOf(i)
 const main = document.querySelector('main'),
   all = lessons.flatMap((l) => l.words),
   key = cloudMode ? cloudProfileKey : browserProfileKey,
@@ -189,9 +192,14 @@ function ask() {
     main.innerHTML = `<section class="quiz card"><h1>Puiku! 🎉</h1><h2>${i >= 0 ? 'Lesson' : 'Practice'} complete</h2><p>${score} of ${total} correct on the first try · +${score * 2} XP</p><button class="primary" onclick="show()">Continue →</button></section>`
     return
   }
+  // Words answered right on three separate days switch from choosing to typing.
   let pair = words[pos],
-    d = pos % 2
+    typed = state.cards[uid(pair[0])]?.level >= 2,
+    d = typed ? 1 : pos % 2
   q.pair = pair
+  q.d = d
+  q.typed = typed
+  q.hinted = false
   q.answer = pair[1 - d]
   q.lock = false
   q.options = mix([
@@ -200,21 +208,59 @@ function ask() {
       .filter((x) => x !== q.answer)
       .slice(0, 3),
   ])
-  main.innerHTML = `<section class="quiz"><div class="row"><button aria-label="Exit lesson" onclick="show()">✕</button><div class="bar expand"><div style="width:${(100 * pos) / words.length}%"></div></div>${pos + 1}/${words.length}</div><p>${pos >= total ? 'Try again · ' : ''}Choose the ${d ? 'Lithuanian' : 'English'} translation</p><h1 style="overflow-wrap:anywhere">${esc(pair[d])} ${d ? '' : sound(pair[0])}</h1>${q.options.map((x, k) => `<button class="card choice" style="overflow-wrap:anywhere" onclick="answer(${k})">${k + 1} &nbsp; ${esc(x)}</button>`).join('')}<footer aria-live="polite"></footer></section>`
+  main.innerHTML = `<section class="quiz"><div class="row"><button aria-label="Exit lesson" onclick="show()">✕</button><div class="bar expand"><div style="width:${(100 * pos) / words.length}%"></div></div>${pos + 1}/${words.length}</div><p>${pos >= total ? 'Try again · ' : ''}${typed ? 'You know this one. Type it in Lithuanian' : 'Choose the ' + (d ? 'Lithuanian' : 'English') + ' translation'}</p><h1 style="overflow-wrap:anywhere">${esc(pair[d])} ${d ? '' : sound(pair[0])}</h1>${typed ? typingForm() : q.options.map((x, k) => `<button class="card choice" style="overflow-wrap:anywhere" onclick="answer(${k})">${k + 1} &nbsp; ${esc(x)}</button>`).join('')}<footer aria-live="polite"></footer></section>`
+  if (typed) {
+    const field = document.getElementById('response')
+    document.getElementById('typing').onsubmit = (e) => {
+      e.preventDefault()
+      if (field.value.trim()) answerTyped(field.value)
+    }
+    field.focus({ preventScroll: true })
+  }
+}
+function typingForm() {
+  return `<form id="typing"><input id="response" lang="lt" aria-label="Lithuanian answer" placeholder="Write in Lithuanian" maxlength="160" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="chips letters">${Array.from(
+    'ąčęėįšųūž',
+  )
+    .map(
+      (c) =>
+        `<button type="button" onmousedown="event.preventDefault()" onclick="addLetter('${c}')">${c}</button>`,
+    )
+    .join('')}</div><button class="primary">Check answer</button><button type="button" class="back" onclick="answerTyped('')">Show answer</button></form>`
+}
+function answerTyped(value) {
+  if (!q?.typed || q.lock) return
+  // Another word with the same English meaning is also right.
+  const right = deck()
+    .filter(([, en]) => en === q.pair[1])
+    .map(([lt]) => lt)
+  const ok = right.some((x) => normalize(x) === normalize(value))
+  if (!ok && !q.hinted && right.some((x) => latin(x) === latin(value))) {
+    q.hinted = true
+    document.querySelector('footer').innerHTML =
+      '<div class="retry"><b>Almost! Check the marks.</b><br>Your letters are right. Look for ą, č, ę, ė, į, š, ų, ū or ž.</div>'
+    document.getElementById('response').focus()
+    document.querySelector('footer').scrollIntoView({ block: 'center' })
+    return
+  }
+  document.getElementById('typing').hidden = true
+  settle(ok, value || 'Answer revealed')
 }
 function answer(k) {
-  if (!q || k >= q.options.length || q.lock) return
-  q.lock = true
-  let ok = q.options[k] === q.answer,
-    w = q.pair[0]
+  if (!q || q.typed || k >= q.options.length || q.lock) return
   document.querySelectorAll('.choice').forEach((b, i) => {
     b.disabled = true
     if (q.options[i] === q.answer) b.classList.add('correct')
     else if (i === k) b.classList.add('wrong')
   })
+  settle(q.options[k] === q.answer, q.options[k])
+}
+function settle(ok, guess) {
+  q.lock = true
+  const w = q.pair[0]
   if (q.pos < q.total) {
     revisit(uid(w), ok)
-    if (!ok) logMiss('Vocabulary', q.pair[q.pos % 2], q.options[k], q.answer, q.pair.join(' — '))
+    if (!ok) logMiss('Vocabulary', q.pair[q.d], guess, q.answer, q.pair.join(' — '))
   }
   if (ok && q.pos < q.total && state.cards[uid(w)]?.level >= 0)
     state.miss = state.miss.filter((x) => x !== w)
@@ -228,12 +274,12 @@ function answer(k) {
   save()
   header()
   document.querySelector('footer').innerHTML =
-    `<b>${ok ? 'Teisingai! Correct!' : 'We’ll try this one again.'}</b> ${sound(w)}<p style="overflow-wrap:anywhere">${q.pair.map(esc).join(' — ')}</p><button class="primary" onclick="q.pos++;ask();window.scrollTo(0,0)">Continue →</button>`
+    `<b>${ok ? 'Teisingai! Correct!' : 'We’ll try this one again.'}</b> ${sound(w)}${q.typed && !ok ? '<p style="overflow-wrap:anywhere">You wrote: ' + esc(guess) + '</p>' : ''}<p style="overflow-wrap:anywhere">${q.pair.map(esc).join(' — ')}</p><button class="primary" onclick="q.pos++;ask();window.scrollTo(0,0)">Continue →</button>`
   document.querySelector('footer button.primary').scrollIntoView({ block: 'nearest' })
 }
 document.addEventListener('keydown', (e) => {
   if (!q || e.repeat || document.querySelector('dialog[open]')) return
-  if (!q.lock && /^[1-4]$/.test(e.key)) answer(+e.key - 1)
+  if (!q.lock && !q.typed && /^[1-4]$/.test(e.key)) answer(+e.key - 1)
   else if (q.lock && e.key === 'Enter') {
     e.preventDefault()
     document.querySelector('footer .primary')?.click()

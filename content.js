@@ -55,6 +55,11 @@ const extra = [
     'In the kitchen',
     'Kava|Coffee;Arbata|Tea;Vanduo|Water;Sriuba|Soup;Pusryčiai|Breakfast;Vakarienė|Dinner',
   ],
+  [
+    '🧱',
+    'Useful sentences',
+    'Noriu kavos.|I want some coffee;Neturiu knygos.|I don’t have a book;Dirbu namie.|I work at home;Mes dirbame kartu.|We work together;Grįžtu iš miesto.|I’m coming back from town;Rašau pieštuku.|I write with a pencil;Duodu mamai knygą.|I give Mom a book',
+  ],
 ]
 const people = [
   [

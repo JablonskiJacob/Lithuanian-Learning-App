@@ -1,5 +1,5 @@
 const prefix = 'labas-lt-app-'
-const cacheName = prefix + 'd32038cc04a58962'
+const cacheName = prefix + '7840d6c754ed1638'
 const root = new URL('./', self.location.href)
 const resources = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png']
 self.addEventListener('install', (e) =>

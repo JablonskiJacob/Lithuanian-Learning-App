@@ -137,9 +137,9 @@ const steps = [
   [
     'A1 · 1',
     'First exchanges',
-    'Greetings, questions and agreement. Lessons 1–4 in vocabulary and grammar.',
+    'Greetings, questions and agreement. Vocabulary lessons 1–6 and grammar lessons 1–4.',
   ],
-  ['A1 · 2', 'People and places', 'Cases, family, directions and reading. Lessons 5–8 in both courses.'],
+  ['A1 · 2', 'People and places', 'Cases, family, directions and reading. Vocabulary lessons 7–12 and grammar lessons 5–8.'],
   [
     'A1 · 3',
     'Time and conversation',
@@ -154,7 +154,9 @@ function pathway() {
 function assessment(i) {
   if (!i) return soundTest()
   const start = (i - 1) * 4,
-    words = mix(lessons.slice(start, i === 3 ? 20 : start + 4).flatMap((l) => l.words))
+    words = mix(
+      lessonOrder.slice((i - 1) * 6, i === 3 ? undefined : i * 6).flatMap((j) => lessons[j].words),
+    )
   const rules = mix(tasks.slice(start * 5, start * 5 + 20))
     .slice(0, 4)
     .map((t) => ({

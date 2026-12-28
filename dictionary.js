@@ -113,8 +113,8 @@ function filterBook(term) {
   const query = latin(term),
     root = lookup(term)?.word
   document.getElementById('list').innerHTML =
-    [{ title: 'My phrases', words: state.custom }, ...lessons]
-      .map(({ title, words }, j) => {
+    [{ title: 'My phrases', words: state.custom, id: -1 }, ...lessonOrder.map((id) => ({ ...lessons[id], id }))]
+      .map(({ title, words, id }, j) => {
         const matches = words.filter(
           ([a, b]) =>
             [a, b].some((x) => latin(x).includes(query)) ||
@@ -125,7 +125,7 @@ function filterBook(term) {
             ),
         )
         return matches.length
-          ? `<section class="card"><div class="row between"><h3>${title}</h3><button class="badge" onclick="start(${j - 1})">Practice lesson →</button></div>${matches
+          ? `<section class="card"><div class="row between"><h3>${title}</h3><button class="badge" onclick="start(${id})">Practice lesson →</button></div>${matches
               .map((pair) => {
                 const [a, b] = pair
                 return `<div class="entry row"><button class="expand wordlink" onclick="wordInfo(${deck().indexOf(pair)})">${esc(a)} ${wordForms(a) ? '▤' : '›'}<small>${esc(b)}</small></button>${sound(a)}${j ? '' : `<button aria-label="Remove phrase" onclick="removeWord(${words.indexOf(pair)})">×</button>`}</div>`
