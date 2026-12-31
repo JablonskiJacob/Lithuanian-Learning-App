@@ -247,6 +247,9 @@ test('settings preview cancels mid-quiz and persists separately from personal pr
     this.open = false
     this.dispatchEvent(new w.Event('close'))
   }
+  // The test browser cannot play sound.
+  w.HTMLMediaElement.prototype.play = () => Promise.resolve()
+  w.HTMLMediaElement.prototype.pause = () => {}
   w.learn(1)
   const quiz = w.eval('lane')
   const original = JSON.stringify(c.browser())
