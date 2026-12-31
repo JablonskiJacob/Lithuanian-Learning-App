@@ -1,0 +1,221 @@
+/* The guided lane, the Today page and Explore. */
+.inLane header,
+.inLane #saveBadge {
+  display: none;
+}
+.lane {
+  max-width: 620px;
+  margin: 0 auto;
+}
+.laneTop {
+  margin-bottom: 26px;
+}
+.laneTop .bar {
+  margin: 0;
+}
+.laneHead {
+  margin: 8px 0 24px;
+}
+.lane h1 {
+  font-size: clamp(27px, 6vw, 38px);
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+.lane .big {
+  font-size: 20px;
+}
+.lane .primary {
+  margin-top: 16px;
+}
+.wide {
+  width: 100%;
+}
+.primary:disabled {
+  opacity: 0.45;
+}
+.example {
+  border-left: 4px solid #ffcf65;
+  padding: 4px 0 4px 16px;
+  margin-top: 22px;
+}
+.example .row {
+  gap: 6px;
+}
+.listen {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #08795b;
+  color: white;
+  font-size: 32px;
+  margin-right: 14px;
+}
+.listen:hover {
+  background: #098864;
+}
+.lane .choice {
+  margin: 0 0 12px;
+  padding: 16px 18px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.lane .choice span {
+  opacity: 0.55;
+  margin-right: 8px;
+}
+.answerLine,
+.tileBank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.answerLine {
+  min-height: 62px;
+  align-items: center;
+  border-bottom: 2px solid #cfdccf;
+  padding: 8px 0;
+  margin-bottom: 18px;
+}
+.tileWord {
+  border: 1px solid #cfdccf;
+  border-radius: 12px;
+  padding: 11px 15px;
+  background: white;
+  box-shadow: 0 2px #dfe7df;
+  font-size: 18px;
+  font-weight: 700;
+}
+.tileWord.spent {
+  visibility: hidden;
+}
+.talk .bubble.now {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.lane .talk + details {
+  margin: 0 0 18px;
+}
+.lane details {
+  margin-top: 14px;
+}
+.lane .row small {
+  white-space: nowrap;
+}
+.tally,
+.weekDots {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+}
+.tally > div {
+  flex: 1;
+  text-align: center;
+  background: #e6f6ed;
+  border-radius: 16px;
+  padding: 16px 6px;
+}
+.tally b {
+  display: block;
+  font-size: 30px;
+}
+.weekDots {
+  justify-content: space-between;
+  gap: 4px;
+  margin: 16px 0 6px;
+  text-align: center;
+  font-size: 13px;
+}
+.weekDots i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 5px;
+  border-radius: 50%;
+  background: #edf0e9;
+  font-style: normal;
+  font-weight: 800;
+}
+.weekDots .on i {
+  background: #16ad78;
+  color: white;
+}
+.today {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.today .card {
+  margin-top: 20px;
+}
+.today .hero .primary {
+  font-size: 19px;
+  padding: 17px 34px;
+}
+.part {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 11px 0;
+}
+.part > span {
+  font-size: 22px;
+  width: 30px;
+  text-align: center;
+}
+.part small {
+  display: block;
+}
+.exploreGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.grammar .exploreGrid .lesson {
+  margin-top: 14px;
+}
+.night .tileWord {
+  background: var(--raised);
+  color: var(--text);
+  border-color: var(--line);
+  box-shadow: 0 2px #07100f;
+}
+.night .answerLine {
+  border-color: var(--line);
+}
+.night .listen {
+  background: #5ed8aa;
+  color: #09281d;
+}
+.night .tally > div {
+  background: var(--green);
+}
+.night .weekDots i {
+  background: var(--raised);
+}
+.night .weekDots .on i {
+  background: #5ed8aa;
+  color: #09281d;
+}
+.night .choice:disabled {
+  color: var(--text);
+}
+.night .choice.correct {
+  background: var(--green);
+  color: #a3f6d2;
+}
+@media (max-width: 780px) {
+  nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .exploreGrid {
+    display: block;
+  }
+  .inLane main {
+    padding-top: calc(14px + env(safe-area-inset-top));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .laneTop {
+    margin-bottom: 18px;
+  }
+}

@@ -55,8 +55,15 @@ for (const [icon, title, data] of extra)
     color: ['#ffeed4', '#dcf3ed', '#f3e8ff'][lessons.length % 3],
     words: data.split(';').map((s) => s.split('|')),
   })
-// A lesson's index is its saved id, so never move or remove one. This list alone sets the study order.
-const lessonOrder = [0, 1, 16, 14, 15, 2, 3, 6, 19, 20, 12, 13, 4, 5, 18, 7, 17, 8, 9, 10, 11]
+for (const [icon, title, , , data] of moreLessons)
+  lessons.push({
+    icon,
+    title,
+    color: ['#ffeed4', '#dcf3ed', '#f3e8ff'][lessons.length % 3],
+    words: data.split('\n').map((s) => s.split('|').slice(0, 2)),
+  })
+// A lesson's index is its saved id, so never move or remove one. packList alone sets the study order.
+const lessonOrder = packList.flatMap(([, ids]) => ids)
 const place = (i) => lessonOrder.indexOf(i)
 const main = document.querySelector('main'),
   all = lessons.flatMap((l) => l.words),
@@ -66,7 +73,7 @@ try {
   Object.assign(state, cloudMode ? cloudCache.profile : JSON.parse(localStorage.getItem(key)))
 } catch {}
 let page = 0,
-  q,
+  lane = null,
   timer
 const esc = (s) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
@@ -86,10 +93,17 @@ function header() {
   let i = state.days[date()] ? 0 : 1,
     n = 0
   while (state.days[date(i++)]) n++
-  document.querySelector('nav').innerHTML = ['Learn', 'Practice', 'Words', 'Grammar', 'Notebook']
+  // Grammar is page 3 and opens from Explore.
+  const open = page === 3 ? 1 : page
+  document.querySelector('nav').innerHTML = [
+    ['Today', 0],
+    ['Explore', 1],
+    ['Words', 2],
+    ['Notebook', 4],
+  ]
     .map(
-      (s, i) =>
-        `<button class="${page === i ? 'active' : ''}" aria-current="${page === i ? 'page' : 'false'}" onclick="show(${i})">${menuIcon(i)}${s}</button>`,
+      ([s, i]) =>
+        `<button class="${open === i ? 'active' : ''}" aria-current="${open === i ? 'page' : 'false'}" onclick="show(${i})">${menuIcon(i)}${s}</button>`,
     )
     .join('')
   if (cloudAvailable) {
@@ -108,6 +122,7 @@ function header() {
     `<span title="Day streak">🔥 ${n}</span><span>⚡ ${Object.values(state.days).reduce((a, b) => a + b, 0)} XP</span>`
 }
 function sound(w) {
+  if (!canSpeak(w)) return ''
   return `<button class="sound" title="Listen in Lithuanian" aria-label="Listen in Lithuanian" data-word="${esc(w)}" onclick="speak(this.dataset.word)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h4l6-5v16l-6-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button><button class="slow" title="Play slowly" aria-label="Play slowly" data-word="${esc(w)}" onclick="speak(this.dataset.word,.75)">0.75×</button>`
 }
 
@@ -134,7 +149,7 @@ function speak(w, speed = 1) {
     const audio = (player = new Audio('data:audio/mpeg;base64,' + clip))
     audio.playbackRate = speed
     audio.preservesPitch = true
-    audio.play().catch(() => {
+    audio.play()?.catch(() => {
       if (player === audio) browserVoice(w, speed)
     })
   } else browserVoice(w, speed)
@@ -161,127 +176,3 @@ function mix(a) {
     .map((x) => x[1])
 }
 const studiedWords = () => all.filter(([w]) => state.cards[uid(w)])
-function start(i) {
-  let words =
-    i === -4
-      ? dueWords().slice(0, 10)
-      : i >= 0
-        ? lessons[i].words
-        : i === -1
-          ? state.custom
-          : i === -2
-            ? mix(poolWords()).slice(0, 10)
-            : [...all, ...state.custom].filter((x) => state.miss.includes(x[0]))
-  if (!words.length) return i === -1 ? show(2) : toast('No missed answers to review yet.')
-  q = { i, words: mix(words), total: words.length, score: 0, pos: 0 }
-  window.scrollTo(0, 0)
-  ask()
-}
-function ask() {
-  stopAudio()
-  let { i, pos, total, words, score } = q
-  if (pos === words.length) {
-    q = null
-    if (i >= 0) {
-      state.activity.vocab = today()
-      state.activity.vocabLesson = i
-    } else if (state.done.length === lessons.length) state.activity.vocab = today()
-    if (i >= 0 && !state.done.includes(i)) state.done.push(i)
-    save()
-    header()
-    main.innerHTML = `<section class="quiz card"><h1>Puiku! 🎉</h1><h2>${i >= 0 ? 'Lesson' : 'Practice'} complete</h2><p>${score} of ${total} correct on the first try · +${score * 2} XP</p><button class="primary" onclick="show()">Continue →</button></section>`
-    return
-  }
-  // Words answered right on three separate days switch from choosing to typing.
-  let pair = words[pos],
-    typed = state.cards[uid(pair[0])]?.level >= 2,
-    d = typed ? 1 : pos % 2
-  q.pair = pair
-  q.d = d
-  q.typed = typed
-  q.hinted = false
-  q.answer = pair[1 - d]
-  q.lock = false
-  q.options = mix([
-    q.answer,
-    ...[...new Set([...mix(words), ...mix(all)].filter((x) => x[d] !== pair[d]).map((x) => x[1 - d]))]
-      .filter((x) => x !== q.answer)
-      .slice(0, 3),
-  ])
-  main.innerHTML = `<section class="quiz"><div class="row"><button aria-label="Exit lesson" onclick="show()">✕</button><div class="bar expand"><div style="width:${(100 * pos) / words.length}%"></div></div>${pos + 1}/${words.length}</div><p>${pos >= total ? 'Try again · ' : ''}${typed ? 'You know this one. Type it in Lithuanian' : 'Choose the ' + (d ? 'Lithuanian' : 'English') + ' translation'}</p><h1 style="overflow-wrap:anywhere">${esc(pair[d])} ${d ? '' : sound(pair[0])}</h1>${typed ? typingForm() : q.options.map((x, k) => `<button class="card choice" style="overflow-wrap:anywhere" onclick="answer(${k})">${k + 1} &nbsp; ${esc(x)}</button>`).join('')}<footer aria-live="polite"></footer></section>`
-  if (typed) {
-    const field = document.getElementById('response')
-    document.getElementById('typing').onsubmit = (e) => {
-      e.preventDefault()
-      if (field.value.trim()) answerTyped(field.value)
-    }
-    field.focus({ preventScroll: true })
-  }
-}
-function typingForm() {
-  return `<form id="typing"><input id="response" lang="lt" aria-label="Lithuanian answer" placeholder="Write in Lithuanian" maxlength="160" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="chips letters">${Array.from(
-    'ąčęėįšųūž',
-  )
-    .map(
-      (c) =>
-        `<button type="button" onmousedown="event.preventDefault()" onclick="addLetter('${c}')">${c}</button>`,
-    )
-    .join('')}</div><button class="primary">Check answer</button><button type="button" class="back" onclick="answerTyped('')">Show answer</button></form>`
-}
-function answerTyped(value) {
-  if (!q?.typed || q.lock) return
-  // Another word with the same English meaning is also right.
-  const right = deck()
-    .filter(([, en]) => en === q.pair[1])
-    .map(([lt]) => lt)
-  const ok = right.some((x) => normalize(x) === normalize(value))
-  if (!ok && !q.hinted && right.some((x) => latin(x) === latin(value))) {
-    q.hinted = true
-    document.querySelector('footer').innerHTML =
-      '<div class="retry"><b>Almost! Check the marks.</b><br>Your letters are right. Look for ą, č, ę, ė, į, š, ų, ū or ž.</div>'
-    document.getElementById('response').focus()
-    document.querySelector('footer').scrollIntoView({ block: 'center' })
-    return
-  }
-  document.getElementById('typing').hidden = true
-  settle(ok, value || 'Answer revealed')
-}
-function answer(k) {
-  if (!q || q.typed || k >= q.options.length || q.lock) return
-  document.querySelectorAll('.choice').forEach((b, i) => {
-    b.disabled = true
-    if (q.options[i] === q.answer) b.classList.add('correct')
-    else if (i === k) b.classList.add('wrong')
-  })
-  settle(q.options[k] === q.answer, q.options[k])
-}
-function settle(ok, guess) {
-  q.lock = true
-  const w = q.pair[0]
-  if (q.pos < q.total) {
-    revisit(uid(w), ok)
-    if (!ok) logMiss('Vocabulary', q.pair[q.d], guess, q.answer, q.pair.join(' — '))
-  }
-  if (ok && q.pos < q.total && state.cards[uid(w)]?.level >= 0)
-    state.miss = state.miss.filter((x) => x !== w)
-  if (!ok) {
-    if (!state.miss.includes(w)) state.miss.push(w)
-    q.words.push(q.pair)
-  } else if (q.pos < q.total) {
-    q.score++
-    state.days[date()] = (state.days[date()] || 0) + 2
-  }
-  save()
-  header()
-  document.querySelector('footer').innerHTML =
-    `<b>${ok ? 'Teisingai! Correct!' : 'We’ll try this one again.'}</b> ${sound(w)}${q.typed && !ok ? '<p style="overflow-wrap:anywhere">You wrote: ' + esc(guess) + '</p>' : ''}<p style="overflow-wrap:anywhere">${q.pair.map(esc).join(' — ')}</p><button class="primary" onclick="q.pos++;ask();window.scrollTo(0,0)">Continue →</button>`
-  document.querySelector('footer button.primary').scrollIntoView({ block: 'nearest' })
-}
-document.addEventListener('keydown', (e) => {
-  if (!q || e.repeat || document.querySelector('dialog[open]')) return
-  if (!q.lock && !q.typed && /^[1-4]$/.test(e.key)) answer(+e.key - 1)
-  else if (q.lock && e.key === 'Enter') {
-    e.preventDefault()
-    document.querySelector('footer .primary')?.click()
-  }
-})

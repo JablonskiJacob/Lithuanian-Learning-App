@@ -8,17 +8,14 @@ See [Cloud setup](CLOUD-SETUP.md) for the staged deployment on learn.sensed.fyi.
 
 ## A first session
 
-1. Start with **Learn → Get to know the sounds**. Tap letters to hear example words.
-2. Preview **First greetings**, then try the quiz. Open **Grammar → Who is here?** and try the worksheet.
-3. Under **Practice**, try listening, a conversation, or a profile in **Lithuania up close**. Use the sentence workshop to choose a tense and a pattern.
-4. Visit **Notebook** to review corrections, choose a daily goal and export a progress backup.
+Press **Start** on Today. The session reviews what is due, teaches a few new words, adds a little grammar and ends with a short conversation. You can leave and continue later the same day on that device. Everything else is under **Explore**. Notebook holds corrections, backups and the daily session size.
 
 ## What is included
 
-- 21 vocabulary lessons with 131 words and phrases, 12 grammar lessons and 60 worksheet prompts.
-- 257 embedded Lithuanian speech clips, normal and slower playback, listening checks, dictation and comprehension.
-- A 32-letter alphabet guide, a case explorer, 28 noun tables, three verb tables and a searchable dictionary.
-- Six dialogue scenes and six music and sports profiles. Examples are original practice sentences. Voices are synthetic and do not represent the public figures. Optional external profile, music and phonetics links require internet access.
+- 67 vocabulary lessons with 502 words and phrases, each with an example sentence, 12 grammar lessons and 60 worksheet prompts.
+- 257 embedded Lithuanian speech clips for the first 21 lessons. Later lessons use a Lithuanian browser voice when there is one and skip listening when there is not. Clips have normal and slower playback, listening checks, dictation and comprehension.
+- A 32-letter alphabet guide, a case explorer, 28 noun tables, 29 verb tables and a searchable dictionary.
+- 16 dialogue scenes and six music and sports profiles. Examples are original practice sentences. Voices are synthetic and do not represent the public figures. Optional external profile, music and phonetics links require internet access.
 - 216 combinations in the sentence workshop, generated case exercises, a sound check and three beginner checkpoints. The level names are study guides. The app does not certify proficiency. A2 through B2 are future plans.
 - The sentence workshop accepts any order of the right words. Other written tasks recognize specific answers and selected variants, so some grammatically valid answers can be marked wrong. Dictation allows one retry when only the Lithuanian marks are wrong.
 
@@ -28,9 +25,9 @@ By default, progress, errors, drafts, personal phrases and scheduling stay in br
 
 The first save each day retains a snapshot of the previous saved state. Local file storage depends on browser, profile and path. Export a JSON backup **before** changing browsers, moving the file, clearing storage or switching to a hosted copy. Import it from Notebook on the destination. Import replaces your current progress after confirmation and retains an undo copy. Never commit a learner export.
 
-Vocabulary quizzes start as multiple choice. Once a word has been right on three separate days, the quiz asks you to type it. A miss brings back multiple choice.
+A new word is met, heard, picked, used in a sentence and typed. Reviews start with choosing, move to building a sentence, and ask for typing once a word has been right on three separate days. A miss starts the word over.
 
-Lesson numbers follow lessonOrder in app.js. Saved progress uses each lesson’s index in the lessons array, so add new lessons at the end and never move or remove one.
+New lessons live in course.js, where packList sets the study order. lane.js runs the daily session. NATIVE-CHECK.md lists the Lithuanian that still needs a native speaker. Saved progress uses each lesson’s index in the lessons array, so add new lessons at the end and never move or remove one.
 
 Review intervals are 1, 3, 7, 14, 30 and 60 days. A miss resets the interval to tomorrow. Repeating a prompt correctly on the same day cannot advance it again. The notebook holds the 200 most recent corrections.
 

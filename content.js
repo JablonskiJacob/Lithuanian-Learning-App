@@ -177,3 +177,5 @@ const soundWords =
   'Ausis Bitė Cukrus Čia Diena Ežeras Ėriukas Filmas Gatvė Himnas Inkstas Ilgas Yra Jūra Katė Lietus Mama Namas Obuolys Pienas Rytas Saulė Šuo Tiltas Upė Ūkis Vėjas Zuikis Žuvis Ką Dėžę Knygų Įvartis Rūta Rūkas Labas Labai Lūpa Liepa Vaikas Paukštis Duona Sūris Jis Jūs Siūlas'.split(
     ' ',
   )
+
+chats.push(...moreChats)

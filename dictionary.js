@@ -125,7 +125,7 @@ function filterBook(term) {
             ),
         )
         return matches.length
-          ? `<section class="card"><div class="row between"><h3>${title}</h3><button class="badge" onclick="start(${id})">Practice lesson →</button></div>${matches
+          ? `<section class="card"><div class="row between"><h3>${title}</h3><button class="badge" onclick="${id < 0 ? 'reviewWords(state.custom)' : 'preview(' + id + ')'}">${id < 0 ? 'Practice' : 'Open lesson'} →</button></div>${matches
               .map((pair) => {
                 const [a, b] = pair
                 return `<div class="entry row"><button class="expand wordlink" onclick="wordInfo(${deck().indexOf(pair)})">${esc(a)} ${wordForms(a) ? '▤' : '›'}<small>${esc(b)}</small></button>${sound(a)}${j ? '' : `<button aria-label="Remove phrase" onclick="removeWord(${words.indexOf(pair)})">×</button>`}</div>`

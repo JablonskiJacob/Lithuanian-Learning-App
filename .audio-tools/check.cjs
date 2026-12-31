@@ -40,8 +40,14 @@ const dom = new JSDOM(fs.readFileSync('index.html', 'utf8'), {
 const w = dom.window
 w.assert = assert
 w.eval(`
-assert.equal(lessons.length,21)
-assert.equal(all.length,131)
+assert.equal(lessons.length,67)
+assert.equal(all.length,502)
+assert.equal(bridges.length,lessons.length)
+assert.equal(chatNeeds.length,chats.length)
+assert.equal(conjugations.length,29)
+for(const c of conjugations)for(const row of c.slice(2))assert.equal(row.split(' ').length,6,c[0])
+for(const pair of all)assert.ok(sentenceOf(pair),'sentence for '+pair[0])
+for(const [word,x] of sentences){assert.ok(all.some(p=>p[0]===word),word);assert.equal(x.marked.split('*').length,3,word)}
 assert.deepEqual([...lessonOrder].sort((a,b)=>a-b),lessons.map((_,i)=>i))
 assert.deepEqual(['First greetings','At the café','Counting to ten','Things around you','In the kitchen','Useful sentences'].map(t=>lessons.findIndex(l=>l.title===t)),[0,3,4,14,19,20])
 assert.equal(wordsFor.length,chapters.length)
@@ -49,10 +55,10 @@ wordsFor.forEach((ids,i)=>ids.forEach(j=>assert.ok(place(j)<(i<4?6:12),'words be
 assert.equal(new Set(all.map(x=>x[0])).size,all.length)
 assert.equal(state.custom[0][0],'Pasimatysime')
 assert.equal(dueWords().length,6)
-assert.equal(document.querySelectorAll('nav button').length,5)
+assert.equal(document.querySelectorAll('nav button').length,4)
 assert.equal(state.done[0],0)
-for(let [word] of all)assert.ok(recordings.has(word.toLowerCase()),word)
-for(let c of chats)for(let line of c.slice(2))for(let i of [0,3])assert.ok(recordings.has(line.split('|')[i].toLowerCase()))
+for(let l of lessons.slice(0,21))for(let [word] of l.words)assert.ok(recordings.has(word.toLowerCase()),word)
+for(let c of chats.slice(0,6))for(let line of c.slice(2))for(let i of [0,3])assert.ok(recordings.has(line.split('|')[i].toLowerCase()))
 for(let p of people)assert.ok(recordings.has(p[1].toLowerCase()))
 for(let [a,w] of alphabet){assert.ok(recordings.has(w.toLowerCase()));assert.ok(w.toUpperCase().includes(a))}
 for(let j=0;j<5;j++){show(j);for(let el of main.querySelectorAll('[onclick]'))assert.equal(typeof el.onclick,'function',el.outerHTML)}
@@ -60,10 +66,12 @@ show(2);filterBook('knygą');assert.match(main.textContent,/Knyga/)
 for(let x of paradigms)assert.ok(all.find(p=>p[0]===x.word),x.word)
 wordInfo(0);document.getElementById('dictionary').open=false
 for(let i=0;i<lessons.length;i++){preview(i);assert.ok(main.querySelector('button.primary'))}
-show(0);start(-4)
-let w0=q.pair[0]
-answer(q.options.findIndex(x=>x!==q.answer))
-while(q){main.querySelector('footer .primary').click();if(q)answer(q.options.indexOf(q.answer))}
+// One miss in a review comes back in the same round and again tomorrow.
+const finishRound=()=>{while(lane){if(laneNow.accept)laneAnswer(laneNow.answer);laneNext()}}
+reviewWords(dueWords())
+let w0=lane.steps[0].w
+laneAnswer('');assert.ok(lane.steps.some(x=>x.retry&&x.w===w0));laneNext()
+finishRound()
 assert.ok(state.miss.includes(w0))
 assert.equal(dueWords().length,0)
 assert.equal(state.cards[uid(w0)].due,today()+1)
@@ -152,50 +160,53 @@ show(2);assert.equal(main.querySelectorAll('img').length,0)
 `)
 w.eval(`
 state.activity={}
-show(0)
-assert.match(main.textContent,/First greetings|Being polite/)
-start(1)
-while(q){answer(q.options.indexOf(q.answer));main.querySelector('footer .primary').click()}
-show(0)
-assert.match(main.querySelector('.grid section').querySelector('.lesson').textContent,/Being polite|Review/)
+// A new lesson meets, hears, picks, builds and types every word, then marks the lesson done.
+for(const [w] of lessons[1].words)delete state.cards[uid(w)]
+learn(1)
+for(const [w] of lessons[1].words){
+ const kinds=lane.steps.filter(x=>x.w===w).map(x=>x.t)
+ for(const t of ['meet','hear','pick','build','type'])assert.ok(kinds.includes(t),w+' '+t)
+}
+while(lane){if(laneNow.accept)laneAnswer(laneNow.answer);laneNext()}
+assert.ok(state.done.includes(1))
 assert.equal(state.activity.vocabLesson,1)
 `)
 w.eval(`
-// Known words are typed. Missing marks give one hint, and a real miss returns to multiple choice.
-const typeIt=(word)=>{document.getElementById('response').value=word;document.getElementById('typing').requestSubmit()}
+// Known words are typed. Missing marks give one hint, and a real miss goes back to choosing.
 const kept=copy(state),pairA=all.find(x=>x[0]==='Ačiū')
-const askOne=(level)=>{state.cards[uid('Ačiū')]={level,last:today()-9,due:today()};q={i:-4,words:[pairA],total:1,score:0,pos:0};ask()}
-askOne(1);assert.ok(!q.typed&&main.querySelector('.choice'))
-askOne(2);assert.ok(q.typed&&!main.querySelector('.choice'))
-document.dispatchEvent(new window.KeyboardEvent('keydown',{key:'1',bubbles:true}));assert.ok(!q.lock)
-typeIt('aciu');assert.ok(!q.lock);assert.match(main.textContent,/Almost! Check the marks/)
-typeIt('ačiū');assert.ok(q.lock);assert.equal(q.score,1);assert.equal(state.cards[uid('Ačiū')].level,3)
-askOne(2);const notesBefore=state.notes.length;typeIt('labas');assert.ok(q.lock);assert.equal(state.notes.length,notesBefore+1)
-assert.equal(state.notes[0].guess,'labas');assert.equal(state.notes[0].question,'Thank you')
-assert.equal(q.words.length,2);q.pos++;ask();assert.ok(!q.typed&&main.querySelector('.choice'))
-askOne(2);answerTyped('');assert.equal(state.notes[0].guess,'Answer revealed')
+const askOne=(level)=>{state.cards[uid('Ačiū')]={level,last:today()-9,due:today()};reviewWords([pairA])}
+askOne(0);assert.ok(laneNow.options)
+askOne(2);assert.equal(lane.steps[0].t,'type')
+askOne(3);assert.equal(lane.steps[0].t,'gap')
+askOne(2);laneAnswer('aciu');assert.ok(!lane.answered);assert.match(main.textContent,/Almost! Check the marks/)
+laneAnswer('ačiū');assert.ok(lane.answered);assert.equal(state.cards[uid('Ačiū')].level,3)
+askOne(2);const notesBefore=state.notes.length;laneAnswer('labas');assert.equal(state.notes.length,notesBefore+1)
+assert.equal(state.notes[0].guess,'labas');assert.equal(state.notes[0].question,'Thank you');assert.equal(state.cards[uid('Ačiū')].level,-1)
+lane=null
 // Grammar waits for its words, unless the learner has already started it.
-state.done=[0];g.solved={'0-0':true,'0-1':true,'0-2':true,'0-3':true,'0-4':true};g.last=0;state.activity={};show(0)
-assert.match(main.textContent,/Get ready for “Verbs without pronouns”/);readLesson(1);assert.match(main.textContent,/New words ahead/)
-state.done=[0,16];show(0);assert.doesNotMatch(main.textContent,/Get ready for/)
-state.done=[0];g.solved['1-0']=true;show(0);assert.doesNotMatch(main.textContent,/Get ready for/)
+state.done=[0];g.solved={'0-0':true,'0-1':true,'0-2':true,'0-3':true,'0-4':true};g.last=0;state.activity={}
+assert.equal(dailyPlan().chapter,-1);readLesson(1);assert.match(main.textContent,/New words ahead/)
+state.done=[0,16];assert.equal(dailyPlan().chapter,1)
+state.done=[0];g.solved['1-0']=true;assert.equal(dailyPlan().chapter,1)
 Object.assign(state,kept);Object.assign(g,kept.grammar);state.grammar=g;save()
 `)
 w.eval(`
+// The daily session can be left and picked up again, then counts as done.
+state.done=[];state.cards={};delete state.activity.daily
 show(0)
-main.querySelector('.quickRound').click()
-assert.equal(run.items.length,5)
-grade(run.items[0].answer)
+main.querySelector('.hero .primary').click()
+assert.ok(lane.steps.length>10)
+laneNext();laneNext()
+const spot=JSON.stringify(lane.steps[lane.pos])
 show(0)
-assert.match(main.textContent,/Resume Quick Five/)
-main.querySelector('.quickRound').click()
-assert.equal(run.pos,1)
-while(run.pos<5){
- grade(run.items[run.pos].answer)
- main.querySelector('#result .primary').click()
-}
-assert.equal(unfinished(),null)
-assert.equal(state.activity.quick,today())
+assert.match(main.querySelector('.hero').textContent,/Continue/)
+main.querySelector('.hero .primary').click()
+assert.equal(JSON.stringify(lane.steps[lane.pos]),spot)
+while(lane){if(laneNow.accept)laneAnswer(laneNow.answer);laneNext()}
+assert.equal(unfinishedDaily(),null)
+assert.equal(state.activity.daily,today())
+assert.equal(studiedWords().length,5)
+validBackup(copy(state))
 const baseline=copy(state)
 delete baseline.history
 const a=copy(baseline),b=copy(baseline)

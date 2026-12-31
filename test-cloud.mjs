@@ -247,8 +247,8 @@ test('settings preview cancels mid-quiz and persists separately from personal pr
     this.open = false
     this.dispatchEvent(new w.Event('close'))
   }
-  w.start(1)
-  const quiz = w.eval('q')
+  w.learn(1)
+  const quiz = w.eval('lane')
   const original = JSON.stringify(c.browser())
   assert.equal(theme(), true)
   open()
@@ -260,7 +260,7 @@ test('settings preview cancels mid-quiz and persists separately from personal pr
   dialog.querySelector('button[type=button]').click()
   assert.equal(label(), 'Labas!')
   assert.equal(theme(), true)
-  assert.equal(w.eval('q'), quiz)
+  assert.equal(w.eval('lane'), quiz)
   open()
   field.value = '<b>Test</b>'
   toggle.click()

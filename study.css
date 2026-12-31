@@ -549,7 +549,7 @@ header {
     right: 0;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     align-items: center;
     background: white;
     border-top: 1px solid #d5e3d9;

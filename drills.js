@@ -143,7 +143,7 @@ const steps = [
   [
     'A1 · 3',
     'Time and conversation',
-    'Sport, everyday plans, past and future verbs. Complete the remaining lessons.',
+    'Introductions, everyday verbs, past and future. Vocabulary lessons 13–21 and grammar lessons 9–12.',
   ],
 ]
 function pathway() {
@@ -155,7 +155,7 @@ function assessment(i) {
   if (!i) return soundTest()
   const start = (i - 1) * 4,
     words = mix(
-      lessonOrder.slice((i - 1) * 6, i === 3 ? undefined : i * 6).flatMap((j) => lessons[j].words),
+      lessonOrder.slice((i - 1) * 6, i === 3 ? 21 : i * 6).flatMap((j) => lessons[j].words),
     )
   const rules = mix(tasks.slice(start * 5, start * 5 + 20))
     .slice(0, 4)
@@ -191,7 +191,7 @@ function assessment(i) {
             'Rytoj and -siu signal future work.',
           ]
   return [
-    ...words.slice(0, 4).map((w, j) => listening(w, j % 2 ? 'hear' : 'listen', words)),
+    ...words.filter(([w]) => canSpeak(w)).slice(0, 4).map((w, j) => listening(w, j % 2 ? 'hear' : 'listen', words)),
     ...rules,
     {
       kind: 'reading',
@@ -213,8 +213,7 @@ function assessment(i) {
 let run
 function drill(mode, level, pattern = -1, time = -1) {
   let items
-  if (mode === 'quick') items = quickFive()
-  else if (mode === 'cases') items = fillCases()
+  if (mode === 'cases') items = fillCases()
   else if (mode === 'test') items = assessment(level)
   else if (mode === 'sounds') items = soundTest()
   else if (mode === 'build') {
@@ -226,7 +225,7 @@ function drill(mode, level, pattern = -1, time = -1) {
     ).slice(0, 6))
       items.push(construct(x % 3, Math.floor(x / 3) % 6, Math.floor(x / 18) % 3, Math.floor(x / 54)))
   } else {
-    const pool = poolWords()
+    const pool = poolWords().filter(([w]) => canSpeak(w))
     items = mix(pool)
       .slice(0, 6)
       .map((w) => listening(w, mode, pool))
@@ -239,25 +238,18 @@ function drillStep() {
     t = r.items[r.pos]
   if (!t) {
     const score = Math.round((r.score / r.items.length) * 100)
-    if (r.mode === 'quick') {
-      try {
-        localStorage.removeItem(key + '-round')
-      } catch {}
-      state.activity.quick = today()
-    }
     if (r.mode === 'listen' || r.mode === 'hear') state.activity.listen = today()
     if (r.mode === 'build') state.activity.build = today()
     if (r.mode === 'test') state.tests[r.level] = Math.max(score, state.tests[r.level] || 0)
     if ((r.mode === 'sounds' || r.level === 0) && score >= 80) state.wins.sounds = true
     save()
     activity(
-      `<div class="work card"><div class="label">Session complete</div><h1>${r.score} / ${r.items.length} · ${score}%</h1><p>${score >= 80 ? 'Puiku! Great work.' : 'Open Notebook for corrections, then give it another go.'} +${r.score * 2} XP</p><button class="primary" onclick="drill(run.mode,run.level,run.pattern,run.time)">New round →</button><button class="back" onclick="show(4)">My corrections →</button><button class="back" onclick="show(0)">Today’s plan →</button></div>`,
+      `<div class="work card"><div class="label">Session complete</div><h1>${r.score} / ${r.items.length} · ${score}%</h1><p>${score >= 80 ? 'Puiku! Great work.' : 'Open Notebook for corrections, then give it another go.'} +${r.score * 2} XP</p><button class="primary" onclick="drill(run.mode,run.level,run.pattern,run.time)">New round →</button><button class="back" onclick="show(4)">My corrections →</button><button class="back" onclick="show(0)">Today →</button></div>`,
     )
     return
   }
   r.lock = false
-  if (r.mode === 'quick') saveRun()
-  activity(`<div class="work"><div class="row between"><div class="label">${r.mode === 'test' ? steps[r.level][1] : { quick: 'Quick Five', cases: 'Case endings', build: 'Sentence workshop', hear: 'Listening', listen: 'Dictation', sounds: 'Sounds' }[r.mode]}</div><b>${r.pos + 1} / ${r.items.length}</b></div>${meter(r.pos, r.items.length)}
+  activity(`<div class="work"><div class="row between"><div class="label">${r.mode === 'test' ? steps[r.level][1] : { cases: 'Case endings', build: 'Sentence workshop', hear: 'Listening', listen: 'Dictation', sounds: 'Sounds' }[r.mode]}</div><b>${r.pos + 1} / ${r.items.length}</b></div>${meter(r.pos, r.items.length)}
  <section class="card"><h2>${esc(t.prompt)}</h2>${t.instruction ? '<p>' + esc(t.instruction) + '</p>' : ''}
  ${t.audio ? '<div class="chips"><button onclick="speak(run.items[run.pos].audio)">▶ Play again</button><button onclick="speak(run.items[run.pos].audio,.75)">0.75× Slow</button></div>' : ''}
  <div id="inputArea">${
@@ -291,7 +283,6 @@ function grade(value) {
   // Dictation gives one free retry when only the marks are wrong. Checkpoints keep a single attempt.
   if (almost && r.mode !== 'test' && !t.hinted) {
     t.hinted = true
-    if (r.mode === 'quick') saveRun()
     document.getElementById('result').innerHTML =
       '<div class="retry"><b>Almost! Check the marks.</b><br>Your letters are right. Listen again for ą, č, ę, ė, į, š, ų, ū and ž.</div>'
     document.getElementById('response').focus()
@@ -310,7 +301,6 @@ function grade(value) {
     logMiss(t.kind, t.prompt, value || 'Answer revealed', t.answer, why, t.lesson)
     save()
   }
-  if (r.mode === 'quick') saveRun()
   document.getElementById('inputArea').hidden = true
   document.getElementById('result').innerHTML =
     `<div class="${ok ? 'result' : 'retry'}"><b>${ok ? 'Teisingai! +2 XP' : almost ? 'Almost! Check the marks.' : 'Review this one'}</b><p>${value ? 'You wrote ' + esc(value) : 'Answer revealed'}</p><h2>${esc(t.answer)}</h2>${t.pieces ? t.pieces.map((x, j) => `<div class="entry"><b>${x}</b> · ${t.why[j]}</div>`).join('') : esc(why)}${t.audio ? sound(t.audio) : ''}</div><button class="primary" onclick="run.pos++;drillStep()">Continue →</button>`

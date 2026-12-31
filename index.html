@@ -828,7 +828,7 @@ header {
     right: 0;
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     align-items: center;
     background: white;
     border-top: 1px solid #d5e3d9;
@@ -1566,6 +1566,227 @@ header nav button {
   .hero > svg {
     max-width: 62%;
     right: -36px;
+  }
+}
+/* The guided lane, the Today page and Explore. */
+.inLane header,
+.inLane #saveBadge {
+  display: none;
+}
+.lane {
+  max-width: 620px;
+  margin: 0 auto;
+}
+.laneTop {
+  margin-bottom: 26px;
+}
+.laneTop .bar {
+  margin: 0;
+}
+.laneHead {
+  margin: 8px 0 24px;
+}
+.lane h1 {
+  font-size: clamp(27px, 6vw, 38px);
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+.lane .big {
+  font-size: 20px;
+}
+.lane .primary {
+  margin-top: 16px;
+}
+.wide {
+  width: 100%;
+}
+.primary:disabled {
+  opacity: 0.45;
+}
+.example {
+  border-left: 4px solid #ffcf65;
+  padding: 4px 0 4px 16px;
+  margin-top: 22px;
+}
+.example .row {
+  gap: 6px;
+}
+.listen {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #08795b;
+  color: white;
+  font-size: 32px;
+  margin-right: 14px;
+}
+.listen:hover {
+  background: #098864;
+}
+.lane .choice {
+  margin: 0 0 12px;
+  padding: 16px 18px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.lane .choice span {
+  opacity: 0.55;
+  margin-right: 8px;
+}
+.answerLine,
+.tileBank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.answerLine {
+  min-height: 62px;
+  align-items: center;
+  border-bottom: 2px solid #cfdccf;
+  padding: 8px 0;
+  margin-bottom: 18px;
+}
+.tileWord {
+  border: 1px solid #cfdccf;
+  border-radius: 12px;
+  padding: 11px 15px;
+  background: white;
+  box-shadow: 0 2px #dfe7df;
+  font-size: 18px;
+  font-weight: 700;
+}
+.tileWord.spent {
+  visibility: hidden;
+}
+.talk .bubble.now {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.lane .talk + details {
+  margin: 0 0 18px;
+}
+.lane details {
+  margin-top: 14px;
+}
+.lane .row small {
+  white-space: nowrap;
+}
+.tally,
+.weekDots {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+}
+.tally > div {
+  flex: 1;
+  text-align: center;
+  background: #e6f6ed;
+  border-radius: 16px;
+  padding: 16px 6px;
+}
+.tally b {
+  display: block;
+  font-size: 30px;
+}
+.weekDots {
+  justify-content: space-between;
+  gap: 4px;
+  margin: 16px 0 6px;
+  text-align: center;
+  font-size: 13px;
+}
+.weekDots i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 5px;
+  border-radius: 50%;
+  background: #edf0e9;
+  font-style: normal;
+  font-weight: 800;
+}
+.weekDots .on i {
+  background: #16ad78;
+  color: white;
+}
+.today {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.today .card {
+  margin-top: 20px;
+}
+.today .hero .primary {
+  font-size: 19px;
+  padding: 17px 34px;
+}
+.part {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 11px 0;
+}
+.part > span {
+  font-size: 22px;
+  width: 30px;
+  text-align: center;
+}
+.part small {
+  display: block;
+}
+.exploreGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+.grammar .exploreGrid .lesson {
+  margin-top: 14px;
+}
+.night .tileWord {
+  background: var(--raised);
+  color: var(--text);
+  border-color: var(--line);
+  box-shadow: 0 2px #07100f;
+}
+.night .answerLine {
+  border-color: var(--line);
+}
+.night .listen {
+  background: #5ed8aa;
+  color: #09281d;
+}
+.night .tally > div {
+  background: var(--green);
+}
+.night .weekDots i {
+  background: var(--raised);
+}
+.night .weekDots .on i {
+  background: #5ed8aa;
+  color: #09281d;
+}
+.night .choice:disabled {
+  color: var(--text);
+}
+.night .choice.correct {
+  background: var(--green);
+  color: #a3f6d2;
+}
+@media (max-width: 780px) {
+  nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .exploreGrid {
+    display: block;
+  }
+  .inLane main {
+    padding-top: calc(14px + env(safe-area-inset-top));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .laneTop {
+    margin-bottom: 18px;
   }
 }
 </style>
@@ -3965,7 +4186,7 @@ function validateProfile(data) {
           'history',
         ].includes(k),
     ) ||
-    !list(data.done, (i) => ints(i, 21)) ||
+    !list(data.done, (i) => ints(i, 67)) ||
     !list(data.custom, (p) => p?.length === 2 && list(p, text)) ||
     !list(data.miss, text) ||
     !map(data.days, (n) => ints(n, 1e8)) ||
@@ -4107,6 +4328,7 @@ function updatedCloud(profile, rev, pending = false) {
   writeCloud({ rev, pending, profile: value })
   cloudIncoming = null
   localStorage.removeItem(key + '-round')
+  localStorage.removeItem(key + '-lane')
   location.reload()
 }
 async function syncCloud(force = false) {
@@ -4134,7 +4356,7 @@ async function syncCloud(force = false) {
         writeCloud({ rev: remote.rev, profile: remote.profile, pending: false })
       } else {
         const editing =
-          q ||
+          lane ||
           main.querySelector('#exercise,#inputArea,input:focus,#lessonBody') ||
           document.querySelector('dialog[open]:not(#cloudPanel)')
         if (!cloudCache.pending && (!editing || force)) return updatedCloud(remote.profile, remote.rev)
@@ -4336,7 +4558,878 @@ function startCloud() {
   syncCloud()
 }
 
-;const extra = [
+;// Lessons added after the first 21. Each line is: word | meaning | sentence with the *word in use* | translation.
+// Whole phrases need no sentence. NATIVE-CHECK.md lists them all for a native speaker.
+const moreLessons = [
+  [
+    '🌍',
+    'Where I’m from',
+    5,
+    'Iš (from) takes the genitive. Amerika becomes iš Amerikos.',
+    `Lietuva|Lithuania|Gyvenu *Lietuvoje*.|I live in Lithuania.
+Amerika|America|Aš iš *Amerikos*.|I’m from America.
+Šalis|Country|Lietuva yra graži *šalis*.|Lithuania is a beautiful country.
+Lietuvis|Lithuanian (man)|Mano draugas yra *lietuvis*.|My friend is Lithuanian.
+Lietuvė|Lithuanian (woman)|Mano mama yra *lietuvė*.|My mom is Lithuanian.
+Kalba|Language|Lietuvių *kalba* graži.|The Lithuanian language is beautiful.
+Angliškai|In English|Ar kalbate *angliškai*?|Do you speak English?
+Mokausi lietuvių kalbos|I’m learning Lithuanian`,
+  ],
+  [
+    '💼',
+    'Work and study',
+    6,
+    'Einu į darbą is movement toward work. Esu darbe means you are already there.',
+    `Darbas|Work, job|Einu į *darbą*.|I’m going to work.
+Mokykla|School|Vaikas eina į *mokyklą*.|The child goes to school.
+Universitetas|University|Studijuoju *universitete*.|I study at a university.
+Studentas|Student|Mano brolis yra *studentas*.|My brother is a student.
+Mokytojas|Teacher|Jis yra mūsų *mokytojas*.|He is our teacher.
+Gydytojas|Doctor|Man reikia *gydytojo*.|I need a doctor.
+Biuras|Office|Šiandien dirbu *biure*.|Today I’m working at the office.
+Kolega|Colleague|Čia mano *kolega*.|This is my colleague.`,
+  ],
+  [
+    '🔢',
+    'Eleven to nineteen',
+    5,
+    'All of these end in -lika. The thing you count goes in the genitive plural, as in vienuolika eurų.',
+    `Vienuolika|Eleven|Man *vienuolika* metų.|I’m eleven years old.
+Dvylika|Twelve|Metai turi *dvylika* mėnesių.|A year has twelve months.
+Trylika|Thirteen|Jam *trylika* metų.|He is thirteen years old.
+Keturiolika|Fourteen|Čia *keturiolika* žmonių.|There are fourteen people here.
+Penkiolika|Fifteen|Palaukite *penkiolika* minučių.|Please wait fifteen minutes.
+Šešiolika|Sixteen|Jai *šešiolika* metų.|She is sixteen years old.
+Septyniolika|Seventeen|Kaina yra *septyniolika* eurų.|The price is seventeen euros.
+Aštuoniolika|Eighteen|Mano broliui *aštuoniolika* metų.|My brother is eighteen years old.
+Devyniolika|Nineteen|Turiu *devyniolika* eurų.|I have nineteen euros.`,
+  ],
+  [
+    '💯',
+    'Twenty to a thousand',
+    5,
+    'The tens end in -dešimt. After them the thing you count is genitive plural, as in dvidešimt eurų.',
+    `Dvidešimt|Twenty|Man *dvidešimt* metų.|I’m twenty years old.
+Trisdešimt|Thirty|Laukiau *trisdešimt* minučių.|I waited thirty minutes.
+Keturiasdešimt|Forty|Bilietas kainuoja *keturiasdešimt* eurų.|The ticket costs forty euros.
+Penkiasdešimt|Fifty|Mano mamai *penkiasdešimt* metų.|My mom is fifty years old.
+Šešiasdešimt|Sixty|Valanda turi *šešiasdešimt* minučių.|An hour has sixty minutes.
+Septyniasdešimt|Seventy|Mano seneliui *septyniasdešimt* metų.|My grandfather is seventy years old.
+Aštuoniasdešimt|Eighty|Batai kainuoja *aštuoniasdešimt* eurų.|The shoes cost eighty euros.
+Devyniasdešimt|Ninety|Močiutei *devyniasdešimt* metų.|Grandma is ninety years old.
+Šimtas|Hundred|Viešbutis kainuoja *šimtą* eurų.|The hotel costs a hundred euros.
+Tūkstantis|Thousand|Čia *tūkstantis* žmonių.|There are a thousand people here.`,
+  ],
+  [
+    '🧑',
+    'Describing people',
+    2,
+    'These are the masculine forms. For a woman, jaunas becomes jauna and gražus becomes graži.',
+    `Jaunas|Young|Mano mokytojas *jaunas*.|My teacher is young.
+Senas|Old|Čia *senas* namas.|This is an old house.
+Aukštas|Tall, high|Mano brolis *aukštas*.|My brother is tall.
+Gražus|Beautiful|Vilnius yra *gražus* miestas.|Vilnius is a beautiful city.
+Linksmas|Cheerful|Mūsų senelis *linksmas*.|Our grandfather is cheerful.
+Protingas|Smart|Tavo sūnus labai *protingas*.|Your son is very smart.
+Geras|Good|Tai *geras* filmas.|It’s a good film.
+Malonus|Kind, pleasant|Jos brolis labai *malonus*.|Her brother is very kind.`,
+  ],
+  [
+    '😊',
+    'Feelings',
+    2,
+    'A man says pavargęs and a woman says pavargusi. In the same way laimingas becomes laiminga.',
+    `Laimingas|Happy|Šiandien esu *laimingas*.|I’m happy today.
+Liūdnas|Sad|Kodėl tu *liūdnas*?|Why are you sad?
+Pavargęs|Tired|Aš labai *pavargęs*.|I’m very tired.
+Alkanas|Hungry|Ar tu *alkanas*?|Are you hungry?
+Ištroškęs|Thirsty|Vaikas *ištroškęs*.|The child is thirsty.
+Ramus|Calm|Mūsų šuo *ramus*.|Our dog is calm.
+Piktas|Angry|Kodėl jis *piktas*?|Why is he angry?
+Užsiėmęs|Busy|Šiandien esu *užsiėmęs*.|I’m busy today.`,
+  ],
+  [
+    '👨‍👩‍👧',
+    'More family',
+    5,
+    'Mano never changes its form. Use it for mano sūnus, mano dukra and mano vaikai.',
+    `Močiutė|Grandmother|Mano *močiutė* gyvena kaime.|My grandmother lives in the countryside.
+Senelis|Grandfather|*Senelis* skaito laikraštį.|Grandfather is reading a newspaper.
+Sūnus|Son|Turiu *sūnų*.|I have a son.
+Dukra|Daughter|Mano *dukra* eina į mokyklą.|My daughter goes to school.
+Vyras|Man, husband|Mano *vyras* dirba mieste.|My husband works in the city.
+Žmona|Wife|Čia mano *žmona*.|This is my wife.
+Teta|Aunt|Mano *teta* gyvena Kaune.|My aunt lives in Kaunas.
+Dėdė|Uncle|Mano *dėdė* yra gydytojas.|My uncle is a doctor.`,
+  ],
+  [
+    '🚪',
+    'Welcome to our home',
+    1,
+    'Užeikite is polite or plural. To one friend you would say Užeik!',
+    `Užeikite!|Come in!|Labas, *užeikite*!|Hi, come in!
+Sėskitės, prašau|Please sit down
+Jauskitės kaip namie|Make yourself at home
+Ar norite valgyti?|Would you like to eat?
+Labai skanu|It’s very tasty
+Aš jau sotus|I’m already full
+Ačiū už vakarienę|Thank you for dinner
+Buvo malonu susitikti|It was nice to see you`,
+  ],
+  [
+    '🛋️',
+    'Around the house',
+    6,
+    'The locative tells you which room you are in. Virtuvė becomes virtuvėje and butas becomes bute.',
+    `Kambarys|Room|Mano *kambarys* mažas.|My room is small.
+Virtuvė|Kitchen|Mama yra *virtuvėje*.|Mom is in the kitchen.
+Miegamasis|Bedroom|Kur yra *miegamasis*?|Where is the bedroom?
+Vonios kambarys|Bathroom|Kur yra *vonios kambarys*?|Where is the bathroom?
+Tualetas|Toilet|Atsiprašau, kur *tualetas*?|Excuse me, where is the toilet?
+Lova|Bed|Katė miega *lovoje*.|The cat is sleeping in the bed.
+Kėdė|Chair|Čia mano *kėdė*.|This is my chair.
+Butas|Apartment|Gyvenu *bute*.|I live in an apartment.`,
+  ],
+  [
+    '🎂',
+    'Celebrations',
+    4,
+    'Kalėdos and Velykos are always plural in Lithuanian, even though each is one holiday.',
+    `Gimtadienis|Birthday|Šiandien mano *gimtadienis*.|Today is my birthday.
+Dovana|Gift|Turiu *dovaną* mamai.|I have a gift for Mom.
+Šventė|Celebration|Rytoj bus *šventė*.|There will be a celebration tomorrow.
+Kalėdos|Christmas|Per *Kalėdas* būsiu namie.|I’ll be at home over Christmas.
+Velykos|Easter|*Velykos* yra pavasarį.|Easter is in spring.
+Svečias|Guest|Šiandien turime *svečių*.|We have guests today.
+Tortas|Cake|Noriu *torto*.|I want some cake.
+Su gimtadieniu!|Happy birthday!`,
+  ],
+  [
+    '🥂',
+    'Toasts and wishes',
+    5,
+    'Wishes use the genitive because linkiu (I wish) is left out. Geros dienos is short for Linkiu geros dienos.',
+    `Į sveikatą!|Cheers!
+Sveikinu!|Congratulations!|*Sveikinu* su gimtadieniu!|Congratulations on your birthday!
+Linksmų Kalėdų!|Merry Christmas!
+Laimingų Naujųjų metų!|Happy New Year!
+Geros kelionės!|Have a good trip!
+Geros dienos!|Have a nice day!
+Labanakt!|Good night!|*Labanakt*, mama!|Good night, Mom!
+Viso geriausio!|All the best!`,
+  ],
+  [
+    '📅',
+    'Days of the week',
+    4,
+    'To say on Monday, use the accusative with no extra word. Pirmadienis becomes pirmadienį.',
+    `Pirmadienis|Monday|Dirbu *pirmadienį*.|I work on Monday.
+Antradienis|Tuesday|Susitinkame *antradienį*.|We’re meeting on Tuesday.
+Trečiadienis|Wednesday|*Trečiadienį* einu į koncertą.|On Wednesday I’m going to a concert.
+Ketvirtadienis|Thursday|Šiandien *ketvirtadienis*.|Today is Thursday.
+Penktadienis|Friday|*Penktadienį* būsiu Vilniuje.|On Friday I’ll be in Vilnius.
+Šeštadienis|Saturday|*Šeštadienį* nedirbu.|I don’t work on Saturday.
+Sekmadienis|Sunday|*Sekmadienį* ilgai miegu.|On Sunday I sleep late.
+Savaitgalis|Weekend|Gero *savaitgalio*!|Have a good weekend!`,
+  ],
+  [
+    '⏰',
+    'Telling time',
+    4,
+    'Pusė keturių is literally half of the fourth hour, so it means 3:30 and not 4:30.',
+    `Kiek valandų?|What time is it?
+Pirma valanda|One o’clock|Dabar *pirma valanda*.|It’s one o’clock now.
+Antra valanda|Two o’clock|Susitinkame *antrą valandą*.|We’re meeting at two o’clock.
+Trečia valanda|Three o’clock|Traukinys atvyksta *trečią valandą*.|The train arrives at three o’clock.
+Pusė keturių|Half past three|Dabar *pusė keturių*.|It’s half past three now.
+Valanda|Hour|Palaukite *valandą*.|Please wait an hour.
+Minutė|Minute|Palaukite *minutę*.|Please wait a minute.
+Per anksti|Too early|Dar *per anksti*.|It’s still too early.`,
+  ],
+  [
+    '🌅',
+    'Parts of the day',
+    6,
+    'Ryte and vakare are locatives, literally in the morning and in the evening.',
+    `Rytas|Morning|Šiandien gražus *rytas*.|It’s a beautiful morning today.
+Diena|Day|Šiandien graži *diena*.|It’s a beautiful day today.
+Vakaras|Evening|Šį *vakarą* būsiu namie.|I’ll be at home this evening.
+Naktis|Night|*Naktį* labai tylu.|It’s very quiet at night.
+Ryte|In the morning|*Ryte* geriu kavą.|I drink coffee in the morning.
+Vakare|In the evening|*Vakare* skaitau knygą.|I read a book in the evening.
+Anksti|Early|Keliuosi *anksti*.|I get up early.
+Vėlai|Late|Jau *vėlai*.|It’s already late.`,
+  ],
+  [
+    '🌱',
+    'January to June',
+    4,
+    'Months are not capitalized in the middle of a sentence. In January is sausį, the accusative.',
+    `Sausis|January|*Sausį* labai šalta.|It’s very cold in January.
+Vasaris|February|Mano gimtadienis *vasarį*.|My birthday is in February.
+Kovas|March|*Kovą* dar sninga.|It still snows in March.
+Balandis|April|*Balandį* dažnai lyja.|It often rains in April.
+Gegužė|May|*Gegužę* būsiu Lietuvoje.|I’ll be in Lithuania in May.
+Birželis|June|*Birželį* šilta.|It’s warm in June.
+Mėnuo|Month|Būsiu Vilniuje *mėnesį*.|I’ll be in Vilnius for a month.
+Metai|Year|Gyvenu čia *metus*.|I’ve been living here for a year.`,
+  ],
+  [
+    '🍁',
+    'July to December',
+    4,
+    'Many month names come from nature. Liepa is also a linden tree and lapkritis is when leaves fall.',
+    `Liepa|July|*Liepą* važiuoju prie jūros.|In July I go to the seaside.
+Rugpjūtis|August|*Rugpjūtį* nedirbu.|I don’t work in August.
+Rugsėjis|September|*Rugsėjį* vaikai eina į mokyklą.|Children go to school in September.
+Spalis|October|*Spalį* lapai geltoni.|The leaves are yellow in October.
+Lapkritis|November|*Lapkritį* tamsu.|It’s dark in November.
+Gruodis|December|Kalėdos yra *gruodį*.|Christmas is in December.
+Savaitė|Week|Kita *savaitė* bus sunki.|Next week will be hard.
+Kitais metais|Next year|*Kitais metais* grįšiu.|I’ll come back next year.`,
+  ],
+  [
+    '🍂',
+    'The four seasons',
+    4,
+    'In summer is vasarą and in winter is žiemą. Time words often take the accusative.',
+    `Pavasaris|Spring|*Pavasarį* gieda paukščiai.|Birds sing in spring.
+Vasara|Summer|*Vasarą* plaukiu ežere.|In summer I swim in the lake.
+Ruduo|Autumn|*Rudenį* dažnai lyja.|It often rains in autumn.
+Žiema|Winter|*Žiemą* labai šalta.|It’s very cold in winter.
+Karšta|It’s hot|Šiandien labai *karšta*.|It’s very hot today.
+Vėsu|It’s cool|Vakare *vėsu*.|It’s cool in the evening.
+Tamsu|It’s dark|Lauke jau *tamsu*.|It’s already dark outside.
+Lauke|Outside|Vaikai žaidžia *lauke*.|The children are playing outside.`,
+  ],
+  [
+    '💪',
+    'Have, want and can',
+    1,
+    'Turėti, norėti and galėti share a pattern. Compare turiu, noriu and galiu.',
+    `Turėti|To have|*Turiu* bilietą.|I have a ticket.
+Norėti|To want|*Noriu* valgyti.|I want to eat.
+Galėti|To be able to|Ar *gali* padėti?|Can you help?
+Kalbėti|To speak|Apie ką *kalbate*?|What are you talking about?
+Žinoti|To know (a fact)|*Žinau* atsakymą.|I know the answer.
+Suprasti|To understand|Ar *supranti*?|Do you understand?
+Mokėti|To pay, to know how|*Moku* grynaisiais.|I’m paying in cash.
+Padėti|To help|*Padedu* mamai.|I’m helping Mom.`,
+  ],
+  [
+    '🪥',
+    'Daily routine',
+    1,
+    'Keltis ends in -s because you get yourself up. The ending stays, as in keliuosi.',
+    `Keltis|To get up|Ryte *keliuosi* anksti.|I get up early in the morning.
+Valgyti|To eat|Ką *valgai*?|What are you eating?
+Gerti|To drink|Ryte *geriu* arbatą.|I drink tea in the morning.
+Daryti|To do|Ką *darai*?|What are you doing?
+Pirkti|To buy|*Perku* duoną.|I’m buying bread.
+Gaminti|To cook, to make|Tėtis *gamina* vakarienę.|Dad is making dinner.
+Miegoti|To sleep|Katė *miega*.|The cat is sleeping.
+Einu namo|I’m going home`,
+  ],
+  [
+    '🎾',
+    'Verbs for fun',
+    1,
+    'Laukti (to wait) and klausyti (to listen) take the genitive. You wait for autobuso and listen to muzikos.',
+    `Žaisti|To play|*Žaidžiu* krepšinį.|I play basketball.
+Klausyti|To listen|Ar tu *klausai* muzikos?|Do you listen to music?
+Rašyti|To write|*Rašau* laišką.|I’m writing a letter.
+Mokytis|To learn|*Mokausi* kasdien.|I study every day.
+Važiuoti|To go by vehicle|*Važiuoju* į Kauną.|I’m driving to Kaunas.
+Laukti|To wait|*Laukiu* autobuso.|I’m waiting for the bus.
+Mėgti|To like, to be fond of|*Mėgstu* šokoladą.|I like chocolate.
+Šokti|To dance|Mes *šokame* kartu.|We’re dancing together.`,
+  ],
+  [
+    '🍽️',
+    'At the restaurant',
+    11,
+    'Norėčiau plus an infinitive is a polite way to say what you’d like to do.',
+    `Restoranas|Restaurant|Einame į *restoraną*.|We’re going to a restaurant.
+Meniu|Menu|Ar galima *meniu*?|Could I have the menu?
+Staliukas|Table (in a café)|*Staliuką* dviem, prašau.|A table for two, please.
+Padavėjas|Waiter|*Padavėjas* labai malonus.|The waiter is very kind.
+Užsisakyti|To order|Norėčiau *užsisakyti*.|I’d like to order.
+Rekomenduoti|To recommend|Ką *rekomenduojate*?|What do you recommend?
+Skanus|Tasty|Šis tortas labai *skanus*.|This cake is very tasty.
+Arbatpinigiai|Tip (money)|Čia *arbatpinigiai*.|Here’s a tip.`,
+  ],
+  [
+    '🥟',
+    'Lithuanian dishes',
+    5,
+    'Noriu takes the genitive, so cepelinai becomes noriu cepelinų.',
+    `Cepelinai|Stuffed potato dumplings|Noriu *cepelinų*.|I want some cepelinai.
+Šaltibarščiai|Cold beet soup|Vasarą valgau *šaltibarščius*.|In summer I eat cold beet soup.
+Kugelis|Potato pudding|Močiutė gamina *kugelį*.|Grandma is making potato pudding.
+Kibinas|Meat pastry|Vieną *kibiną*, prašau.|One meat pastry, please.
+Gira|Kvass|Ar turite *giros*?|Do you have kvass?
+Juoda duona|Dark rye bread|Man patinka *juoda duona*.|I like dark rye bread.
+Blynai|Pancakes|Vaikai mėgsta *blynus*.|Children like pancakes.
+Grietinė|Sour cream|Blynai su *grietine*.|Pancakes with sour cream.`,
+  ],
+  [
+    '🍗',
+    'Main ingredients',
+    8,
+    'Su (with) takes the instrumental. Ryžiai becomes su ryžiais and sviestas becomes su sviestu.',
+    `Mėsa|Meat|Aš nevalgau *mėsos*.|I don’t eat meat.
+Vištiena|Chicken (meat)|Norėčiau *vištienos*.|I’d like some chicken.
+Žuvis|Fish|Vakarienei bus *žuvis*.|There will be fish for dinner.
+Kiaušinis|Egg|Pusryčiams valgau *kiaušinį*.|I eat an egg for breakfast.
+Bulvė|Potato|Perku *bulves*.|I’m buying potatoes.
+Ryžiai|Rice|Vištiena su *ryžiais*.|Chicken with rice.
+Salotos|Salad|Noriu *salotų*.|I want some salad.
+Sviestas|Butter|Duona su *sviestu*.|Bread with butter.`,
+  ],
+  [
+    '🍓',
+    'Fruit and vegetables',
+    5,
+    'Be (without) takes the genitive. Svogūnai becomes be svogūnų.',
+    `Pomidoras|Tomato|Perku *pomidorus*.|I’m buying tomatoes.
+Agurkas|Cucumber|Salotos su *agurkais*.|Salad with cucumbers.
+Morka|Carrot|Arklys valgo *morką*.|The horse is eating a carrot.
+Svogūnas|Onion|Be *svogūnų*, prašau.|Without onions, please.
+Braškė|Strawberry|Birželį valgome *braškes*.|We eat strawberries in June.
+Bananas|Banana|Vaikas valgo *bananą*.|The child is eating a banana.
+Citrina|Lemon|Arbata su *citrina*.|Tea with lemon.
+Grybas|Mushroom|Miške yra *grybų*.|There are mushrooms in the forest.`,
+  ],
+  [
+    '🍰',
+    'Drinks and sweets',
+    5,
+    'Some of a drink takes the genitive, as in alaus, vyno and sulčių.',
+    `Alus|Beer|Norėčiau *alaus*.|I’d like some beer.
+Vynas|Wine|Taurę *vyno*, prašau.|A glass of wine, please.
+Sultys|Juice|Vaikas geria *sultis*.|The child is drinking juice.
+Cukrus|Sugar|Kava be *cukraus*.|Coffee without sugar.
+Šokoladas|Chocolate|Man patinka *šokoladas*.|I like chocolate.
+Ledai|Ice cream|Ar nori *ledų*?|Do you want ice cream?
+Pyragas|Pie|Obuolių *pyragas* labai skanus.|The apple pie is very tasty.
+Medus|Honey|Arbata su *medumi*.|Tea with honey.`,
+  ],
+  [
+    '😋',
+    'How does it taste?',
+    2,
+    'The adjective follows the noun’s gender. Saldus obuolys, but saldi arbata.',
+    `Maistas|Food|Lietuviškas *maistas* skanus.|Lithuanian food is tasty.
+Saldus|Sweet|Šis obuolys *saldus*.|This apple is sweet.
+Sūrus|Salty|Šis sūris per *sūrus*.|This cheese is too salty.
+Rūgštus|Sour|Šis obuolys labai *rūgštus*.|This apple is very sour.
+Aštrus|Spicy, sharp|Ar šis maistas *aštrus*?|Is this food spicy?
+Karštas|Hot|Atsargiai, puodelis *karštas*.|Careful, the cup is hot.
+Šaltas|Cold|Mano alus *šaltas*.|My beer is cold.
+Šviežias|Fresh|Ar pyragas *šviežias*?|Is the pie fresh?`,
+  ],
+  [
+    '🙋',
+    'Ordering your way',
+    5,
+    'A woman says Aš vegetarė and Esu alergiška.',
+    `Aš vegetaras|I’m a vegetarian
+Be mėsos, prašau|Without meat, please
+Dar vieną, prašau|One more, please
+Man to paties|The same for me
+Ar galima mokėti kortele?|Can I pay by card?
+Išsinešti, prašau|To go, please
+Esu alergiškas riešutams|I’m allergic to nuts
+Viskas buvo labai skanu|Everything was very tasty`,
+  ],
+  [
+    '🏰',
+    'In the Old Town',
+    6,
+    'Per (across) takes the accusative. Tiltas becomes per tiltą.',
+    `Senamiestis|Old town|Viešbutis yra *senamiestyje*.|The hotel is in the old town.
+Gatvė|Street|Kokia čia *gatvė*?|What street is this?
+Aikštė|Square|Susitinkame *aikštėje*.|We’re meeting in the square.
+Bažnyčia|Church|Matau seną *bažnyčią*.|I see an old church.
+Pilis|Castle|*Pilis* yra ant kalno.|The castle is on the hill.
+Tiltas|Bridge|Einame per *tiltą*.|We’re walking across the bridge.
+Muziejus|Museum|Šiandien *muziejus* nedirba.|The museum is closed today.
+Parkas|Park|Šuo bėga *parke*.|The dog is running in the park.`,
+  ],
+  [
+    '🚌',
+    'Getting places',
+    8,
+    'How you travel is the instrumental with no extra word, as in dviračiu and autobusu.',
+    `Stotelė|Bus stop|Kur yra *stotelė*?|Where is the bus stop?
+Oro uostas|Airport|Važiuoju į *oro uostą*.|I’m going to the airport.
+Taksi|Taxi|Man reikia *taksi*.|I need a taxi.
+Troleibusas|Trolleybus|Laukiu *troleibuso*.|I’m waiting for the trolleybus.
+Dviratis|Bicycle|Važiuoju *dviračiu*.|I’m going by bicycle.
+Automobilis|Car|Mano *automobilis* raudonas.|My car is red.
+Kelias|Road, way|Ar žinai *kelią*?|Do you know the way?
+Kelionė|Trip|*Kelionė* buvo ilga.|The trip was long.`,
+  ],
+  [
+    '📍',
+    'Where exactly?',
+    6,
+    'Į kairę is a direction to turn. Kairėje tells you something is on the left.',
+    `Kairėje|On the left|Muziejus yra *kairėje*.|The museum is on the left.
+Dešinėje|On the right|Stotelė yra *dešinėje*.|The bus stop is on the right.
+Arti|Near|Parkas yra *arti*.|The park is near.
+Toli|Far|Ar stotis *toli*?|Is the station far?
+Šalia|Next to|Kavinė yra *šalia* parko.|The café is next to the park.
+Už kampo|Around the corner|Vaistinė yra *už kampo*.|The pharmacy is around the corner.
+Centre|In the centre|Gyvenu miesto *centre*.|I live in the city centre.
+Tarp|Between|Kavinė yra *tarp* parko ir upės.|The café is between the park and the river.`,
+  ],
+  [
+    '🏨',
+    'At the hotel',
+    7,
+    'Man reikia (I need) takes the genitive, so rankšluostis becomes man reikia rankšluosčio.',
+    `Viešbutis|Hotel|Kur yra mūsų *viešbutis*?|Where is our hotel?
+Rezervacija|Reservation|Turiu *rezervaciją*.|I have a reservation.
+Pasas|Passport|Čia mano *pasas*.|Here is my passport.
+Bagažas|Luggage|Kur mano *bagažas*?|Where is my luggage?
+Rankšluostis|Towel|Man reikia *rankšluosčio*.|I need a towel.
+Liftas|Elevator|*Liftas* neveikia.|The elevator isn’t working.
+Slaptažodis|Password|Koks yra *slaptažodis*?|What is the password?
+Dvi naktys|Two nights|Būsiu čia *dvi naktis*.|I’ll be here for two nights.`,
+  ],
+  [
+    '🆘',
+    'When things go wrong',
+    9,
+    'Pasiklydau and pamečiau are past forms. The ending -au tells you it happened to me.',
+    `Padėkite!|Help!|*Padėkite* man, prašau.|Help me, please.
+Aš pasiklydau|I’m lost
+Pamečiau telefoną|I lost my phone
+Skambinkite policijai|Call the police
+Man reikia pagalbos|I need help
+Kur yra artimiausia vaistinė?|Where is the nearest pharmacy?
+Pavėlavau į traukinį|I missed the train
+Atsargiai!|Careful!|*Atsargiai*, čia slidu!|Careful, it’s slippery here!`,
+  ],
+  [
+    '🛍️',
+    'Shopping',
+    5,
+    'Neturiu takes the genitive. Pinigai becomes neturiu pinigų.',
+    `Parduotuvė|Shop|Ar *parduotuvė* atidaryta?|Is the shop open?
+Pinigai|Money|Neturiu *pinigų*.|I don’t have any money.
+Euras|Euro|Tai kainuoja vieną *eurą*.|It costs one euro.
+Čekis|Receipt|Ar norite *čekio*?|Would you like the receipt?
+Maišelis|Bag|Ar reikia *maišelio*?|Do you need a bag?
+Nuolaida|Discount|Ar yra *nuolaida*?|Is there a discount?
+Dydis|Size|Koks jūsų *dydis*?|What is your size?
+Turgus|Market|Perku obuolius *turguje*.|I buy apples at the market.`,
+  ],
+  [
+    '👕',
+    'Clothes',
+    2,
+    'Marškiniai, kelnės and batai are plural, so their adjectives are plural too.',
+    `Marškiniai|Shirt|Perku baltus *marškinius*.|I’m buying a white shirt.
+Kelnės|Trousers|Šios *kelnės* per ilgos.|These trousers are too long.
+Suknelė|Dress|Tavo *suknelė* graži.|Your dress is beautiful.
+Batai|Shoes|Mano *batai* šlapi.|My shoes are wet.
+Striukė|Jacket|Kur mano *striukė*?|Where is my jacket?
+Kepurė|Hat|Žiemą reikia *kepurės*.|You need a hat in winter.
+Šalikas|Scarf|Močiutė mezga *šaliką*.|Grandma is knitting a scarf.
+Kojinės|Socks|Man reikia šiltų *kojinių*.|I need warm socks.`,
+  ],
+  [
+    '🎨',
+    'Colours',
+    2,
+    'Colours change like other adjectives. Baltas sniegas, but balta katė.',
+    `Baltas|White|Sniegas *baltas*.|The snow is white.
+Juodas|Black|Mano šuo *juodas*.|My dog is black.
+Raudonas|Red|Perku *raudoną* automobilį.|I’m buying a red car.
+Mėlynas|Blue|Ežeras *mėlynas*.|The lake is blue.
+Žalias|Green|Miškas *žalias*.|The forest is green.
+Geltonas|Yellow|Autobusas *geltonas*.|The bus is yellow.
+Rudas|Brown|Šis stalas *rudas*.|This table is brown.
+Pilkas|Grey|Šiandien dangus *pilkas*.|The sky is grey today.`,
+  ],
+  [
+    '📏',
+    'Big and small',
+    2,
+    'Per means too much here. Per didelis is too big and per brangus is too expensive.',
+    `Didelis|Big|Vilnius yra *didelis* miestas.|Vilnius is a big city.
+Mažas|Small|Mūsų butas *mažas*.|Our apartment is small.
+Naujas|New|Čia mano *naujas* telefonas.|This is my new phone.
+Brangus|Expensive|Šis viešbutis *brangus*.|This hotel is expensive.
+Pigus|Cheap|Šis bilietas *pigus*.|This ticket is cheap.
+Ilgas|Long|Tai *ilgas* filmas.|It’s a long film.
+Trumpas|Short|Šis laiškas *trumpas*.|This letter is short.
+Kitas|Another, next|Norėčiau *kito* dydžio.|I’d like another size.`,
+  ],
+  [
+    '🖐️',
+    'The body',
+    4,
+    'Man skauda galvą is literally it hurts me the head. The part that hurts is accusative.',
+    `Galva|Head|Man skauda *galvą*.|My head hurts.
+Ranka|Hand, arm|Duok man *ranką*.|Give me your hand.
+Koja|Leg, foot|Man skauda *koją*.|My leg hurts.
+Akis|Eye|Jos *akys* žalios.|Her eyes are green.
+Ausis|Ear|Man skauda *ausį*.|My ear hurts.
+Dantis|Tooth|Man skauda *dantį*.|My tooth hurts.
+Pilvas|Stomach|Man skauda *pilvą*.|My stomach hurts.
+Širdis|Heart|Mano *širdis* Lietuvoje.|My heart is in Lithuania.`,
+  ],
+  [
+    '🤒',
+    'Feeling unwell',
+    5,
+    'Nuo plus the genitive names what a medicine is for, as in vaistai nuo kosulio.',
+    `Aš sergu|I’m sick
+Vaistai|Medicine|Geriu *vaistus*.|I’m taking medicine.
+Vaistinė|Pharmacy|Einu į *vaistinę*.|I’m going to the pharmacy.
+Ligoninė|Hospital|Kur yra *ligoninė*?|Where is the hospital?
+Temperatūra|Temperature, fever|Ar turi *temperatūros*?|Do you have a fever?
+Sloga|Runny nose|Turiu *slogą*.|I have a runny nose.
+Kosulys|Cough|Man reikia vaistų nuo *kosulio*.|I need medicine for a cough.
+Man jau geriau|I’m feeling better already`,
+  ],
+  [
+    '🎬',
+    'Hobbies',
+    6,
+    'Einu į teatrą uses the accusative because the theatre is where you are headed.',
+    `Filmas|Film|Žiūrime *filmą*.|We’re watching a film.
+Teatras|Theatre|Vakare einame į *teatrą*.|We’re going to the theatre in the evening.
+Nuotrauka|Photo|Čia mano šeimos *nuotrauka*.|This is a photo of my family.
+Žaidimas|Game|Man patinka šis *žaidimas*.|I like this game.
+Šokis|Dance|Tai lietuviškas *šokis*.|This is a Lithuanian dance.
+Sportas|Sport|Man patinka *sportas*.|I like sport.
+Atostogos|Vacation|Mano *atostogos* liepą.|My vacation is in July.
+Laisvalaikis|Free time|Ką veiki *laisvalaikiu*?|What do you do in your free time?`,
+  ],
+  [
+    '🌳',
+    'Nature',
+    6,
+    'Ant (on) takes the genitive. Stogas becomes ant stogo and kalnas becomes ant kalno.',
+    `Medis|Tree|Katė miega po *medžiu*.|The cat is sleeping under a tree.
+Gėlė|Flower|Perku *gėles* mamai.|I’m buying flowers for Mom.
+Paukštis|Bird|*Paukštis* gieda.|The bird is singing.
+Arklys|Horse|Matau baltą *arklį*.|I see a white horse.
+Gandras|Stork|*Gandras* stovi ant stogo.|The stork is standing on the roof.
+Dangus|Sky|Šiandien *dangus* giedras.|The sky is clear today.
+Kalnas|Hill, mountain|Lipame į *kalną*.|We’re climbing the hill.
+Kaimas|Village, countryside|Vasarą gyvename *kaime*.|In summer we live in the countryside.`,
+  ],
+  [
+    '📱',
+    'Phone and internet',
+    8,
+    'Dirbu kompiuteriu uses the instrumental because the computer is your tool.',
+    `Telefonas|Phone|Kur mano *telefonas*?|Where is my phone?
+Kompiuteris|Computer|Dirbu *kompiuteriu*.|I work on a computer.
+Internetas|Internet|*Internetas* neveikia.|The internet isn’t working.
+Žinutė|Message|Rašau *žinutę*.|I’m writing a message.
+Laiškas|Letter|Gavau *laišką*.|I got a letter.
+Numeris|Number|Koks tavo *numeris*?|What’s your number?
+Adresas|Address|Koks jūsų *adresas*?|What’s your address?
+Paskambink man|Call me`,
+  ],
+  [
+    '❓',
+    'Question words',
+    3,
+    'These words start a question by themselves. You don’t need ar when you use one of them.',
+    `Kas?|Who? What?|*Kas* čia?|Who is it?
+Kur?|Where?|*Kur* tu esi?|Where are you?
+Kada?|When?|*Kada* atvažiuosi?|When will you arrive?
+Kodėl?|Why?|*Kodėl* mokaisi lietuvių kalbos?|Why are you learning Lithuanian?
+Kaip?|How?|*Kaip* tai pasakyti?|How do you say that?
+Kiek?|How much? How many?|*Kiek* tai kainuoja?|How much does it cost?
+Kuris?|Which one?|*Kuris* autobusas važiuoja į centrą?|Which bus goes to the centre?
+Su kuo?|With whom?|*Su kuo* tu gyveni?|Who do you live with?`,
+  ],
+  [
+    '🔗',
+    'Little words that connect',
+    5,
+    'Be takes the genitive, just like a negative does. Cukrus becomes be cukraus.',
+    `Ir|And|Čia mama *ir* tėtis.|Here are Mom and Dad.
+Bet|But|Šalta, *bet* gražu.|It’s cold but beautiful.
+Arba|Or|Noriu kavos *arba* arbatos.|I want coffee or tea.
+Nes|Because|Esu namie, *nes* sergu.|I’m at home because I’m sick.
+Be|Without|Arbata *be* cukraus.|Tea without sugar.
+Labai|Very|Čia *labai* gražu.|It’s very beautiful here.
+Tik|Only|Turiu *tik* penkis eurus.|I only have five euros.
+Taip pat|Also|Aš *taip pat* iš Amerikos.|I’m also from America.`,
+  ],
+  [
+    '🔁',
+    'How often?',
+    3,
+    'Niekada needs a negative verb too. Niekada nevalgau is literally never I don’t eat.',
+    `Visada|Always|*Visada* geriu kavą.|I always drink coffee.
+Dažnai|Often|*Dažnai* einu į parką.|I often go to the park.
+Kartais|Sometimes|*Kartais* dirbu namie.|Sometimes I work at home.
+Niekada|Never|*Niekada* nevalgau mėsos.|I never eat meat.
+Jau|Already|Aš *jau* čia.|I’m already here.
+Dar|Still, yet|Jis *dar* miega.|He’s still sleeping.
+Greitai|Soon, quickly|*Greitai* būsiu.|I’ll be there soon.
+Kasdien|Every day|*Kasdien* geriu arbatą.|I drink tea every day.`,
+  ],
+  [
+    '💭',
+    'Saying what you think',
+    7,
+    'The person who likes something is dative. Man patinka is literally it appeals to me.',
+    `Man patinka|I like it|*Man patinka* šis miestas.|I like this city.
+Man nepatinka|I don’t like it|*Man nepatinka* pienas.|I don’t like milk.
+Sutinku|I agree|Taip, *sutinku*.|Yes, I agree.
+Nesutinku|I disagree|Atsiprašau, bet *nesutinku*.|Sorry, but I disagree.
+Manau, kad taip|I think so
+Tikrai?|Really?|*Tikrai*? Aš nežinojau.|Really? I didn’t know.
+Žinoma|Of course|*Žinoma*, padėsiu.|Of course I’ll help.
+Puiku|Great|*Puiku*, ačiū!|Great, thank you!`,
+  ],
+  [
+    '👥',
+    'Mine and yours',
+    5,
+    'These words keep one form. Mano works with a brother, a sister or a house.',
+    `Mano|My|Čia *mano* draugas.|This is my friend.
+Tavo|Your (one friend)|Kur *tavo* šeima?|Where is your family?
+Jo|His|*Jo* vardas Tomas.|His name is Tomas.
+Jos|Her|*Jos* vardas Eglė.|Her name is Eglė.
+Mūsų|Our|*Mūsų* namas senas.|Our house is old.
+Jūsų|Your (polite or plural)|Koks *jūsų* vardas?|What is your name?
+Jų|Their|*Jų* vaikai maži.|Their children are small.
+Vardas|Name|Koks tavo *vardas*?|What’s your name?`,
+  ],
+]
+
+// Sentences for the words in the first 21 lessons.
+const firstSentences = `Labas|*Labas*, Jonai!|Hi, Jonas!
+Iki|*Iki* rytojaus!|See you tomorrow!
+Ačiū|*Ačiū* už pagalbą.|Thank you for the help.
+Prašau|Vieną bilietą, *prašau*.|One ticket, please.
+Atsiprašau|*Atsiprašau*, kur yra stotis?|Excuse me, where is the station?
+Taip|*Taip*, man patinka.|Yes, I like it.
+Ne|*Ne*, ačiū.|No, thank you.
+Gerai|Man viskas *gerai*.|Everything is fine with me.
+Vienas|Čia tik *vienas* kambarys.|There is only one room here.
+Du|Turiu *du* brolius.|I have two brothers.
+Trys|Čia yra *trys* knygos.|There are three books here.
+Keturi|Čia *keturi* bilietai.|Here are four tickets.
+Penki|Čia *penki* namai.|There are five houses here.
+Šeši|Turiu *šešis* eurus.|I have six euros.
+Septyni|Savaitė turi *septynias* dienas.|A week has seven days.
+Aštuoni|Turiu *aštuonis* eurus.|I have eight euros.
+Devyni|Tortas kainuoja *devynis* eurus.|The cake costs nine euros.
+Dešimt|Bilietas kainuoja *dešimt* eurų.|The ticket costs ten euros.
+Į kairę|Pasukite *į kairę*.|Turn left.
+Į dešinę|Pasukite *į dešinę*.|Turn right.
+Tiesiai|Eikite *tiesiai*.|Go straight ahead.
+Čia|Aš gyvenu *čia*.|I live here.
+Ten|Mano namas yra *ten*.|My house is over there.
+Šeima|Mano *šeima* čia.|My family is here.
+Mama|Čia mano *mama*.|This is my mom.
+Tėtis|Mano *tėtis* dirba namie.|My dad works at home.
+Sesuo|Mano *sesuo* gyvena Vilniuje.|My sister lives in Vilnius.
+Brolis|Turiu *brolį*.|I have a brother.
+Seneliai|Mano *seneliai* gyvena kaime.|My grandparents live in the countryside.
+Miškas|Einu į *mišką*.|I’m going to the forest.
+Ežeras|Matau *ežerą*.|I see a lake.
+Upė|Matau *upę*.|I see a river.
+Saulė|Šviečia *saulė*.|The sun is shining.
+Lietus|Man nepatinka *lietus*.|I don’t like the rain.
+Jūra|Plaukiu *jūroje*.|I’m swimming in the sea.
+Daina|Klausau *dainos*.|I’m listening to a song.
+Muzika|Man patinka *muzika*.|I like music.
+Dainininkė|Klausau *dainininkės*.|I’m listening to the singer.
+Koncertas|Einu į *koncertą*.|I’m going to a concert.
+Balsas|Man patinka jos *balsas*.|I like her voice.
+Krepšinis|Ar tau patinka *krepšinis*?|Do you like basketball?
+Kamuolys|Kur yra *kamuolys*?|Where is the ball?
+Taškas|Mes laimėjome vienu *tašku*.|We won by one point.
+Komanda|Mūsų *komanda* laimėjo.|Our team won.
+Žaidėjas|Jis geras *žaidėjas*.|He is a good player.
+Futbolas|Žaidžiu *futbolą*.|I play football.
+Įvartis|Tai buvo gražus *įvartis*.|That was a beautiful goal.
+Vartininkas|Mūsų *vartininkas* labai geras.|Our goalkeeper is very good.
+Stadionas|Einu į *stadioną*.|I’m going to the stadium.
+Rungtynės|*Rungtynės* šiandien.|The match is today.
+Sirgalius|Aš esu krepšinio *sirgalius*.|I’m a basketball fan.
+Duona|Noriu *duonos*.|I want some bread.
+Pienas|Kava su *pienu*, prašau.|Coffee with milk, please.
+Sūris|Man patinka *sūris*.|I like cheese.
+Obuolys|Valgau *obuolį*.|I’m eating an apple.
+Kaina|Kokia *kaina*?|What is the price?
+Traukinys|*Traukinys* jau čia.|The train is already here.
+Autobusas|Važiuoju *autobusu*.|I’m going by bus.
+Bilietas|Turiu *bilietą*.|I have a ticket.
+Stotis|*Stotis* yra ten.|The station is over there.
+Miestas|Dirbu *mieste*.|I work in the city.
+Šiandien|*Šiandien* šalta.|It’s cold today.
+Rytoj|*Rytoj* dirbsiu.|I’ll work tomorrow.
+Vakar|*Vakar* dirbau.|I worked yesterday.
+Dabar|*Dabar* esu namie.|I’m at home now.
+Vėliau|Paskambinsiu *vėliau*.|I’ll call later.
+Knyga|Skaitau *knygą*.|I’m reading a book.
+Stalas|Knyga ant *stalo*.|The book is on the table.
+Langas|Atidarau *langą*.|I’m opening the window.
+Namas|Čia mano *namas*.|This is my house.
+Durys|Uždaryk *duris*.|Close the door.
+Raktas|Kur mano *raktas*?|Where is my key?
+Draugas|Einu su *draugu*.|I’m going with a friend.
+Draugė|Einu su *drauge*.|I’m going with a friend (female).
+Vaikas|*Vaikas* skaito.|The child is reading.
+Šuo|Turiu *šunį*.|I have a dog.
+Katė|Matau *katę*.|I see a cat.
+Žmogus|Jis geras *žmogus*.|He is a good person.
+Dirbti|*Dirbu* namie.|I work at home.
+Skaityti|Ar tu *skaitai*?|Do you read?
+Gyventi|Kur tu *gyveni*?|Where do you live?
+Eiti|*Einu* į miestą.|I’m going into town.
+Būti|Aš *esu* čia.|I’m here.
+Matyti|*Matau* gerą draugą.|I see a good friend.
+Šalta|Man *šalta*.|I’m cold.
+Šilta|Šiandien *šilta*.|It’s warm today.
+Sninga|Žiemą *sninga*.|It snows in winter.
+Lyja|Ar *lyja*?|Is it raining?
+Skanaus!|*Skanaus*, mama!|Enjoy your meal, Mom!
+Vėjas|Šiandien stiprus *vėjas*.|There’s a strong wind today.
+Sniegas|Man patinka *sniegas*.|I like snow.
+Nesuprantu|Atsiprašau, *nesuprantu*.|Sorry, I don’t understand.
+Truputį|Kalbu *truputį*.|I speak a little.
+Kava|Noriu *kavos*.|I want some coffee.
+Arbata|*Arbata* karšta.|The tea is hot.
+Vanduo|Noriu *vandens*.|I want some water.
+Sriuba|Valgau *sriubą*.|I’m eating soup.
+Pusryčiai|Valgau *pusryčius*.|I’m eating breakfast.
+Vakarienė|*Vakarienė* jau paruošta.|Dinner is ready.`
+
+// The study order. A lesson's index is its saved id, so units can list lessons in any order.
+const packList = [
+  ['First steps', [0, 1, 16, 14, 15, 2]],
+  ['Everyday life', [3, 6, 19, 20, 12, 13]],
+  ['About you', [4, 18, 66, 62, 21, 63, 22, 38, 25]],
+  ['Meeting the family', [27, 28, 29, 26, 39, 23, 30, 31]],
+  ['Eating out', [41, 42, 43, 11, 44, 45, 46, 47]],
+  ['Around Vilnius', [5, 48, 49, 50, 24, 51, 52]],
+  ['Days and plans', [32, 33, 34, 64, 35, 36, 37, 17]],
+  ['Shopping and health', [53, 54, 55, 56, 57, 58]],
+  ['Free time', [7, 8, 9, 10, 40, 59, 60, 61, 65]],
+]
+
+// Conversations beyond the first six, in the same format.
+const moreChats = [
+  [
+    'Saying hello',
+    '👋',
+    'Labas rytas!|Good morning!|Wish them good morning too.|Labas rytas!|Labas vakaras!|Rytas is morning. Vakaras is evening.',
+    'Kaip sekasi?|How’s it going?|Say you’re well, and thank them.|Gerai, ačiū.|Prašau.|Gerai means well. Prašau is please or you’re welcome.',
+    'Iki!|See you!|Say goodbye.|Viso gero!|Labas!|Viso gero is a polite goodbye. Labas is a greeting.',
+  ],
+  [
+    'Getting to know you',
+    '🌍',
+    'Iš kur jūs?|Where are you from?|Say you’re from America.|Aš iš Amerikos.|Gyvenu Lietuvoje.|Iš takes the genitive, so Amerika becomes Amerikos.',
+    'Kur dirbate?|Where do you work?|Say you work at an office.|Dirbu biure.|Einu į biurą.|Biure tells where you already are. Į biurą is where you’re going.',
+    'Kodėl mokotės lietuvių kalbos?|Why are you learning Lithuanian?|Say your family is from Lithuania.|Mano šeima iš Lietuvos.|Mano šeima Lietuvoje.|Iš Lietuvos is from Lithuania. Lietuvoje is in Lithuania.',
+  ],
+  [
+    'Dinner with the family',
+    '🍲',
+    'Labas! Užeikite!|Hi! Come in!|Say it’s nice to meet them.|Labas! Malonu susipažinti.|Ačiū, viso gero.|Malonu susipažinti is for a first meeting. Viso gero would end the visit.',
+    'Ar skanu?|Is it tasty?|Say it’s very tasty.|Taip, labai skanu!|Taip, labai šalta!|Skanu is tasty. Šalta is cold.',
+    'Ar norite dar?|Would you like more?|You’re full. Decline politely.|Ne, ačiū, aš jau sotus.|Taip, aš alkanas.|Sotus means full. Alkanas means hungry. A woman would say soti and alkana.',
+  ],
+  [
+    'A table for two',
+    '🍽️',
+    'Laba diena! Ar turite rezervaciją?|Good afternoon! Do you have a reservation?|You don’t. Ask for a table for two.|Ne. Staliuką dviem, prašau.|Taip. Du bilietus, prašau.|Dviem means for two. Bilietus are tickets.',
+    'Ką norėtumėte užsisakyti?|What would you like to order?|Order cepelinai.|Norėčiau cepelinų.|Valgau cepelinus.|Norėčiau takes the genitive, so cepelinai becomes cepelinų.',
+    'Ar norite deserto?|Would you like dessert?|Say no and ask for the bill.|Ne, ačiū. Sąskaitą, prašau.|Taip, prašau. Ledų.|Sąskaita becomes sąskaitą because you’re asking for it.',
+  ],
+  [
+    'Lost in Vilnius',
+    '🗺️',
+    'Ar jums padėti?|Can I help you?|Say you’re lost.|Taip, aš pasiklydau.|Ne, aš jau namie.|Pasiklydau is a past form, literally I got lost.',
+    'Ko ieškote?|What are you looking for?|Say you’re looking for the old town.|Ieškau senamiesčio.|Matau senamiestį.|Ieškoti takes the genitive. Senamiestis becomes senamiesčio.',
+    'Eikite tiesiai, tada į dešinę.|Go straight, then right.|Ask whether it’s far.|Ar tai toli?|Ar tai brangu?|Toli is far. Brangu is expensive.',
+  ],
+  [
+    'Checking in',
+    '🏨',
+    'Laba diena! Kuo galiu padėti?|Good afternoon! How can I help?|Say you have a reservation.|Turiu rezervaciją.|Turiu bagažą.|Rezervacija is the object of turiu, so it takes -ą.',
+    'Kiek naktų būsite?|How many nights will you stay?|Say two nights.|Dvi naktis.|Dvi dienas.|A length of time takes the accusative. Naktys becomes naktis.',
+    'Čia jūsų raktas.|Here is your key.|Thank them and ask for the password.|Ačiū. Koks slaptažodis?|Ačiū. Kur bagažas?|Slaptažodis is a password. Bagažas is luggage.',
+  ],
+  [
+    'Weekend plans',
+    '📅',
+    'Ką veiki šeštadienį?|What are you doing on Saturday?|Say you’re not working. Ask them back.|Nedirbu. O tu?|Dirbu. O tu?|Ne- turns dirbu into I don’t work.',
+    'Gal einam į koncertą?|Shall we go to a concert?|Agree.|Gerai, einam!|Ne, negaliu.|Einam is the everyday short form of einame, let’s go.',
+    'Kelintą valandą susitinkame?|What time are we meeting?|Say three o’clock.|Trečią valandą.|Trečiadienį.|Trečią valandą is at three o’clock. Trečiadienį is on Wednesday.',
+  ],
+  [
+    'Finding a jacket',
+    '🧥',
+    'Ar galiu jums padėti?|Can I help you?|Say you’re looking for a jacket.|Ieškau striukės.|Turiu striukę.|Ieškoti takes the genitive. Striukė becomes striukės.',
+    'Ar jums patinka ši striukė?|Do you like this jacket?|Say yes, but it’s too big.|Taip, bet ji per didelė.|Taip, bet ji per maža.|Didelė is the feminine form of didelis, big.',
+    'Čia kitas dydis.|Here’s another size.|Say great, and ask how much it costs.|Puiku! Kiek ji kainuoja?|Puiku! Kur ji gyvena?|Kiek kainuoja asks for the price.',
+  ],
+  [
+    'At the pharmacy',
+    '💊',
+    'Kas jums skauda?|What hurts?|Say your head hurts.|Man skauda galvą.|Man skauda koją.|The part that hurts is accusative. Galva becomes galvą.',
+    'Ar turite temperatūros?|Do you have a fever?|Say no, you don’t.|Ne, neturiu.|Taip, turiu.|Neturiu is I don’t have.',
+    'Šie vaistai padės.|This medicine will help.|Thank them and ask how much it costs.|Ačiū. Kiek kainuoja?|Ačiū. Kiek valandų?|Kiek valandų asks for the time.',
+  ],
+  [
+    'A phone call',
+    '📱',
+    'Alio?|Hello?|Say hi, this is Tomas.|Labas, čia Tomas.|Labas, Tomai.|Čia Tomas introduces you. Tomai is how you’d address him.',
+    'Kur tu esi?|Where are you?|Say you’re at home.|Esu namie.|Einu namo.|Namie is at home. Namo is homeward.',
+    'Ar gali paskambinti vėliau?|Can you call later?|Say okay, you’ll call in the evening.|Gerai, paskambinsiu vakare.|Gerai, paskambinau vakar.|-siu marks the future. Vakare is in the evening and vakar is yesterday.',
+  ],
+]
+// Lessons whose words each conversation uses.
+const chatNeeds = [[3], [8], [12, 13], [2], [11], [8, 13], [0], [21, 22], [27, 28], [41, 42], [5, 50], [51], [32, 33], [53, 54, 56], [57, 58], [61, 34]]
+
+// Present, past and future for aš, tu, jis/ji, mes, jūs, jie/jos.
+const moreVerbs = `matyti|see|matau matai mato matome matote mato|mačiau matei matė matėme matėte matė|matysiu matysi matys matysime matysite matys
+gyventi|live|gyvenu gyveni gyvena gyvename gyvenate gyvena|gyvenau gyvenai gyveno gyvenome gyvenote gyveno|gyvensiu gyvensi gyvens gyvensime gyvensite gyvens
+eiti|go on foot|einu eini eina einame einate eina|ėjau ėjai ėjo ėjome ėjote ėjo|eisiu eisi eis eisime eisite eis
+turėti|have|turiu turi turi turime turite turi|turėjau turėjai turėjo turėjome turėjote turėjo|turėsiu turėsi turės turėsime turėsite turės
+norėti|want|noriu nori nori norime norite nori|norėjau norėjai norėjo norėjome norėjote norėjo|norėsiu norėsi norės norėsime norėsite norės
+galėti|be able to|galiu gali gali galime galite gali|galėjau galėjai galėjo galėjome galėjote galėjo|galėsiu galėsi galės galėsime galėsite galės
+kalbėti|speak|kalbu kalbi kalba kalbame kalbate kalba|kalbėjau kalbėjai kalbėjo kalbėjome kalbėjote kalbėjo|kalbėsiu kalbėsi kalbės kalbėsime kalbėsite kalbės
+žinoti|know|žinau žinai žino žinome žinote žino|žinojau žinojai žinojo žinojome žinojote žinojo|žinosiu žinosi žinos žinosime žinosite žinos
+suprasti|understand|suprantu supranti supranta suprantame suprantate supranta|supratau supratai suprato supratome supratote suprato|suprasiu suprasi supras suprasime suprasite supras
+mokėti|pay, know how|moku moki moka mokame mokate moka|mokėjau mokėjai mokėjo mokėjome mokėjote mokėjo|mokėsiu mokėsi mokės mokėsime mokėsite mokės
+padėti|help|padedu padedi padeda padedame padedate padeda|padėjau padėjai padėjo padėjome padėjote padėjo|padėsiu padėsi padės padėsime padėsite padės
+keltis|get up|keliuosi keliesi keliasi keliamės keliatės keliasi|kėliausi kėleisi kėlėsi kėlėmės kėlėtės kėlėsi|kelsiuosi kelsiesi kelsis kelsimės kelsitės kelsis
+valgyti|eat|valgau valgai valgo valgome valgote valgo|valgiau valgei valgė valgėme valgėte valgė|valgysiu valgysi valgys valgysime valgysite valgys
+gerti|drink|geriu geri geria geriame geriate geria|gėriau gėrei gėrė gėrėme gėrėte gėrė|gersiu gersi gers gersime gersite gers
+daryti|do|darau darai daro darome darote daro|dariau darei darė darėme darėte darė|darysiu darysi darys darysime darysite darys
+pirkti|buy|perku perki perka perkame perkate perka|pirkau pirkai pirko pirkome pirkote pirko|pirksiu pirksi pirks pirksime pirksite pirks
+gaminti|cook, make|gaminu gamini gamina gaminame gaminate gamina|gaminau gaminai gamino gaminome gaminote gamino|gaminsiu gaminsi gamins gaminsime gaminsite gamins
+miegoti|sleep|miegu miegi miega miegame miegate miega|miegojau miegojai miegojo miegojome miegojote miegojo|miegosiu miegosi miegos miegosime miegosite miegos
+žaisti|play|žaidžiu žaidi žaidžia žaidžiame žaidžiate žaidžia|žaidžiau žaidei žaidė žaidėme žaidėte žaidė|žaisiu žaisi žais žaisime žaisite žais
+klausyti|listen|klausau klausai klauso klausome klausote klauso|klausiau klausei klausė klausėme klausėte klausė|klausysiu klausysi klausys klausysime klausysite klausys
+rašyti|write|rašau rašai rašo rašome rašote rašo|rašiau rašei rašė rašėme rašėte rašė|rašysiu rašysi rašys rašysime rašysite rašys
+mokytis|learn|mokausi mokaisi mokosi mokomės mokotės mokosi|mokiausi mokeisi mokėsi mokėmės mokėtės mokėsi|mokysiuosi mokysiesi mokysis mokysimės mokysitės mokysis
+važiuoti|go by vehicle|važiuoju važiuoji važiuoja važiuojame važiuojate važiuoja|važiavau važiavai važiavo važiavome važiavote važiavo|važiuosiu važiuosi važiuos važiuosime važiuosite važiuos
+laukti|wait|laukiu lauki laukia laukiame laukiate laukia|laukiau laukei laukė laukėme laukėte laukė|lauksiu lauksi lauks lauksime lauksite lauks
+mėgti|like|mėgstu mėgsti mėgsta mėgstame mėgstate mėgsta|mėgau mėgai mėgo mėgome mėgote mėgo|mėgsiu mėgsi mėgs mėgsime mėgsite mėgs
+šokti|dance|šoku šoki šoka šokame šokate šoka|šokau šokai šoko šokome šokote šoko|šoksiu šoksi šoks šoksime šoksite šoks`
+
+;
+const extra = [
   [
     '🎵',
     'At a concert',
@@ -4516,6 +5609,8 @@ const soundWords =
     ' ',
   )
 
+chats.push(...moreChats)
+
 ;
 const lessons = [
   [
@@ -4574,8 +5669,15 @@ for (const [icon, title, data] of extra)
     color: ['#ffeed4', '#dcf3ed', '#f3e8ff'][lessons.length % 3],
     words: data.split(';').map((s) => s.split('|')),
   })
-// A lesson's index is its saved id, so never move or remove one. This list alone sets the study order.
-const lessonOrder = [0, 1, 16, 14, 15, 2, 3, 6, 19, 20, 12, 13, 4, 5, 18, 7, 17, 8, 9, 10, 11]
+for (const [icon, title, , , data] of moreLessons)
+  lessons.push({
+    icon,
+    title,
+    color: ['#ffeed4', '#dcf3ed', '#f3e8ff'][lessons.length % 3],
+    words: data.split('\n').map((s) => s.split('|').slice(0, 2)),
+  })
+// A lesson's index is its saved id, so never move or remove one. packList alone sets the study order.
+const lessonOrder = packList.flatMap(([, ids]) => ids)
 const place = (i) => lessonOrder.indexOf(i)
 const main = document.querySelector('main'),
   all = lessons.flatMap((l) => l.words),
@@ -4585,7 +5687,7 @@ try {
   Object.assign(state, cloudMode ? cloudCache.profile : JSON.parse(localStorage.getItem(key)))
 } catch {}
 let page = 0,
-  q,
+  lane = null,
   timer
 const esc = (s) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
@@ -4605,10 +5707,17 @@ function header() {
   let i = state.days[date()] ? 0 : 1,
     n = 0
   while (state.days[date(i++)]) n++
-  document.querySelector('nav').innerHTML = ['Learn', 'Practice', 'Words', 'Grammar', 'Notebook']
+  // Grammar is page 3 and opens from Explore.
+  const open = page === 3 ? 1 : page
+  document.querySelector('nav').innerHTML = [
+    ['Today', 0],
+    ['Explore', 1],
+    ['Words', 2],
+    ['Notebook', 4],
+  ]
     .map(
-      (s, i) =>
-        `<button class="${page === i ? 'active' : ''}" aria-current="${page === i ? 'page' : 'false'}" onclick="show(${i})">${menuIcon(i)}${s}</button>`,
+      ([s, i]) =>
+        `<button class="${open === i ? 'active' : ''}" aria-current="${open === i ? 'page' : 'false'}" onclick="show(${i})">${menuIcon(i)}${s}</button>`,
     )
     .join('')
   if (cloudAvailable) {
@@ -4627,6 +5736,7 @@ function header() {
     `<span title="Day streak">🔥 ${n}</span><span>⚡ ${Object.values(state.days).reduce((a, b) => a + b, 0)} XP</span>`
 }
 function sound(w) {
+  if (!canSpeak(w)) return ''
   return `<button class="sound" title="Listen in Lithuanian" aria-label="Listen in Lithuanian" data-word="${esc(w)}" onclick="speak(this.dataset.word)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h4l6-5v16l-6-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button><button class="slow" title="Play slowly" aria-label="Play slowly" data-word="${esc(w)}" onclick="speak(this.dataset.word,.75)">0.75×</button>`
 }
 
@@ -4653,7 +5763,7 @@ function speak(w, speed = 1) {
     const audio = (player = new Audio('data:audio/mpeg;base64,' + clip))
     audio.playbackRate = speed
     audio.preservesPitch = true
-    audio.play().catch(() => {
+    audio.play()?.catch(() => {
       if (player === audio) browserVoice(w, speed)
     })
   } else browserVoice(w, speed)
@@ -4680,130 +5790,6 @@ function mix(a) {
     .map((x) => x[1])
 }
 const studiedWords = () => all.filter(([w]) => state.cards[uid(w)])
-function start(i) {
-  let words =
-    i === -4
-      ? dueWords().slice(0, 10)
-      : i >= 0
-        ? lessons[i].words
-        : i === -1
-          ? state.custom
-          : i === -2
-            ? mix(poolWords()).slice(0, 10)
-            : [...all, ...state.custom].filter((x) => state.miss.includes(x[0]))
-  if (!words.length) return i === -1 ? show(2) : toast('No missed answers to review yet.')
-  q = { i, words: mix(words), total: words.length, score: 0, pos: 0 }
-  window.scrollTo(0, 0)
-  ask()
-}
-function ask() {
-  stopAudio()
-  let { i, pos, total, words, score } = q
-  if (pos === words.length) {
-    q = null
-    if (i >= 0) {
-      state.activity.vocab = today()
-      state.activity.vocabLesson = i
-    } else if (state.done.length === lessons.length) state.activity.vocab = today()
-    if (i >= 0 && !state.done.includes(i)) state.done.push(i)
-    save()
-    header()
-    main.innerHTML = `<section class="quiz card"><h1>Puiku! 🎉</h1><h2>${i >= 0 ? 'Lesson' : 'Practice'} complete</h2><p>${score} of ${total} correct on the first try · +${score * 2} XP</p><button class="primary" onclick="show()">Continue →</button></section>`
-    return
-  }
-  // Words answered right on three separate days switch from choosing to typing.
-  let pair = words[pos],
-    typed = state.cards[uid(pair[0])]?.level >= 2,
-    d = typed ? 1 : pos % 2
-  q.pair = pair
-  q.d = d
-  q.typed = typed
-  q.hinted = false
-  q.answer = pair[1 - d]
-  q.lock = false
-  q.options = mix([
-    q.answer,
-    ...[...new Set([...mix(words), ...mix(all)].filter((x) => x[d] !== pair[d]).map((x) => x[1 - d]))]
-      .filter((x) => x !== q.answer)
-      .slice(0, 3),
-  ])
-  main.innerHTML = `<section class="quiz"><div class="row"><button aria-label="Exit lesson" onclick="show()">✕</button><div class="bar expand"><div style="width:${(100 * pos) / words.length}%"></div></div>${pos + 1}/${words.length}</div><p>${pos >= total ? 'Try again · ' : ''}${typed ? 'You know this one. Type it in Lithuanian' : 'Choose the ' + (d ? 'Lithuanian' : 'English') + ' translation'}</p><h1 style="overflow-wrap:anywhere">${esc(pair[d])} ${d ? '' : sound(pair[0])}</h1>${typed ? typingForm() : q.options.map((x, k) => `<button class="card choice" style="overflow-wrap:anywhere" onclick="answer(${k})">${k + 1} &nbsp; ${esc(x)}</button>`).join('')}<footer aria-live="polite"></footer></section>`
-  if (typed) {
-    const field = document.getElementById('response')
-    document.getElementById('typing').onsubmit = (e) => {
-      e.preventDefault()
-      if (field.value.trim()) answerTyped(field.value)
-    }
-    field.focus({ preventScroll: true })
-  }
-}
-function typingForm() {
-  return `<form id="typing"><input id="response" lang="lt" aria-label="Lithuanian answer" placeholder="Write in Lithuanian" maxlength="160" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="chips letters">${Array.from(
-    'ąčęėįšųūž',
-  )
-    .map(
-      (c) =>
-        `<button type="button" onmousedown="event.preventDefault()" onclick="addLetter('${c}')">${c}</button>`,
-    )
-    .join('')}</div><button class="primary">Check answer</button><button type="button" class="back" onclick="answerTyped('')">Show answer</button></form>`
-}
-function answerTyped(value) {
-  if (!q?.typed || q.lock) return
-  // Another word with the same English meaning is also right.
-  const right = deck()
-    .filter(([, en]) => en === q.pair[1])
-    .map(([lt]) => lt)
-  const ok = right.some((x) => normalize(x) === normalize(value))
-  if (!ok && !q.hinted && right.some((x) => latin(x) === latin(value))) {
-    q.hinted = true
-    document.querySelector('footer').innerHTML =
-      '<div class="retry"><b>Almost! Check the marks.</b><br>Your letters are right. Look for ą, č, ę, ė, į, š, ų, ū or ž.</div>'
-    document.getElementById('response').focus()
-    document.querySelector('footer').scrollIntoView({ block: 'center' })
-    return
-  }
-  document.getElementById('typing').hidden = true
-  settle(ok, value || 'Answer revealed')
-}
-function answer(k) {
-  if (!q || q.typed || k >= q.options.length || q.lock) return
-  document.querySelectorAll('.choice').forEach((b, i) => {
-    b.disabled = true
-    if (q.options[i] === q.answer) b.classList.add('correct')
-    else if (i === k) b.classList.add('wrong')
-  })
-  settle(q.options[k] === q.answer, q.options[k])
-}
-function settle(ok, guess) {
-  q.lock = true
-  const w = q.pair[0]
-  if (q.pos < q.total) {
-    revisit(uid(w), ok)
-    if (!ok) logMiss('Vocabulary', q.pair[q.d], guess, q.answer, q.pair.join(' — '))
-  }
-  if (ok && q.pos < q.total && state.cards[uid(w)]?.level >= 0)
-    state.miss = state.miss.filter((x) => x !== w)
-  if (!ok) {
-    if (!state.miss.includes(w)) state.miss.push(w)
-    q.words.push(q.pair)
-  } else if (q.pos < q.total) {
-    q.score++
-    state.days[date()] = (state.days[date()] || 0) + 2
-  }
-  save()
-  header()
-  document.querySelector('footer').innerHTML =
-    `<b>${ok ? 'Teisingai! Correct!' : 'We’ll try this one again.'}</b> ${sound(w)}${q.typed && !ok ? '<p style="overflow-wrap:anywhere">You wrote: ' + esc(guess) + '</p>' : ''}<p style="overflow-wrap:anywhere">${q.pair.map(esc).join(' — ')}</p><button class="primary" onclick="q.pos++;ask();window.scrollTo(0,0)">Continue →</button>`
-  document.querySelector('footer button.primary').scrollIntoView({ block: 'nearest' })
-}
-document.addEventListener('keydown', (e) => {
-  if (!q || e.repeat || document.querySelector('dialog[open]')) return
-  if (!q.lock && !q.typed && /^[1-4]$/.test(e.key)) answer(+e.key - 1)
-  else if (q.lock && e.key === 'Enter') {
-    e.preventDefault()
-    document.querySelector('footer .primary')?.click()
-  }
-})
 
 ;
 const preferencesKey = 'labas-appearance-v1'
@@ -5347,6 +6333,7 @@ const conjugations = [
     'buvau buvai buvo buvome buvote buvo',
     'būsiu būsi bus būsime būsite bus',
   ],
+  ...moreVerbs.split('\n').map((line) => line.split('|')),
 ]
 function verbLab(v = 0, p = 0, t = 0, hidden = false) {
   const pronouns = ['Aš', 'Tu', 'Ji', 'Mes', 'Jūs', 'Jie'],
@@ -5372,7 +6359,7 @@ function verbLab(v = 0, p = 0, t = 0, hidden = false) {
       )}<h3>Person</h3>${choose(pronouns, 1, p)}<h3>Time</h3>${choose(['Today', 'Yesterday', 'Tomorrow'], 2, t)}
  <div class="result"><h2 lang="lt">${pronouns[p]} ${times[t].toLowerCase()} <mark>${hidden ? '___' : form(t, p)}</mark>${v === 2 ? ' čia' : ''}.</h2>${['I', 'You (familiar)', 'She', 'We', 'You (plural or polite)', 'They'][p]} · ${en} · ${['present', 'past', 'future'][t]}</div>
  <button class="primary" onclick="verbLab(${v},${p},${t},${!hidden})">${hidden ? 'Reveal forms' : 'Hide verbs'}</button></div>
- <aside class="card"><h3>${name} · ${en}</h3><table>${times.map((time, j) => `<tr><td>${time}</td><td>${hidden ? '___' : j === t ? '<mark>' + form(j, p) + '</mark>' : form(j, p)}</td></tr>`).join('')}</table><p>${p === 2 || p === 5 ? 'Try switching between ji and jie. The third-person verb stays the same.' : v === 2 ? 'Būti has different stems. Compare the past buv- with the future bū-.' : v === 1 ? 'Watch the first person in the past. Skaitė becomes skaičiau.' : 'Notice how dirb- stays while the endings change.'}</p><button class="badge" onclick="readLesson(${[v === 2 ? 0 : 1, 9, 10][t]})">Read the lesson →</button></aside></div>`,
+ <aside class="card"><h3>${name} · ${en}</h3><table>${times.map((time, j) => `<tr><td>${time}</td><td>${hidden ? '___' : j === t ? '<mark>' + form(j, p) + '</mark>' : form(j, p)}</td></tr>`).join('')}</table><p>${p === 2 || p === 5 ? 'Try switching between ji and jie. The third-person verb stays the same.' : v === 2 ? 'Būti has different stems. Compare the past buv- with the future bū-.' : v === 1 ? 'Watch the first person in the past. Skaitė becomes skaičiau.' : v ? 'Compare the three rows. The stem can change along with the ending.' : 'Notice how dirb- stays while the endings change.'}</p><button class="badge" onclick="readLesson(${[v === 2 ? 0 : 1, 9, 10][t]})">Read the lesson →</button></aside></div>`,
   )
 }
 
@@ -5482,6 +6469,7 @@ async function restore(file, slot) {
     stopSync()
     localStorage.removeItem(syncSlot)
     localStorage.removeItem(key + '-round')
+    localStorage.removeItem(key + '-lane')
     location.reload()
   } catch {
     toast('Could not restore this copy. Check the file and browser storage.')
@@ -5497,7 +6485,7 @@ function notebook() {
   wrap(`<div class="label">Your learning history</div><h1>Notebook</h1><p>Review recent corrections or save your progress for another device.</p>
  <div class="pairGrid">${syncPanel()}${installGuide()}</div><div class="study"><section><div class="card"><h2>Practice history</h2><div class="week">${[6, 5, 4, 3, 2, 1, 0].map((i) => `<div><b>${state.days[date(i)] || 0}</b><div class="stem" style="height:${5 + Math.min(80, ((state.days[date(i)] || 0) * 70) / state.goal)}px"></div>${date(i).slice(0, 3)}</div>`).join('')}</div><small>XP per day · last seven days</small></div>
  <h2>My corrections</h2>${state.notes.length ? state.notes.map((n) => `<div class="card correction"><div class="label">${esc(n.kind)} · ${esc(n.day)}</div><h3>${esc(n.question)}</h3><del>${esc(n.guess)}</del> → <strong>${esc(n.answer)}</strong><p>${esc(n.why)}</p>${n.lesson >= 0 ? `<button class="badge" onclick="openGrammar(${n.lesson})">Read lesson →</button>` : ''}</div>`).join('') : '<p>When you make a mistake, your answer, the correction and a study note will appear here.</p>'}</section>
- <aside><section class="card"><h3>Daily XP goal</h3><div class="chips">${[10, 20, 30, 50].map((x) => `<button aria-pressed="${x === state.goal}" onclick="state.goal=${x};save();notebook()">${x}</button>`).join('')}</div><small>${Object.values(state.cards).filter((c) => c.level >= 2).length} items at a week or longer between reviews.</small></section>
+ <aside><section class="card"><h3>Daily session size</h3><div class="chips">${[10, 20, 30, 50].map((x) => `<button aria-pressed="${x === state.goal}" onclick="state.goal=${x};save();notebook()">${{ 10: 'Light', 20: 'Regular', 30: 'Longer', 50: 'Big' }[x]}</button>`).join('')}</div><small>Up to ${sessionSizes[state.goal][1]} new words and ${sessionSizes[state.goal][0]} reviews a day. A new size starts with your next session.</small></section>
  <section class="card word"><h3>Progress backups</h3><p>${cloudMode ? 'Changes also sync to your private cloud profile.' : 'Progress lives in this browser.'} Export before changing browsers, moving the app or clearing site data.</p>
  <button class="primary" onclick="downloadProgress()">Export progress ↓</button><button class="back" onclick="document.getElementById('backup').click()">Import a backup</button><input hidden type="file" id="backup" accept=".json" onchange="restore(this.files[0]);this.value=''">
  <small>The first save each day keeps a local copy of the previous session. Clearing browser storage removes both.</small>
@@ -5509,138 +6497,80 @@ function notebook() {
 function show(i = page) {
   releaseVoice()
   stopAudio()
-  q = null
+  leaveLane()
   page = i
   header()
   scrollTo(0, 0)
   ;[dashboard, practice, book, course, notebook][i]()
 }
+function leaveLane() {
+  lane = null
+  document.documentElement.classList.remove('inLane')
+}
 function openGrammar(i) {
+  leaveLane()
   page = 3
   header()
   readLesson(i)
 }
 function activity(html) {
-  q = null
+  leaveLane()
   page = 1
   header()
-  wrap('<button class="back" onclick="show(1)">← Practice</button>' + html)
+  wrap('<button class="back" onclick="show(1)">← Explore</button>' + html)
 }
 function card(icon, title, desc, action, color = '#e3f4eb', end = '›') {
   return `<button class="lesson" onclick="${action}"><span class="tile" style="background:${color}">${icon}</span><span class="expand"><b>${title}</b><small>${desc}</small></span><span class="arrow">${end}</span></button>`
 }
-const packs = ['First steps', 'Everyday life', 'Out and about', 'Music, sport & market']
-const packOf = (i) => (place(i) < 6 ? 0 : place(i) < 12 ? 1 : place(i) < 17 ? 2 : 3)
 // Vocabulary lessons that teach the words each grammar lesson uses.
 const wordsFor = [[], [16], [14, 15], [16], [14, 15], [6, 19, 20], [12], [6, 15], [15, 6], [13, 16], [13, 16], [3, 19]]
 const wordsMissing = (i) => (count(i) ? [] : wordsFor[i].filter((j) => !state.done.includes(j)))
 function dashboard() {
-  const completedVocab =
-    state.activity.vocab === today() && state.done.includes(state.activity.vocabLesson)
-  const completedGrammar =
-    state.activity.grammar === today() &&
-    chapters[state.activity.grammarLesson] &&
-    count(state.activity.grammarLesson) === 5
-  const next = completedVocab
-      ? state.activity.vocabLesson
-      : (lessonOrder.find((i) => !state.done.includes(i)) ?? -1),
-    lesson = completedGrammar
-      ? state.activity.grammarLesson
-      : count(g.last) < 5
-        ? g.last
-        : chapters.findIndex((_, i) => count(i) < 5)
-  const words = dueWords().length,
-    rules = dueRules().length,
-    xp = state.days[date()] || 0
-  const plan = [],
-    first = lesson < 0 ? undefined : wordsMissing(lesson)[0]
-  if (words) plan.push(['↻', 'Review ' + words + ' due phrases', 'Up to 10 at a time', 'start(-4)'])
-  if (rules)
-    plan.push([
-      '↺',
-      'Review ' + rules + ' grammar prompts',
-      'Practice your scheduled rules',
-      'page=3;header();begin(dueRules().slice(0,8),-1,0)',
-    ])
-  if (!state.wins.sounds)
-    plan.push(['Aa', 'Get to know the sounds', 'A0 · Pronunciation guide', 'sounds()'])
-  plan.push(
-    [
-      '📖',
-      next < 0 ? 'Vocabulary review' : lessons[next].title,
-      'Vocabulary · 3 min',
-      next < 0 ? 'start(-2)' : 'preview(' + next + ')',
-      'vocab',
-    ],
-    first === undefined
-      ? [
-          '✎',
-          lesson < 0 ? 'Mixed grammar' : chapters[lesson][0],
-          'Grammar worksheet · 6 min',
-          lesson < 0 ? 'show(3);review(true)' : 'openGrammar(' + lesson + ')',
-          'grammar',
-        ]
-      : [
-          '✎',
-          'Get ready for “' + chapters[lesson][0] + '”',
-          'Learn its words first · ' + lessons[first].title,
-          'preview(' + first + ')',
-          'grammar',
-        ],
-    ['♫', 'Listen and write', 'Dictation · 3 min', "drill('listen')", 'listen'],
-    ['🧩', 'Make your own sentence', 'Writing · 4 min', 'workshop()', 'build'],
-  )
-  const ready = plan.find((x) => !x[4] || state.activity[x[4]] !== today())
-  const featured = today() % 6
-  main.innerHTML = `<section class="hero">${document.getElementById('art').innerHTML}<div class="label">Lithuanian · Daily study</div><h1>Labas!</h1><p>${ready ? esc(ready[1]) : 'Daily plan complete. Puiku!'}</p><button class="primary" onclick="${ready?.[3] || 'culture()'}">${ready ? 'Continue learning' : 'Explore Lithuania'} &nbsp; →</button></section>
- <div class="grid"><section>${musicLink()}${quickLink()}<div class="row between"><h2>Today’s plan</h2><small>${words + rules} due</small></div>
- ${plan.map(([icon, title, desc, action, group], i) => card(icon, title, desc, action, ['#fff1ca', '#dff3ee', '#eae4ff', '#e3f0fe'][i % 4], state.activity[group] === today() ? '✓' : '›')).join('')}
- <div class="row between section"><h2>Vocabulary</h2><small>${state.done.length} / ${lessons.length}</small></div>
- ${packs.map((p, k) => `<details class="pack" ${k === packOf(next) ? 'open' : ''}><summary>${p} · ${lessons.filter((l, j) => packOf(j) === k && state.done.includes(j)).length}/${lessons.filter((l, j) => packOf(j) === k).length}</summary>${lessonOrder.map((j) => [lessons[j], j]).map(([l, j]) => (packOf(j) === k ? card(l.icon, l.title, 'Lesson ' + (place(j) + 1) + ' · ' + l.words.length + ' phrases', 'preview(' + j + ')', l.color, state.done.includes(j) ? '✓' : '›') : '')).join('')}</details>`).join('')}
- </section><aside><div class="card"><div class="row between"><h3>Daily goal</h3><b>⚡ ${xp} / ${state.goal} XP</b></div>${meter(xp, state.goal)}<small>${xp >= state.goal ? 'Goal reached!' : 'Earn XP through study and review.'}</small><button class="back" onclick="show(4)">Progress & backups →</button><div class="phoneTools"><button class="badge" id="quickSync" onclick="showSync()">${cloudMode ? 'Cloud options' : pairing ? (syncSession.ready ? '● Linked' : '○ Waiting') : 'Pair devices'}</button><button class="badge" onclick="openPhoneGuide()">Install app</button></div></div>
- <div class="card feature f${Math.floor(featured / 2)}"><div class="label">Lithuania · Spotlight</div><div class="poster">${['♫', '♫', '🏀', '🏀', '⚽', '⚽'][featured]}</div><h2>${people[featured][0]}</h2><p>${people[featured][1]}</p><button class="badge" onclick="culture(${featured})">Explore all six →</button></div>
- <section class="card"><h3>Your course</h3>${[
-   ['Vocabulary', state.done.length, lessons.length],
-   ['Grammar', progress(), 60],
-   ['Dialogues', chats.filter((_, i) => state.wins['chat' + i]).length, 6],
- ]
-   .map(
-     ([s, n, d]) =>
-       `<div class="row between section"><b>${s}</b><small>${n}/${d}</small></div>${meter(n, d)}`,
-   )
-   .join(
-     '',
-   )}<button class="back" onclick="pathway()">Course & checkpoints →</button></section></aside></div>`
+  const saved = unfinishedDaily(),
+    plan = dailyPlan(),
+    steps = saved ? saved.steps.length - saved.pos : dailySteps(plan).length,
+    finished = state.activity.daily === today() && !saved
+  const topics = [...new Set(plan.fresh.map(([w]) => lessons.find((l) => l.words.some((p) => p[0] === w)).title))]
+  const parts = [
+    plan.review.length + plan.rules.length && ['↻', 'Review', plan.review.length + plan.rules.length + ' things you’re starting to know'],
+    plan.fresh.length && ['📖', plan.fresh.length + ' new words', topics.join(' · ')],
+    plan.grammar.length && ['✎', 'A little grammar', plan.chapter < 0 ? 'Verb endings' : chapters[plan.chapter][0]],
+    plan.chat >= 0 && ['💬', 'A short conversation', chats[plan.chat][0]],
+  ].filter(Boolean)
+  const next = lessonOrder.find((i) => !state.done.includes(i)),
+    unit = packList.findIndex(([, ids]) => ids.includes(next)),
+    unitDone = unit < 0 ? 0 : packList[unit][1].filter((i) => state.done.includes(i)).length
+  main.innerHTML = `<div class="today"><section class="hero">${document.getElementById('art').innerHTML}<div class="label">${finished ? 'Done for today' : 'Today’s session'}</div><h1>${finished ? 'Puiku!' : 'Labas!'}</h1><p>${finished ? 'See you tomorrow, or keep going.' : steps ? 'About ' + minutes(steps) + ' minutes' : 'You’re all caught up.'}</p>${steps ? `<button class="primary" onclick="startDaily()">${saved ? 'Continue' : finished ? 'Keep going' : 'Start'} &nbsp; →</button>` : '<button class="primary" onclick="show(1)">Explore &nbsp; →</button>'}</section>
+ ${saved ? `<section class="card"><h3>Pick up where you left off</h3>${meter(saved.pos, saved.steps.length)}<small>${steps} steps left on this device</small></section>` : parts.length ? `<section class="card"><h3>${finished ? 'If you keep going' : 'What’s inside'}</h3>${parts.map(([icon, title, desc]) => `<div class="part"><span aria-hidden="true">${icon}</span><div><b>${title}</b><small>${desc}</small></div></div>`).join('')}</section>` : ''}
+ <section class="card"><h3>This week</h3><div class="weekDots">${[6, 5, 4, 3, 2, 1, 0].map((i) => `<div class="${state.days[date(i)] ? 'on' : ''}"><i>${state.days[date(i)] ? '✓' : ''}</i>${date(i).slice(0, 3)}</div>`).join('')}</div></section>
+ <section class="card"><div class="row between"><h3>${unit < 0 ? 'Course complete' : 'Unit ' + (unit + 1) + ' · ' + packList[unit][0]}</h3><small>${unit < 0 ? '' : unitDone + ' of ' + packList[unit][1].length + ' lessons'}</small></div>${meter(unit < 0 ? 1 : unitDone, unit < 0 ? 1 : packList[unit][1].length)}<small>${studiedWords().length} of ${all.length} words started · ${knownWell()} known well</small></section></div>`
 }
 function meter(n, d) {
   return '<div class="bar"><div style="width:' + Math.min(100, (n * 100) / d) + '%"></div></div>'
 }
 function practice() {
-  wrap(`<div class="label">Study studio</div><h1>Practice</h1>${musicLink()}<div class="study"><section>
- ${card('♫', 'Listen and write', 'Hear the word, then type it.', "drill('listen')", '#fff1ca')}
- ${card('🎧', 'Audio comprehension', 'Choose the English meaning.', "drill('hear')")}
- ${card('🧩', 'Sentence workshop', 'Change tense, person and object.', 'workshop()', '#eee7ff')}
- ${card('ą', 'Case endings', 'Fresh forms from studied cases, starting with direct objects.', "drill('cases')")}
- ${card('💬', 'Conversations', 'Six everyday situations.', 'conversations()')}
- ${card('🏀', 'Lithuania up close', 'Pop music, basketball and football.', 'culture()', '#fff1ca')}
- ${card('Aa', 'Pronunciation', 'Alphabet, vowel length, stress and soft sounds.', 'sounds()')}
- ${card('★', 'Course checkpoints', 'See the learning path and test yourself.', 'pathway()', '#eee7ff')}</section>
- <aside class="card"><h2>Review</h2><p>Review intervals grow from one day to two months. A miss brings the item back tomorrow.</p>
- ${[
-   [dueWords().length + ' scheduled words', 'start(-4)', dueWords().length],
-   [dueRules().length + ' scheduled rules', 'page=3;header();begin(dueRules(),-1,0)', dueRules().length],
-   ['Vocabulary mix', 'start(-2)', 1],
-   ['Missed words · ' + state.miss.length, 'start(-3)', state.miss.length],
-   ['My phrases · ' + state.custom.length, 'start(-1)', state.custom.length],
-   ['Grammar practice', 'page=3;header();review()', 1],
-   ['Explore all grammar', 'page=3;header();begin(mix(tasks).slice(0,8),-1,0)', 1],
-   ['Case explorer', 'page=3;header();explore()', 1],
-   ['Verb studio', 'page=3;header();verbLab()', 1],
- ]
-   .map(([title, a, on]) =>
-     on ? `<button class="caseRow" onclick="${a}">${title} <span>→</span></button>` : '',
-   )
-   .join('')}</aside></div>`)
+  const next = lessonOrder.find((i) => !state.done.includes(i))
+  const more = [
+    [dueWords().length + ' words due for review', 'reviewWords(dueWords().slice(0, 20))', dueWords().length],
+    ['Missed words · ' + state.miss.length, 'reviewWords(deck().filter(([w]) => state.miss.includes(w)).slice(0, 20))', state.miss.length],
+    ['My phrases · ' + state.custom.length, 'reviewWords(state.custom)', state.custom.length],
+    ['Mixed words', 'reviewWords(mix(poolWords()).slice(0, 10))', 1],
+    ['Mixed grammar', 'page=3;header();review()', 1],
+  ]
+  wrap(`<div class="label">Go your own way</div><h1>Explore</h1><p>Everything outside your daily session.</p>${musicLink()}<div class="exploreGrid">
+ ${card('✎', 'Grammar', progress() + ' of 60 solved · Lessons and case explorer', 'show(3)', '#eee7ff')}
+ ${card('💬', 'Conversations', chats.filter((_, i) => state.wins['chat' + i]).length + ' of ' + chats.length + ' finished', 'conversations()')}
+ ${card('▤', 'Verb studio', conjugations.length + ' verbs in three tenses', 'page=3;header();verbLab()', '#fff1ca')}
+ ${card('Aa', 'Pronunciation', 'Alphabet, vowel length and soft sounds', 'sounds()')}
+ ${card('🧩', 'Sentence workshop', 'Change tense, person and object', 'workshop()', '#eee7ff')}
+ ${card('ą', 'Case endings', 'Fresh forms from studied cases', "drill('cases')")}
+ ${card('♫', 'Listen and write', 'Hear the word, then type it', "drill('listen')", '#fff1ca')}
+ ${card('🎧', 'Listening', 'Choose the English meaning', "drill('hear')")}
+ ${card('🏀', 'Lithuania up close', 'Pop music, basketball and football', 'culture()', '#fff1ca')}
+ ${card('★', 'Checkpoints', 'Test yourself along the course', 'pathway()', '#eee7ff')}</div>
+ <div class="study section"><section><div class="row between"><h2>All lessons</h2><small>${state.done.length} / ${lessons.length}</small></div>
+ ${packList.map(([title, ids], k) => `<details class="pack" ${ids.includes(next) ? 'open' : ''}><summary>${k + 1} · ${title} · ${ids.filter((i) => state.done.includes(i)).length}/${ids.length}</summary>${ids.map((i) => card(lessons[i].icon, lessons[i].title, lessons[i].words.filter(([w]) => learned(w)).length + ' of ' + lessons[i].words.length + ' words started', 'preview(' + i + ')', lessons[i].color, state.done.includes(i) ? '✓' : '›')).join('')}</details>`).join('')}</section>
+ <aside class="card"><h2>Extra review</h2>${more.map(([title, a, on]) => (on ? `<button class="caseRow" onclick="${a}">${title} <span>→</span></button>` : '')).join('')}</aside></div>`)
 }
 const bridges = [
   [
@@ -5679,13 +6609,14 @@ const bridges = [
   [3, 'Try separating ne- from nesuprantu. It turns suprantu (I understand) into its opposite.'],
   [11, 'Change arbata into a request. Norėčiau arbatos means I would like some tea.'],
   [5, 'Neturiu means I don’t have. Take away ne- and you get turiu, I have.'],
+  ...moreLessons.map(([, , rule, tip]) => [rule, tip]),
 ]
 function preview(i) {
   const l = lessons[i],
     [rule, tip] = bridges[i]
-  wrap(`<button class="back" onclick="show(0)">← Today’s plan</button><div class="label">Vocabulary · Lesson ${num(place(i))}</div><h1>${l.title}</h1><p>Listen once, then say each phrase aloud. Tap a word to look it up.</p><div class="study"><section class="card">
+  wrap(`<button class="back" onclick="show(1)">← Explore</button><div class="label">Vocabulary · Lesson ${num(place(i))}</div><h1>${l.title}</h1><p>Look through the list, then learn each word step by step. Tap a word to look it up.</p><div class="study"><section class="card">
  ${l.words.map((pair) => `<div class="entry row"><button class="wordlink expand" onclick="wordInfo(${all.indexOf(pair)})">${esc(pair[0])}<small>${esc(pair[1])}</small></button>${sound(pair[0])}</div>`).join('')}
- <button class="primary section" onclick="start(${i})">Start quiz →</button></section>
+ <button class="primary section" onclick="learn(${i})">${l.words.every(([w]) => learned(w)) ? 'Practice again' : 'Learn these words'} →</button></section>
  <aside class="card word"><div class="label">Notice the pattern</div><p>${tip}</p><button class="back" onclick="openGrammar(${rule})">${chapters[rule][0]} →</button>${i >= 8 && i <= 10 ? `<button class="back" onclick="culture(${(i - 8) * 2})">See it in Lithuania →</button>` : ''}</aside></div>`)
 }
 
@@ -5817,7 +6748,7 @@ function filterBook(term) {
             ),
         )
         return matches.length
-          ? `<section class="card"><div class="row between"><h3>${title}</h3><button class="badge" onclick="start(${id})">Practice lesson →</button></div>${matches
+          ? `<section class="card"><div class="row between"><h3>${title}</h3><button class="badge" onclick="${id < 0 ? 'reviewWords(state.custom)' : 'preview(' + id + ')'}">${id < 0 ? 'Practice' : 'Open lesson'} →</button></div>${matches
               .map((pair) => {
                 const [a, b] = pair
                 return `<div class="entry row"><button class="expand wordlink" onclick="wordInfo(${deck().indexOf(pair)})">${esc(a)} ${wordForms(a) ? '▤' : '›'}<small>${esc(b)}</small></button>${sound(a)}${j ? '' : `<button aria-label="Remove phrase" onclick="removeWord(${words.indexOf(pair)})">×</button>`}</div>`
@@ -5984,7 +6915,7 @@ function pick(correct, why, prompt, id, next, lesson = -1, voice = false) {
         reply.innerHTML = '<div class="retry">Try again. ' + why + '</div>'
         return
       }
-      if (voice) speak(correct)
+      if (voice && canSpeak(correct)) speak(correct)
       if (!state.wins[id]) {
         state.wins[id] = true
         earn('culture')
@@ -6023,7 +6954,7 @@ function talk(i, j = 0) {
     -1,
     true,
   )
-  speak(line)
+  if (canSpeak(line)) speak(line)
 }
 
 ;
@@ -6172,7 +7103,7 @@ const steps = [
   [
     'A1 · 3',
     'Time and conversation',
-    'Sport, everyday plans, past and future verbs. Complete the remaining lessons.',
+    'Introductions, everyday verbs, past and future. Vocabulary lessons 13–21 and grammar lessons 9–12.',
   ],
 ]
 function pathway() {
@@ -6184,7 +7115,7 @@ function assessment(i) {
   if (!i) return soundTest()
   const start = (i - 1) * 4,
     words = mix(
-      lessonOrder.slice((i - 1) * 6, i === 3 ? undefined : i * 6).flatMap((j) => lessons[j].words),
+      lessonOrder.slice((i - 1) * 6, i === 3 ? 21 : i * 6).flatMap((j) => lessons[j].words),
     )
   const rules = mix(tasks.slice(start * 5, start * 5 + 20))
     .slice(0, 4)
@@ -6220,7 +7151,7 @@ function assessment(i) {
             'Rytoj and -siu signal future work.',
           ]
   return [
-    ...words.slice(0, 4).map((w, j) => listening(w, j % 2 ? 'hear' : 'listen', words)),
+    ...words.filter(([w]) => canSpeak(w)).slice(0, 4).map((w, j) => listening(w, j % 2 ? 'hear' : 'listen', words)),
     ...rules,
     {
       kind: 'reading',
@@ -6242,8 +7173,7 @@ function assessment(i) {
 let run
 function drill(mode, level, pattern = -1, time = -1) {
   let items
-  if (mode === 'quick') items = quickFive()
-  else if (mode === 'cases') items = fillCases()
+  if (mode === 'cases') items = fillCases()
   else if (mode === 'test') items = assessment(level)
   else if (mode === 'sounds') items = soundTest()
   else if (mode === 'build') {
@@ -6255,7 +7185,7 @@ function drill(mode, level, pattern = -1, time = -1) {
     ).slice(0, 6))
       items.push(construct(x % 3, Math.floor(x / 3) % 6, Math.floor(x / 18) % 3, Math.floor(x / 54)))
   } else {
-    const pool = poolWords()
+    const pool = poolWords().filter(([w]) => canSpeak(w))
     items = mix(pool)
       .slice(0, 6)
       .map((w) => listening(w, mode, pool))
@@ -6268,25 +7198,18 @@ function drillStep() {
     t = r.items[r.pos]
   if (!t) {
     const score = Math.round((r.score / r.items.length) * 100)
-    if (r.mode === 'quick') {
-      try {
-        localStorage.removeItem(key + '-round')
-      } catch {}
-      state.activity.quick = today()
-    }
     if (r.mode === 'listen' || r.mode === 'hear') state.activity.listen = today()
     if (r.mode === 'build') state.activity.build = today()
     if (r.mode === 'test') state.tests[r.level] = Math.max(score, state.tests[r.level] || 0)
     if ((r.mode === 'sounds' || r.level === 0) && score >= 80) state.wins.sounds = true
     save()
     activity(
-      `<div class="work card"><div class="label">Session complete</div><h1>${r.score} / ${r.items.length} · ${score}%</h1><p>${score >= 80 ? 'Puiku! Great work.' : 'Open Notebook for corrections, then give it another go.'} +${r.score * 2} XP</p><button class="primary" onclick="drill(run.mode,run.level,run.pattern,run.time)">New round →</button><button class="back" onclick="show(4)">My corrections →</button><button class="back" onclick="show(0)">Today’s plan →</button></div>`,
+      `<div class="work card"><div class="label">Session complete</div><h1>${r.score} / ${r.items.length} · ${score}%</h1><p>${score >= 80 ? 'Puiku! Great work.' : 'Open Notebook for corrections, then give it another go.'} +${r.score * 2} XP</p><button class="primary" onclick="drill(run.mode,run.level,run.pattern,run.time)">New round →</button><button class="back" onclick="show(4)">My corrections →</button><button class="back" onclick="show(0)">Today →</button></div>`,
     )
     return
   }
   r.lock = false
-  if (r.mode === 'quick') saveRun()
-  activity(`<div class="work"><div class="row between"><div class="label">${r.mode === 'test' ? steps[r.level][1] : { quick: 'Quick Five', cases: 'Case endings', build: 'Sentence workshop', hear: 'Listening', listen: 'Dictation', sounds: 'Sounds' }[r.mode]}</div><b>${r.pos + 1} / ${r.items.length}</b></div>${meter(r.pos, r.items.length)}
+  activity(`<div class="work"><div class="row between"><div class="label">${r.mode === 'test' ? steps[r.level][1] : { cases: 'Case endings', build: 'Sentence workshop', hear: 'Listening', listen: 'Dictation', sounds: 'Sounds' }[r.mode]}</div><b>${r.pos + 1} / ${r.items.length}</b></div>${meter(r.pos, r.items.length)}
  <section class="card"><h2>${esc(t.prompt)}</h2>${t.instruction ? '<p>' + esc(t.instruction) + '</p>' : ''}
  ${t.audio ? '<div class="chips"><button onclick="speak(run.items[run.pos].audio)">▶ Play again</button><button onclick="speak(run.items[run.pos].audio,.75)">0.75× Slow</button></div>' : ''}
  <div id="inputArea">${
@@ -6320,7 +7243,6 @@ function grade(value) {
   // Dictation gives one free retry when only the marks are wrong. Checkpoints keep a single attempt.
   if (almost && r.mode !== 'test' && !t.hinted) {
     t.hinted = true
-    if (r.mode === 'quick') saveRun()
     document.getElementById('result').innerHTML =
       '<div class="retry"><b>Almost! Check the marks.</b><br>Your letters are right. Listen again for ą, č, ę, ė, į, š, ų, ū and ž.</div>'
     document.getElementById('response').focus()
@@ -6339,7 +7261,6 @@ function grade(value) {
     logMiss(t.kind, t.prompt, value || 'Answer revealed', t.answer, why, t.lesson)
     save()
   }
-  if (r.mode === 'quick') saveRun()
   document.getElementById('inputArea').hidden = true
   document.getElementById('result').innerHTML =
     `<div class="${ok ? 'result' : 'retry'}"><b>${ok ? 'Teisingai! +2 XP' : almost ? 'Almost! Check the marks.' : 'Review this one'}</b><p>${value ? 'You wrote ' + esc(value) : 'Answer revealed'}</p><h2>${esc(t.answer)}</h2>${t.pieces ? t.pieces.map((x, j) => `<div class="entry"><b>${x}</b> · ${t.why[j]}</div>`).join('') : esc(why)}${t.audio ? sound(t.audio) : ''}</div><button class="primary" onclick="run.pos++;drillStep()">Continue →</button>`
@@ -6577,8 +7498,8 @@ function acceptProgress(data) {
   Object.assign(state, merged, { grammar: g })
   savedVersion = copy(state)
   header()
-  if (!q && !document.querySelector('dialog[open]') && !main.querySelector('input:focus')) {
-    if (main.querySelector('.hero') && page === 0) dashboard()
+  if (!lane && !document.querySelector('dialog[open]') && !main.querySelector('input:focus')) {
+    if (main.querySelector('.today') && page === 0) dashboard()
     else if (main.querySelector('.week')) notebook()
   }
 }
@@ -6932,7 +7853,7 @@ function startMobile() {
     }
     if (!cloudMode && e.key === key && e.newValue && !identical(JSON.parse(e.newValue), state)) {
       if (
-        !q &&
+        !lane &&
         !main.querySelector('#exercise, #inputArea, input:focus') &&
         !document.querySelector('dialog[open]')
       )
@@ -6949,7 +7870,7 @@ function startMobile() {
     }
   } else if (route === '#grammar') show(3)
   else if (route === '#music') musicRoom()
-  else if (route === '#quick') startQuick()
+  else if (route === '#quick') startDaily()
   else if (route === '#listen') drill('listen')
   else if (route === '#sync') showSync()
 }
@@ -6957,63 +7878,13 @@ function startMobile() {
 ;
 const menuDrawings = [
   'M3 10 12 3l9 7v10H3Z M9 20v-7h6v7',
-  'M3 12h3l3-8 5 16 3-8h4',
+  'M12 2a10 10 0 1 0 .01 0Z M15.5 8.5l-2 5-5 2 2-5Z',
   'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
   'M2 9l10-5 10 5-10 5Z M6 11v6q6 5 12 0v-6 M22 9v7',
   'M6 3h14v18H6z M3 7h5M3 12h5M3 17h5M11 8h5M11 12h4',
 ]
 function menuIcon(i) {
   return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${menuDrawings[i]}"/></svg>`
-}
-function quickFive() {
-  const words = poolWords()
-  const dueNow = dueWords().filter((w) => all.includes(w))
-  const pairs = [...new Map([...mix(dueNow), ...mix(words)].map((p) => [p[0], p])).values()]
-  const known = tasks.filter((t) => g.solved[t.id])
-  const grammar = mix(dueRules().length ? dueRules() : known).slice(0, 2)
-  const items = grammar.map((t) => ({
-    ...t,
-    lesson: t.i,
-    kind: 'rule',
-    options: t.options.length > 1 ? t.options : null,
-    variants: alternativeAnswers[t.id],
-  }))
-  for (let i = 0; items.length < 5; i++) {
-    const pair = pairs[i % pairs.length]
-    const type = i % 2 === 0 ? 'hear' : 'listen'
-    if (i >= pairs.length) {
-      items.push(soundTest()[0])
-      continue
-    }
-    items.push(listening(pair, type, words))
-  }
-  return mix(items)
-}
-function saveRun() {
-  try {
-    const value = { ...run, pos: run.pos + (run.lock ? 1 : 0) }
-    if (value.pos < value.items.length) localStorage.setItem(key + '-round', JSON.stringify(value))
-    else localStorage.removeItem(key + '-round')
-  } catch {}
-}
-function unfinished() {
-  try {
-    const value = JSON.parse(localStorage.getItem(key + '-round'))
-    return value?.mode === 'quick' && value.items?.length === 5 && value.pos >= 0 && value.pos < 5
-      ? value
-      : null
-  } catch {
-    return null
-  }
-}
-function startQuick() {
-  run = unfinished()
-  if (!run) return drill('quick')
-  drillStep()
-}
-function quickLink() {
-  const last = unfinished()
-  return `<button class="quickRound" onclick="startQuick()"><span class="roundMark">5</span><span class="expand"><b>${last ? 'Resume Quick Five' : 'Quick Five'}</b><small>${last ? last.pos + ' of 5 answered on this device' : 'A short mix from your studies'}</small></span><span aria-hidden="true">→</span></button>`
 }
 
 ;
@@ -7474,6 +8345,502 @@ async function recordTitle() {
 window.addEventListener('pagehide', releaseVoice)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && take?.rec?.state === 'recording') take.rec.stop()
+})
+
+;
+// The guided lane: one exercise at a time. It runs the daily session, new lessons and word reviews.
+// Steps are plain data, so an unfinished daily session can be resumed on the same device.
+const plainText = (s) => s.replaceAll('*', '')
+const wordsIn = (s) =>
+  plainText(s)
+    .split(/\s+/)
+    .map((x) => x.replace(/[.,!?“”„"]/g, ''))
+    .filter(Boolean)
+const sentences = new Map()
+const addSentence = ([word, , text, en]) => {
+  if (text) sentences.set(word, { text: plainText(text), marked: text, form: text.split('*')[1], en })
+}
+firstSentences.split('\n').forEach((line) => {
+  const [word, text, en] = line.split('|')
+  addSentence([word, '', text, en])
+})
+moreLessons.forEach((l) => l[4].split('\n').forEach((line) => addSentence(line.split('|'))))
+// A phrase of two words or more is its own sentence.
+function sentenceOf([word, en]) {
+  return sentences.get(word) || (wordsIn(word).length > 1 ? { text: word, marked: word, en } : null)
+}
+const lithuanianVoice = () => window.speechSynthesis?.getVoices().some((v) => /^lt/i.test(v.lang))
+const canSpeak = (text) => recordings.has(text.trim().toLowerCase()) || lithuanianVoice()
+const learned = (word) => !!state.cards[uid(word)]
+const knownWell = () => all.filter(([w]) => state.cards[uid(w)]?.level >= 2).length
+
+const sessionSizes = { 10: [12, 3], 20: [20, 5], 30: [30, 7], 50: [45, 10] }
+function chunks(list, size) {
+  const out = []
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size))
+  // One or two leftover words join the last group.
+  if (out.length > 1 && out.at(-1).length < 3) out.at(-2).push(...out.pop())
+  return out
+}
+// Meet it, hear it, pick it, build with it, type it.
+function newSteps(pairs) {
+  return chunks(pairs, 5).flatMap((group) => {
+    const step = (t) => (pair) => ({ t, w: pair[0], phase: 'new' })
+    const meet = chunks(group, 2).flatMap((few) => [...few.map(step('meet')), ...mix(few).map(step('hear'))])
+    const long = (pair) => wordsIn(pair[0]).length > 3
+    const tips = lessons.flatMap((l, i) => (group.includes(l.words[0]) ? [{ t: 'tip', i, phase: 'new' }] : []))
+    return [
+      ...meet,
+      ...mix(group).map(step('pick')),
+      ...tips,
+      ...mix(group.filter((p) => sentenceOf(p) && !long(p))).map(step('build')),
+      ...mix(group).map((p) => ({ ...step(long(p) ? 'build' : 'type')(p), last: true })),
+    ]
+  })
+}
+function reviewStep(pair, i) {
+  const level = state.cards[uid(pair[0])]?.level ?? -1,
+    s = sentenceOf(pair),
+    long = wordsIn(pair[0]).length > 3
+  let t = (today() + i) % 2 ? 'hear' : 'pick'
+  if (level === 1 && s && wordsIn(s.text).length > 2) t = 'build'
+  if (level >= 2) t = long ? 'build' : s?.form && level % 2 ? 'gap' : 'type'
+  return { t, w: pair[0], phase: 'review' }
+}
+function freshWords(n) {
+  return lessonOrder.flatMap((i) => lessons[i].words.filter(([w]) => !learned(w))).slice(0, n)
+}
+function nextChat() {
+  const reached = (i) => Math.max(...chatNeeds[i].map(place))
+  const open = chats
+    .map((_, i) => i)
+    .filter((i) => chatNeeds[i].every((j) => state.done.includes(j)))
+    .sort((a, b) => reached(a) - reached(b))
+  return open.find((i) => !state.wins['chat' + i]) ?? open[today() % open.length] ?? -1
+}
+function verbPrompts(n) {
+  const tenses = [1, 9, 10].flatMap((lesson, k) => (count(lesson) ? [k] : []))
+  const known = conjugations.flatMap((c, v) => (all.some(([w]) => normalize(w) === c[0] && learned(w)) ? [v] : []))
+  if (!tenses.length || !known.length) return []
+  return mix(known.flatMap((v) => tenses.flatMap((k) => [0, 1, 2, 3, 4, 5].map((p) => ({ t: 'verb', v, p, k, phase: 'grammar' }))))).slice(0, n)
+}
+function dailyPlan() {
+  const [cap, fresh] = sessionSizes[state.goal],
+    due = dueWords(),
+    next = chapters.findIndex((_, i) => count(i) < 5),
+    ready = next >= 0 && !wordsMissing(next).length
+  const rules = dueRules().slice(0, 3)
+  const grammar = ready
+    ? [
+        ...(count(next) ? [] : [{ t: 'teach', i: next, phase: 'grammar' }]),
+        ...sheet(next)
+          .filter((t) => !g.solved[t.id])
+          .slice(0, 3)
+          .map((t) => ({ t: 'rule', id: t.id, phase: 'grammar' })),
+        ...(count(1) === 5 ? verbPrompts(2) : []),
+      ]
+    : verbPrompts(4)
+  return {
+    review: due.slice(0, cap),
+    rules,
+    // A big backlog comes first. New words wait until it shrinks.
+    fresh: due.length > cap * 1.5 ? [] : freshWords(fresh),
+    grammar,
+    chapter: ready ? next : -1,
+    chat: nextChat(),
+  }
+}
+function dailySteps(plan) {
+  return [
+    ...mix(plan.review).map(reviewStep),
+    ...plan.rules.map((t) => ({ t: 'rule', id: t.id, phase: 'review' })),
+    ...newSteps(plan.fresh),
+    ...plan.grammar,
+    ...(plan.chat < 0 ? [] : [0, 1, 2].map((j) => ({ t: 'chat', i: plan.chat, j, phase: 'chat' }))),
+  ]
+}
+const minutes = (steps) => Math.max(1, Math.round((steps * 8) / 60))
+
+function openLane(mode, title, steps) {
+  if (!steps.length) return toast('Nothing to practice here yet.')
+  lane = { mode, title, steps, pos: 0, bad: {}, fresh: [], reviewed: 0, asked: 0, right: 0 }
+  laneStep()
+}
+function startDaily() {
+  const saved = unfinishedDaily()
+  if (saved) {
+    lane = saved
+    return laneStep()
+  }
+  openLane('daily', 'Today’s session', dailySteps(dailyPlan()))
+}
+function learn(i) {
+  const l = lessons[i],
+    fresh = l.words.filter(([w]) => !learned(w))
+  openLane('lesson', l.title, newSteps(fresh.length ? fresh : l.words))
+}
+function reviewWords(pairs, title = 'Review') {
+  openLane('review', title, mix(pairs).map(reviewStep))
+}
+function saveLane() {
+  if (lane?.mode !== 'daily') return
+  try {
+    const pos = lane.pos + (lane.answered ? 1 : 0)
+    if (pos < lane.steps.length)
+      localStorage.setItem(key + '-lane', JSON.stringify({ day: today(), lane: { ...lane, pos, answered: false } }))
+    else localStorage.removeItem(key + '-lane')
+  } catch {}
+}
+function unfinishedDaily() {
+  try {
+    const { day, lane: saved } = JSON.parse(localStorage.getItem(key + '-lane'))
+    const usable = (s) => (s.w ? deck().some((p) => p[0] === s.w) : !!s.t)
+    return day === today() && saved.pos < saved.steps.length && saved.steps.every(usable) ? saved : null
+  } catch {
+    return null
+  }
+}
+
+function tiles(text, extra) {
+  const right = wordsIn(text)
+  if (!sentenceNames.test(right[0])) right[0] = right[0].toLowerCase()
+  const used = right.map(normalize)
+  const others = [
+    ...new Set(
+      mix([...sentences.values()])
+        .flatMap((s) => wordsIn(s.text).slice(1))
+        .filter((w) => !sentenceNames.test(w) && !used.includes(normalize(w))),
+    ),
+  ].slice(0, extra)
+  return mix([...right, ...others])
+}
+const sentenceNames = /^(Viln|Kaun|Lietuv(a|oje|os)$|Amerik|Jon|Tom|Egl|Kalėd|Velyk|Naujųjų)/
+function choicesFor(pair, d) {
+  const same = lessons.find((l) => l.words.includes(pair))?.words || []
+  const others = [...mix(same), ...mix(all)].filter((x) => x[0] !== pair[0] && x[1] !== pair[1]).map((x) => x[d])
+  return mix([pair[d], ...[...new Set(others)].slice(0, 3)])
+}
+// What one step shows and accepts. LT and EN text here may be a learner's own phrase, so it is escaped.
+function laneView(s) {
+  if (s.t === 'tip') {
+    const [rule, tip] = bridges[s.i]
+    return { label: 'Notice the pattern', head: `<h1>${lessons[s.i].icon} ${lessons[s.i].title}</h1><p class="big">${tip}</p><button class="back" onclick="openGrammar(${rule})">Grammar guide · ${chapters[rule][0]} →</button>` }
+  }
+  if (s.t === 'teach') {
+    const [title, desc, intro] = chapters[s.i]
+    return {
+      label: 'Grammar · ' + title,
+      head: `<h1>${desc}</h1><p>${intro}</p>${scenes[s.i]
+        .map((line) => {
+          const [lt, en] = line.split('|')
+          return `<div class="entry row"><div class="expand"><h3 lang="lt">${marks(lt)}</h3><small>${en}</small></div>${sound(plainText(lt))}</div>`
+        })
+        .join('')}<details><summary>See the pattern</summary>${chart(s.i)}</details>`,
+    }
+  }
+  if (s.t === 'rule') {
+    const t = tasks.find((x) => x.id === s.id)
+    return {
+      label: 'Grammar · ' + chapters[t.i][0],
+      kind: 'Grammar',
+      head: `<h1>${t.prompt}</h1>`,
+      question: t.prompt,
+      options: t.options.length > 1 ? mix(t.options) : null,
+      answer: t.answer,
+      accept: [t.answer, ...(alternativeAnswers[t.id] || [])],
+      why: t.why,
+      lesson: t.i,
+      hint: chart(t.i),
+    }
+  }
+  if (s.t === 'verb') {
+    const [verb, en, ...forms] = conjugations[s.v],
+      who = ['Aš', 'Tu', 'Ji', 'Mes', 'Jūs', 'Jie'][s.p],
+      when = ['šiandien', 'vakar', 'rytoj'][s.k],
+      answer = forms[s.k].split(' ')[s.p]
+    const question = `${who} ${when} ___. · ${verb} (${en})`
+    return {
+      label: 'Verbs · ' + ['present', 'past', 'future'][s.k],
+      kind: 'Verb',
+      head: `<h1 lang="lt">${who} ${when} ___.</h1><p>Use <b lang="lt">${verb}</b> (${en}). ${['I', 'You, one friend', 'She', 'We', 'You, a group or polite', 'They'][s.p]} · ${['today', 'yesterday', 'tomorrow'][s.k]}</p>`,
+      question,
+      answer,
+      accept: [answer],
+      why: `${verb} → ${answer}`,
+      lesson: [1, 9, 10][s.k],
+      hint: `<table>${['aš', 'tu', 'jis / ji', 'mes', 'jūs', 'jie / jos'].map((p, i) => `<tr><td>${p}</td><td>${i === s.p ? '?' : forms[s.k].split(' ')[i]}</td></tr>`).join('')}</table>`,
+    }
+  }
+  if (s.t === 'chat') {
+    const c = chats[s.i],
+      [line, en, prompt, right, wrong, why] = c[s.j + 2].split('|'),
+      again = !!state.wins['chat' + s.i] && !s.first
+    const before = c
+      .slice(2, s.j + 2)
+      .map((x) => x.split('|'))
+      .map((a) => `<div class="bubble" lang="lt">${a[0]}</div><div class="bubble me" lang="lt">${a[3]}</div>`)
+      .join('')
+    return {
+      label: 'Conversation · ' + c[0],
+      kind: 'In context',
+      head: `<div class="talk">${before}<div class="bubble now" lang="lt">${line} ${sound(line)}</div></div><details><summary>Translate</summary>${en}</details><h2>${prompt}</h2>`,
+      say: line,
+      question: line + ' · ' + prompt,
+      options: again ? null : mix([right, wrong]),
+      tiles: again ? tiles(right, 2) : null,
+      answer: right,
+      accept: [right],
+      why,
+      after: right,
+    }
+  }
+  const pair = deck().find((p) => p[0] === s.w),
+    [lt, en] = pair,
+    sentence = sentenceOf(pair)
+  const base = { kind: 'Vocabulary', why: `${lt} — ${en}`, after: lt, answer: lt, accept: [lt], pair }
+  if (s.t === 'meet')
+    return {
+      label: 'New word',
+      say: lt,
+      head: `<h1 lang="lt">${esc(lt)} ${sound(lt)}</h1><p class="big">${esc(en)}</p>${
+        sentence?.form
+          ? `<div class="example"><div class="row"><h3 class="expand" lang="lt">${marks(sentence.marked)}</h3>${sound(sentence.text)}</div><small>${sentence.en}</small></div>`
+          : ''
+      }`,
+    }
+  if (s.t === 'hear') {
+    const audible = canSpeak(lt)
+    return {
+      ...base,
+      label: audible ? 'What do you hear?' : 'What does it mean?',
+      head: audible
+        ? `<button class="listen" aria-label="Play again" data-word="${esc(lt)}" onclick="speak(this.dataset.word)">▶</button><button class="slow" data-word="${esc(lt)}" onclick="speak(this.dataset.word,.75)">0.75×</button>`
+        : `<h1 lang="lt">${esc(lt)}</h1>`,
+      say: audible ? lt : '',
+      question: lt,
+      options: choicesFor(pair, 1),
+      answer: en,
+      accept: [en],
+    }
+  }
+  if (s.t === 'pick')
+    return { ...base, label: 'Pick the Lithuanian', head: `<h1>${esc(en)}</h1>`, question: en, options: choicesFor(pair, 0) }
+  if (s.t === 'build')
+    return {
+      ...base,
+      label: 'Build the sentence',
+      head: `<h1>${esc(sentence.en)}</h1>`,
+      question: sentence.en,
+      tiles: tiles(sentence.text, wordsIn(sentence.text).length > 4 ? 1 : 2),
+      answer: sentence.text,
+      accept: [sentence.text],
+      after: sentence.text,
+    }
+  if (s.t === 'gap')
+    return {
+      ...base,
+      label: 'Fill the gap',
+      head: `<h1 lang="lt">${sentence.marked.replace(/\*(.*?)\*/, '___')}</h1><p>${sentence.en}</p><p>Use <b lang="lt">${esc(lt)}</b> in the right form.</p>`,
+      question: sentence.marked.replace(/\*(.*?)\*/, '___') + ' (' + lt + ')',
+      answer: sentence.form,
+      accept: [sentence.form],
+      why: `${lt} → ${sentence.form} · ${sentence.en}`,
+      after: sentence.text,
+    }
+  return {
+    ...base,
+    label: 'Type it in Lithuanian',
+    head: `<h1>${esc(en)}</h1>`,
+    question: en,
+    // Another word with the same English meaning is also right.
+    accept: deck()
+      .filter((p) => p[1] === en)
+      .map((p) => p[0]),
+  }
+}
+const marks = (s) => esc(s).replace(/\*(.*?)\*/g, '<mark>$1</mark>')
+const letterKeys = () =>
+  `<div class="chips letters">${Array.from('ąčęėįšųūž')
+    .map((c) => `<button type="button" onmousedown="event.preventDefault()" onclick="addLetter('${c}')">${c}</button>`)
+    .join('')}</div>`
+const phaseNames = { review: 'Review', new: 'New words', grammar: 'Grammar', chat: 'Conversation' }
+let laneNow
+function laneStep() {
+  releaseVoice()
+  stopAudio()
+  const s = lane.steps[lane.pos]
+  if (!s) return finishLane()
+  saveLane()
+  document.documentElement.classList.add('inLane')
+  // Remember whether a conversation was new when it began, so its last lines keep the same format.
+  if (s.t === 'chat' && s.j === 0) {
+    const first = !state.wins['chat' + s.i]
+    lane.steps.forEach((x) => x.t === 'chat' && x.i === s.i && (x.first = first))
+  }
+  const v = (laneNow = laneView(s))
+  lane.answered = false
+  v.picked = []
+  const input = v.options
+    ? `<div class="choices">${v.options.map((x, k) => `<button class="card choice" onclick="laneAnswer(laneNow.options[${k}],${k})"><span>${k + 1}</span> ${esc(x)}</button>`).join('')}</div>`
+    : v.tiles
+      ? `<div class="answerLine" id="answerLine" aria-live="polite"></div><div class="tileBank" id="tileBank"></div><button class="primary wide" id="checkTiles" disabled onclick="laneAnswer(laneNow.picked.map((k)=>laneNow.tiles[k]).join(' '))">Check</button>`
+      : v.accept
+        ? `<form id="laneType"><input id="response" lang="lt" aria-label="Lithuanian answer" placeholder="Write in Lithuanian" maxlength="160" autocomplete="off" autocapitalize="off" spellcheck="false">${letterKeys()}<button class="primary wide">Check</button></form>`
+        : `<button class="primary wide" id="laneContinue" onclick="laneNext()">Continue</button>`
+  main.innerHTML = `<section class="lane grammar"><div class="row laneTop"><button class="gear" aria-label="Leave this session" onclick="show()">✕</button><div class="bar expand"><div style="width:${(100 * lane.pos) / lane.steps.length}%"></div></div><small>${phaseNames[s.phase]}</small></div>
+ <div class="label">${s.retry ? 'Try again · ' : ''}${v.label}</div><div class="laneHead">${v.head}</div>
+ <div id="laneInput">${input}${v.accept && !v.options ? `${v.hint ? `<details><summary>Hint</summary>${v.hint}</details>` : ''}<button class="back" onclick="laneAnswer('')">Show answer</button>` : ''}</div><div id="laneResult" aria-live="polite"></div></section>`
+  scrollTo(0, 0)
+  if (v.tiles) drawTiles()
+  const form = document.getElementById('laneType')
+  if (form) {
+    const field = document.getElementById('response')
+    form.onsubmit = (e) => {
+      e.preventDefault()
+      if (field.value.trim()) laneAnswer(field.value)
+    }
+    field.focus({ preventScroll: true })
+  }
+  document.getElementById('laneContinue')?.focus({ preventScroll: true })
+  if (v.say && canSpeak(v.say)) speak(v.say)
+}
+function drawTiles() {
+  const v = laneNow,
+    tile = (k, action) => `<button type="button" class="tileWord" lang="lt" onclick="${action}(${k})">${esc(v.tiles[k])}</button>`
+  document.getElementById('answerLine').innerHTML =
+    v.picked.map((k) => tile(k, 'dropTile')).join('') || '<small>Tap the words in order.</small>'
+  document.getElementById('tileBank').innerHTML = v.tiles
+    .map((x, k) =>
+      v.picked.includes(k) ? `<span class="tileWord spent" aria-hidden="true">${esc(x)}</span>` : tile(k, 'takeTile'),
+    )
+    .join('')
+  document.getElementById('checkTiles').disabled = !v.picked.length
+}
+function takeTile(k) {
+  laneNow.picked.push(k)
+  drawTiles()
+}
+function dropTile(k) {
+  laneNow.picked = laneNow.picked.filter((x) => x !== k)
+  drawTiles()
+}
+function laneHint(title, text) {
+  laneNow.hinted = true
+  const box = document.getElementById('laneResult')
+  box.innerHTML = `<div class="retry"><b>${title}</b><br>${text}</div>`
+  document.getElementById('response')?.focus()
+  box.scrollIntoView({ block: 'center' })
+}
+function laneAnswer(value, k) {
+  const v = laneNow,
+    s = lane?.steps[lane.pos]
+  if (!s || lane.answered || !v.accept) return
+  const said = normalize(value),
+    ok = v.accept.some((x) => normalize(x) === said)
+  if (!ok && value && !v.hinted && !v.options) {
+    const letters = (x) => normalize(x).split(' ').sort().join(' ')
+    if (v.tiles && letters(value) === letters(v.answer))
+      return laneHint('Right words!', 'Now try the most usual order. Lithuanian word order can move, but this is the common one.')
+    if (!v.tiles && v.accept.some((x) => latin(x) === latin(value)))
+      return laneHint('Almost! Check the marks.', 'Your letters are right. Look for ą, č, ę, ė, į, š, ų, ū or ž.')
+  }
+  lane.answered = true
+  laneScore(s, v, ok, value)
+  if (k !== undefined)
+    main.querySelectorAll('.choice').forEach((b, i) => {
+      b.disabled = true
+      if (v.options[i] === v.answer) b.classList.add('correct')
+      else if (i === k) b.classList.add('wrong')
+    })
+  else document.getElementById('laneInput').hidden = true
+  document.getElementById('laneResult').innerHTML =
+    `<div class="${ok ? 'result' : 'retry'}"><b>${ok ? 'Teisingai!' : v.options ? 'Not quite' : value ? 'Not quite. The answer is' : 'The answer is'}</b>${v.options && ok ? '' : `<h2 lang="lt">${esc(v.answer)}</h2>`}${value && !ok && !v.options ? `<p>You wrote: ${esc(value)}</p>` : ''}<p>${esc(v.why)} ${v.after ? sound(v.after) : ''}</p></div><button class="primary wide" id="laneContinue" onclick="laneNext()">Continue</button>`
+  const next = document.getElementById('laneContinue')
+  next.focus({ preventScroll: true })
+  next.scrollIntoView({ block: 'nearest' })
+  if (v.after && s.t !== 'hear' && canSpeak(v.after)) speak(v.after)
+}
+// Saves what one answer means for review, grammar and the notebook.
+function laneScore(s, v, ok, value) {
+  if (!s.retry) {
+    lane.asked++
+    if (ok) {
+      lane.right++
+      state.days[date()] = (state.days[date()] || 0) + 2
+    } else logMiss(v.kind, v.question, value || 'Answer revealed', v.answer, v.why, v.lesson)
+  }
+  if (!ok && s.t !== 'chat') {
+    // Bring it back soon, but never in the middle of a conversation.
+    const chat = lane.steps.findIndex((x, i) => i > lane.pos && x.t === 'chat')
+    const at = Math.min(lane.pos + 4, chat < 0 ? lane.steps.length : chat)
+    lane.steps.splice(at, 0, { ...s, retry: true, last: false })
+  }
+  if (s.t === 'rule') {
+    if (ok) {
+      g.solved[s.id] = true
+      if (!s.retry) g.review = g.review.filter((x) => x !== s.id)
+      const i = tasks.find((t) => t.id === s.id).i
+      if (count(i) === 5) {
+        state.activity.grammar = today()
+        state.activity.grammarLesson = i
+      }
+    } else if (!g.review.includes(s.id)) g.review.push(s.id)
+    if (!s.retry) revisit('g:' + s.id, ok)
+  }
+  if (s.w && !s.retry) {
+    if (!ok) lane.bad[s.w] = true
+    if (s.phase === 'review') {
+      revisit(uid(s.w), ok)
+      lane.reviewed++
+    } else if (s.last) finishWord(s.w)
+    if (!ok && !state.miss.includes(s.w)) state.miss.push(s.w)
+    else if (ok && !lane.bad[s.w]) state.miss = state.miss.filter((x) => x !== s.w)
+  }
+  if (s.t === 'chat' && s.j === 2) {
+    state.wins['chat' + s.i] = true
+    state.activity.culture = today()
+  }
+  save()
+  header()
+  saveLane()
+}
+function finishWord(w) {
+  if (!learned(w)) lane.fresh.push(w)
+  revisit(uid(w), !lane.bad[w])
+  lessons.forEach((l, i) => {
+    if (!l.words.some((p) => p[0] === w) || !l.words.every((p) => learned(p[0]))) return
+    if (!state.done.includes(i)) state.done.push(i)
+    state.activity.vocab = today()
+    state.activity.vocabLesson = i
+  })
+}
+function laneNext() {
+  if (!lane) return
+  lane.pos++
+  lane.answered = false
+  laneStep()
+}
+function finishLane() {
+  const { mode, title, fresh, reviewed, asked, right } = lane
+  if (mode === 'daily') {
+    state.activity.daily = today()
+    try {
+      localStorage.removeItem(key + '-lane')
+    } catch {}
+  }
+  lane = null
+  save()
+  header()
+  main.innerHTML = `<section class="lane grammar finish"><div class="label">${title}</div><h1>Puiku! 🎉</h1><p class="big">${asked ? `${right} of ${asked} right on the first try.` : 'All done.'}</p>
+ <div class="tally"><div><b>${fresh.length}</b><small>new words</small></div><div><b>${reviewed}</b><small>reviewed</small></div><div><b>${knownWell()}</b><small>known well</small></div></div>
+ ${fresh.length ? `<div class="chips">${fresh.map((w) => `<button onclick="wordInfo(${all.findIndex((p) => p[0] === w)})">${esc(w)}</button>`).join('')}</div><p>These come back for review, starting tomorrow.</p>` : ''}
+ <button class="primary wide" onclick="show(0)">Finish</button></section>`
+  scrollTo(0, 0)
+}
+document.addEventListener('keydown', (e) => {
+  if (!lane || lane.answered || !laneNow?.options || e.repeat || document.querySelector('dialog[open]')) return
+  const k = +e.key - 1
+  if (/^[1-4]$/.test(e.key) && k < laneNow.options.length) laneAnswer(laneNow.options[k], k)
 })
 
 show()

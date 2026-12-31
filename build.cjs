@@ -18,6 +18,7 @@ const js =
   read('cloud.js') +
   '\n;' +
   [
+    'course',
     'content',
     'app',
     'appearance',
@@ -34,13 +35,14 @@ const js =
     'mobile',
     'tracks',
     'music',
+    'lane',
   ]
     .map((f) => read(f + '.js'))
     .join('\n;\n')
 new Function(js)
 const html = read('shell.html').replace(
   '/* STYLES */',
-  () => read('grammar.css') + read('study.css') + read('music.css') + read('appearance.css'),
+  () => read('grammar.css') + read('study.css') + read('music.css') + read('appearance.css') + read('lane.css'),
 )
 const libs =
   read('vendor/qrcode.js') +

@@ -104,6 +104,7 @@ function updatedCloud(profile, rev, pending = false) {
   writeCloud({ rev, pending, profile: value })
   cloudIncoming = null
   localStorage.removeItem(key + '-round')
+  localStorage.removeItem(key + '-lane')
   location.reload()
 }
 async function syncCloud(force = false) {
@@ -131,7 +132,7 @@ async function syncCloud(force = false) {
         writeCloud({ rev: remote.rev, profile: remote.profile, pending: false })
       } else {
         const editing =
-          q ||
+          lane ||
           main.querySelector('#exercise,#inputArea,input:focus,#lessonBody') ||
           document.querySelector('dialog[open]:not(#cloudPanel)')
         if (!cloudCache.pending && (!editing || force)) return updatedCloud(remote.profile, remote.rev)

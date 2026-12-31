@@ -15,7 +15,7 @@ const w = dom.window
 w.assert = assert
 w.eval(`
 assert.equal(main.querySelectorAll('.coverBtn').length,3)
-show(0)
+show(1)
 main.querySelector('.musicLink').click()
 assert.equal(tracks.length,3)
 for(const word of trackSpeech)assert.ok(recordings.has(word.toLowerCase()),word)

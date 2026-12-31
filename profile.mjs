@@ -46,7 +46,7 @@ export function validateProfile(data) {
           'history',
         ].includes(k),
     ) ||
-    !list(data.done, (i) => ints(i, 21)) ||
+    !list(data.done, (i) => ints(i, 67)) ||
     !list(data.custom, (p) => p?.length === 2 && list(p, text)) ||
     !list(data.miss, text) ||
     !map(data.days, (n) => ints(n, 1e8)) ||

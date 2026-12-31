@@ -115,7 +115,7 @@ function pick(correct, why, prompt, id, next, lesson = -1, voice = false) {
         reply.innerHTML = '<div class="retry">Try again. ' + why + '</div>'
         return
       }
-      if (voice) speak(correct)
+      if (voice && canSpeak(correct)) speak(correct)
       if (!state.wins[id]) {
         state.wins[id] = true
         earn('culture')
@@ -154,5 +154,5 @@ function talk(i, j = 0) {
     -1,
     true,
   )
-  speak(line)
+  if (canSpeak(line)) speak(line)
 }

@@ -295,6 +295,7 @@ const conjugations = [
     'buvau buvai buvo buvome buvote buvo',
     'būsiu būsi bus būsime būsite bus',
   ],
+  ...moreVerbs.split('\n').map((line) => line.split('|')),
 ]
 function verbLab(v = 0, p = 0, t = 0, hidden = false) {
   const pronouns = ['Aš', 'Tu', 'Ji', 'Mes', 'Jūs', 'Jie'],
@@ -320,6 +321,6 @@ function verbLab(v = 0, p = 0, t = 0, hidden = false) {
       )}<h3>Person</h3>${choose(pronouns, 1, p)}<h3>Time</h3>${choose(['Today', 'Yesterday', 'Tomorrow'], 2, t)}
  <div class="result"><h2 lang="lt">${pronouns[p]} ${times[t].toLowerCase()} <mark>${hidden ? '___' : form(t, p)}</mark>${v === 2 ? ' čia' : ''}.</h2>${['I', 'You (familiar)', 'She', 'We', 'You (plural or polite)', 'They'][p]} · ${en} · ${['present', 'past', 'future'][t]}</div>
  <button class="primary" onclick="verbLab(${v},${p},${t},${!hidden})">${hidden ? 'Reveal forms' : 'Hide verbs'}</button></div>
- <aside class="card"><h3>${name} · ${en}</h3><table>${times.map((time, j) => `<tr><td>${time}</td><td>${hidden ? '___' : j === t ? '<mark>' + form(j, p) + '</mark>' : form(j, p)}</td></tr>`).join('')}</table><p>${p === 2 || p === 5 ? 'Try switching between ji and jie. The third-person verb stays the same.' : v === 2 ? 'Būti has different stems. Compare the past buv- with the future bū-.' : v === 1 ? 'Watch the first person in the past. Skaitė becomes skaičiau.' : 'Notice how dirb- stays while the endings change.'}</p><button class="badge" onclick="readLesson(${[v === 2 ? 0 : 1, 9, 10][t]})">Read the lesson →</button></aside></div>`,
+ <aside class="card"><h3>${name} · ${en}</h3><table>${times.map((time, j) => `<tr><td>${time}</td><td>${hidden ? '___' : j === t ? '<mark>' + form(j, p) + '</mark>' : form(j, p)}</td></tr>`).join('')}</table><p>${p === 2 || p === 5 ? 'Try switching between ji and jie. The third-person verb stays the same.' : v === 2 ? 'Būti has different stems. Compare the past buv- with the future bū-.' : v === 1 ? 'Watch the first person in the past. Skaitė becomes skaičiau.' : v ? 'Compare the three rows. The stem can change along with the ending.' : 'Notice how dirb- stays while the endings change.'}</p><button class="badge" onclick="readLesson(${[v === 2 ? 0 : 1, 9, 10][t]})">Read the lesson →</button></aside></div>`,
   )
 }

@@ -134,8 +134,8 @@ function acceptProgress(data) {
   Object.assign(state, merged, { grammar: g })
   savedVersion = copy(state)
   header()
-  if (!q && !document.querySelector('dialog[open]') && !main.querySelector('input:focus')) {
-    if (main.querySelector('.hero') && page === 0) dashboard()
+  if (!lane && !document.querySelector('dialog[open]') && !main.querySelector('input:focus')) {
+    if (main.querySelector('.today') && page === 0) dashboard()
     else if (main.querySelector('.week')) notebook()
   }
 }

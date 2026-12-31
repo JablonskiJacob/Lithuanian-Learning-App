@@ -103,6 +103,7 @@ async function restore(file, slot) {
     stopSync()
     localStorage.removeItem(syncSlot)
     localStorage.removeItem(key + '-round')
+    localStorage.removeItem(key + '-lane')
     location.reload()
   } catch {
     toast('Could not restore this copy. Check the file and browser storage.')
@@ -118,7 +119,7 @@ function notebook() {
   wrap(`<div class="label">Your learning history</div><h1>Notebook</h1><p>Review recent corrections or save your progress for another device.</p>
  <div class="pairGrid">${syncPanel()}${installGuide()}</div><div class="study"><section><div class="card"><h2>Practice history</h2><div class="week">${[6, 5, 4, 3, 2, 1, 0].map((i) => `<div><b>${state.days[date(i)] || 0}</b><div class="stem" style="height:${5 + Math.min(80, ((state.days[date(i)] || 0) * 70) / state.goal)}px"></div>${date(i).slice(0, 3)}</div>`).join('')}</div><small>XP per day · last seven days</small></div>
  <h2>My corrections</h2>${state.notes.length ? state.notes.map((n) => `<div class="card correction"><div class="label">${esc(n.kind)} · ${esc(n.day)}</div><h3>${esc(n.question)}</h3><del>${esc(n.guess)}</del> → <strong>${esc(n.answer)}</strong><p>${esc(n.why)}</p>${n.lesson >= 0 ? `<button class="badge" onclick="openGrammar(${n.lesson})">Read lesson →</button>` : ''}</div>`).join('') : '<p>When you make a mistake, your answer, the correction and a study note will appear here.</p>'}</section>
- <aside><section class="card"><h3>Daily XP goal</h3><div class="chips">${[10, 20, 30, 50].map((x) => `<button aria-pressed="${x === state.goal}" onclick="state.goal=${x};save();notebook()">${x}</button>`).join('')}</div><small>${Object.values(state.cards).filter((c) => c.level >= 2).length} items at a week or longer between reviews.</small></section>
+ <aside><section class="card"><h3>Daily session size</h3><div class="chips">${[10, 20, 30, 50].map((x) => `<button aria-pressed="${x === state.goal}" onclick="state.goal=${x};save();notebook()">${{ 10: 'Light', 20: 'Regular', 30: 'Longer', 50: 'Big' }[x]}</button>`).join('')}</div><small>Up to ${sessionSizes[state.goal][1]} new words and ${sessionSizes[state.goal][0]} reviews a day. A new size starts with your next session.</small></section>
  <section class="card word"><h3>Progress backups</h3><p>${cloudMode ? 'Changes also sync to your private cloud profile.' : 'Progress lives in this browser.'} Export before changing browsers, moving the app or clearing site data.</p>
  <button class="primary" onclick="downloadProgress()">Export progress ↓</button><button class="back" onclick="document.getElementById('backup').click()">Import a backup</button><input hidden type="file" id="backup" accept=".json" onchange="restore(this.files[0]);this.value=''">
  <small>The first save each day keeps a local copy of the previous session. Clearing browser storage removes both.</small>
